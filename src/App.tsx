@@ -381,8 +381,7 @@ function App() {
       <section className="dashboard">
         <header className="topbar">
           <div>
-            <span className="eyebrow">Cambridge Housing Authority</span>
-            <h1>Applicant dashboard</h1>
+            <h1>CAMBRIDGE HOUSING AUTHORITY</h1>
           </div>
           <button className="icon-button profile-button" type="button" aria-label="Open applicant profile" onClick={() => setProfileOpen(true)}>
             <UserRound aria-hidden="true" size={20} />
