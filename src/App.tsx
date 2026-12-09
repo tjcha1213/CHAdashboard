@@ -783,6 +783,7 @@ function App() {
     const role = staff ? "CHA" : "Applicant";
     const items = a.reminders ?? [];
     const incoming = items.filter((r) => r.from !== role && !r.acknowledgedAt);
+    const latestSent = items.find((r) => r.from === role);
     const draft =
       reminderDraft?.applicationId === a.id && reminderDraft.from === role
         ? reminderDraft
@@ -826,6 +827,16 @@ function App() {
           {staff ? "the applicant" : "your property team or assigned officer"}.
           Acknowledgements appear here.
         </p>
+        {latestSent && (
+          <div className="reminder-sent-confirmation" role="status" aria-live="polite" aria-atomic="true">
+            <CheckCircle2 size={28} aria-hidden="true" />
+            <div>
+              <strong>Reminder sent</strong>
+              <span>To {latestSent.recipient} · {latestSent.topic}</span>
+              <small>{formatDateTime(latestSent.sentAt, language)}</small>
+            </div>
+          </div>
+        )}
         {draft && (
           <form
             className="reminder-composer"

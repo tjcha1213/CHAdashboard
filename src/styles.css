@@ -2248,10 +2248,34 @@ textarea:disabled {
   white-space: nowrap;
 }
 .application-row-actions .reminder-sent {
-  background: var(--soft-green);
-  border-color: #b5d9c8;
-  color: #176344;
+  background: #176344;
+  border: 2px solid #104b33;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 0 3px #dcefe4;
 }
+.application-row-actions .reminder-sent:hover {
+  background: #104b33;
+  color: #fff;
+}
+.reminder-sent-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border: 1px solid #a0cbb3;
+  border-inline-start: 5px solid #176344;
+  border-radius: 10px;
+  background: #eaf6ee;
+  color: #104b33;
+}
+.reminder-sent-confirmation > svg { flex-shrink: 0; }
+.reminder-sent-confirmation > div { display: grid; gap: 5px; min-width: 0; }
+.reminder-sent-confirmation strong { font-size: 1.1rem; font-weight: 800; }
+.reminder-sent-confirmation span { font-size: 0.9rem; overflow-wrap: anywhere; }
+.reminder-sent-confirmation small { color: #285e45; }
+
 
 /* Brand accents retain separate success and warning colors for application status. */
 .topbar {
