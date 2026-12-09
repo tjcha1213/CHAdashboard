@@ -1,889 +1,1344 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import {
-  ArrowRight,
-  Check,
-  CheckCircle2,
   Building2,
-  RotateCcw,
-  Search,
-  Clock3,
+  UserRound,
   Users,
+  UploadCloud,
+  CheckCircle2,
+  Clock3,
   FileCheck2,
-  ArrowUpRight,
+  Search,
+  ArrowLeft,
+  FolderOpen,
+  Eye,
+  X,
+  MessageCircle,
+  Send,
+  Download,
+  Trash2,
 } from "lucide-react";
 
-type View = "staff" | "resident" | "roadmap";
-type Case = {
+type DocStatus = "Needed" | "Submitted" | "Approved" | "Needs correction";
+type Stage =
+  "Documents" | "Verification" | "Officer review" | "Signature" | "Complete";
+type Doc = {
+  id: string;
+  title: string;
+  description: string;
+  member: string;
+  status: DocStatus;
+  name?: string;
+  url?: string;
+  mime?: string;
+  feedback?: string;
+};
+type Partner = {
   id: string;
   name: string;
-  property: string;
-  owner: string;
-  stage: string;
+  role: string;
+  contact: string;
+  member: string;
+  request: string;
+  status:
+    "Not requested" | "Awaiting response" | "Response received" | "Verified";
+  attempts: number;
+  updated: string;
   due: string;
-  action: string;
-  priority: string;
-  track: string;
 };
-const cases: Case[] = [
-  {
-    id: "RC-1842",
-    name: "Maria Santos",
-    property: "Property A",
-    owner: "APM · Team A",
-    stage: "Verification",
-    due: "Dec 18",
-    action: "Follow up with employer",
-    priority: "Follow-up due",
-    track: "Standard",
-  },
-  {
-    id: "RC-1843",
-    name: "James Chen",
-    property: "Property B",
-    owner: "APM · Team B",
-    stage: "Documents",
-    due: "Dec 21",
-    action: "Request current benefit letter",
-    priority: "Resident action",
-    track: "Express candidate",
-  },
-  {
-    id: "RC-1844",
-    name: "Elena Rivera",
-    property: "Property A",
-    owner: "Central leasing",
-    stage: "Compliance",
-    due: "Dec 23",
-    action: "Review tax-credit packet",
-    priority: "Staff review",
-    track: "Standard",
-  },
-  {
-    id: "RC-1845",
-    name: "David Brooks",
-    property: "Property C",
-    owner: "APM · Team C",
-    stage: "Signature",
-    due: "Dec 28",
-    action: "Arrange required wet signature",
-    priority: "Appointment",
-    track: "Standard",
-  },
+type Application = {
+  id: string;
+  name: string;
+  program: string;
+  type: string;
+  property: string;
+  household: number;
+  due: string;
+  owner: string;
+  officer: string;
+  stage: Stage;
+  docs: Doc[];
+  partners: Partner[];
+  activity: string[];
+  notes: string[];
+  messages: { from: "Applicant" | "CHA"; text: string }[];
+};
+const stages: Stage[] = [
+  "Documents",
+  "Verification",
+  "Officer review",
+  "Signature",
+  "Complete",
 ];
-const initialDocs = [
+const makeDocs = (name: string, ready = false): Doc[] => [
   {
-    title: "Current income documents",
-    member: "Maria · Adult household member",
-    detail:
-      "Example request: current pay stubs for the period specified by your APM.",
-    status: "Needed",
+    id: "identity",
+    title: "Photo ID",
+    description: "Government-issued identification for the primary applicant.",
+    member: name,
+    status: "Approved",
+    name: "photo-id.pdf",
   },
   {
-    title: "Student income information",
-    member: "Alex · Adult household member",
-    detail:
-      "Example request: income information for an adult student living away from home.",
-    status: "Received",
+    id: "income",
+    title: "Proof of income",
+    description:
+      "Current pay stubs or benefit letter for the period requested by your property team.",
+    member: name,
+    status: ready ? "Approved" : "Needed",
+    name: ready ? "income-statement.pdf" : undefined,
   },
   {
+    id: "household",
     title: "Household information",
+    description: "Review household members and report any changes.",
     member: "All household members",
-    detail: "Review the information on file and tell your APM about changes.",
-    status: "Reviewed",
+    status: ready ? "Approved" : "Submitted",
+    name: "household-information.pdf",
   },
 ];
-const steps = [
+const initialApplications: Application[] = [
   {
-    view: "staff" as View,
-    title: "See the bottleneck",
-    text: "Start with the case queue. One shared view makes the owner, next action and delayed verification visible.",
+    id: "CHA-2026-1842",
+    name: "Maria Santos",
+    program: "Public Housing",
+    type: "Recertification",
+    property: "Property A · Unit 204",
+    household: 3,
+    due: "Dec 18, 2026",
+    owner: "Alicia · Property team A",
+    officer: "Jordan · Leasing officer",
+    stage: "Verification",
+    docs: makeDocs("Maria Santos"),
+    partners: [
+      {
+        id: "employer",
+        name: "Sample employer · Payroll",
+        role: "Employer verification",
+        contact: "payroll@example.com",
+        member: "Maria Santos",
+        request: "Confirm current employment and earnings",
+        status: "Awaiting response",
+        attempts: 2,
+        updated: "Dec 7",
+        due: "Dec 12, 2026",
+      },
+      {
+        id: "school",
+        name: "Sample college · Student services",
+        role: "Student verification",
+        contact: "students@example.com",
+        member: "Alex Santos",
+        request:
+          "Confirm student information requested for adult household member",
+        status: "Awaiting response",
+        attempts: 1,
+        updated: "Dec 5",
+        due: "Dec 14, 2026",
+      },
+      {
+        id: "bank",
+        name: "Sample bank · Verification team",
+        role: "Asset verification",
+        contact: "verification@example.com",
+        member: "Maria Santos",
+        request: "Confirm requested asset information",
+        status: "Verified",
+        attempts: 1,
+        updated: "Dec 6",
+        due: "Dec 12, 2026",
+      },
+    ],
+    activity: [
+      "Dec 7 · Property team followed up with employer.",
+      "Dec 5 · Household information received.",
+    ],
+    notes: [
+      "Confirm employer response before forwarding income verification to the leasing officer.",
+    ],
+    messages: [
+      {
+        from: "CHA",
+        text: "Please add your current income documents. We are following up with your employer separately.",
+      },
+    ],
   },
   {
-    view: "staff" as View,
-    title: "Act on verification",
-    text: "Open Maria’s case, log a follow-up, then record a response. A response moves the case to staff review; it does not complete recertification.",
+    id: "CHA-2026-1843",
+    name: "James Chen",
+    program: "Housing Choice Voucher",
+    type: "Application",
+    property: "Voucher program",
+    household: 1,
+    due: "Dec 21, 2026",
+    owner: "Morgan · Voucher team",
+    officer: "Taylor · Voucher officer",
+    stage: "Documents",
+    docs: makeDocs("James Chen"),
+    partners: [
+      {
+        id: "benefits",
+        name: "Sample benefits administrator",
+        role: "Benefit verification",
+        contact: "benefits@example.com",
+        member: "James Chen",
+        request: "Confirm current benefit income",
+        status: "Not requested",
+        attempts: 0,
+        updated: "Not started",
+        due: "Dec 16, 2026",
+      },
+    ],
+    activity: ["Dec 8 · Application packet opened."],
+    notes: [],
+    messages: [],
   },
   {
-    view: "resident" as View,
-    title: "Make the next step clear",
-    text: "Show the household-specific checklist and add a sample document. Receipt and staff review remain separate.",
+    id: "CHA-2026-1844",
+    name: "Elena Rivera",
+    program: "Public Housing · Tax credit",
+    type: "Recertification",
+    property: "Property B · Unit 108",
+    household: 2,
+    due: "Dec 23, 2026",
+    owner: "Sam · Property team B",
+    officer: "Jordan · Leasing officer",
+    stage: "Officer review",
+    docs: makeDocs("Elena Rivera", true),
+    partners: [
+      {
+        id: "compliance",
+        name: "Sample compliance reviewer",
+        role: "Tax-credit compliance",
+        contact: "compliance@example.com",
+        member: "Household",
+        request: "Review tax-credit recertification packet",
+        status: "Awaiting response",
+        attempts: 1,
+        updated: "Dec 8",
+        due: "Dec 18, 2026",
+      },
+    ],
+    activity: ["Dec 8 · Packet forwarded for compliance review."],
+    notes: [],
+    messages: [],
   },
   {
-    view: "roadmap" as View,
-    title: "Pilot, measure, then expand",
-    text: "Close with the phased roadmap. Yardi integration, policy review and assisted access are prerequisites for rollout.",
+    id: "CHA-2026-1845",
+    name: "David Brooks",
+    program: "Public Housing",
+    type: "Recertification",
+    property: "Property C · Unit 302",
+    household: 1,
+    due: "Dec 28, 2026",
+    owner: "Lee · Property team C",
+    officer: "Casey · Leasing officer",
+    stage: "Signature",
+    docs: makeDocs("David Brooks", true),
+    partners: [],
+    activity: ["Dec 8 · Review completed; signature appointment needed."],
+    notes: ["Arrange required wet signature with resident."],
+    messages: [
+      {
+        from: "CHA",
+        text: "Your packet is ready for the signature step. Please contact your property team to arrange an appointment.",
+      },
+    ],
   },
 ];
-const roadmap = [
-  [
-    "Centralize information",
-    "Map stages in Yardi; establish baselines.",
-    "Launch dashboard MVP for residents, APMs and leasing officers.",
-    "Set targets and review monthly.",
-    "Iterate using staff feedback and data.",
-  ],
-  [
-    "Reduce pressure",
-    "Define stable fixed-income eligibility with compliance.",
-    "Gather resident input and draft policy.",
-    "Pilot at 2–3 properties; track time and errors.",
-    "Expand to eligible households after evaluation.",
-  ],
-  [
-    "Start verification earlier",
-    "Send employer requests alongside the recertification letter; check validity windows.",
-    "Proposed two-attempt rule, subject to policy and compliance approval.",
-    "Track unsuccessful verification against the reported 25% baseline.",
-    "Consider third-party verification if the rate remains high.",
-  ],
-  [
-    "Digitize with support",
-    "Survey access and language needs.",
-    "Assess Yardi portal options and requirements.",
-    "Pilot document upload at one property.",
-    "Expand status and eligible e-signatures; retain paper and required wet signatures.",
-  ],
-];
-
 function App() {
-  const [view, setView] = useState<View>("staff");
-  const [filter, setFilter] = useState("All cases");
+  const [applications, setApplications] = useState(initialApplications);
+  const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
+  const [applicantId, setApplicantId] = useState(initialApplications[0].id);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState("RC-1842");
-  const [attempts, setAttempts] = useState(2);
-  const [responded, setResponded] = useState(false);
-  const [docs, setDocs] = useState(initialDocs);
-  const [activity, setActivity] = useState([
-    "Dec 7 · Employer follow-up recorded; no response.",
-    "Dec 2 · Employer request sent alongside recertification letter.",
-  ]);
-  const [notice, setNotice] = useState("");
-  const [tour, setTour] = useState<number | null>(null);
+  const [stageFilter, setStageFilter] = useState("All statuses");
+  const [ownerFilter, setOwnerFilter] = useState("All teams");
+  const [detailTab, setDetailTab] = useState("Overview");
+  const [preview, setPreview] = useState<{
+    doc: Doc;
+    name: string;
+    applicationId: string;
+  } | null>(null);
+  const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
-  const activeCases = cases.map((c) =>
-    c.id === "RC-1842" && responded
-      ? {
-          ...c,
-          stage: "Review",
-          action: "Review employer response",
-          priority: "Staff review",
-        }
-      : c,
-  );
-  const currentCase = activeCases.find((c) => c.id === selected)!;
-  const filtered = activeCases.filter(
-    (c) =>
-      (filter === "All cases" ||
-        (filter === "Verification"
-          ? c.stage === "Verification"
-          : c.track === "Express candidate")) &&
-      `${c.name} ${c.id} ${c.property} ${c.owner}`
+  const [notice, setNotice] = useState("");
+  const inputs = useRef<Record<string, HTMLInputElement | null>>({});
+  const applicant = applications.find((a) => a.id === applicantId)!;
+  const selected = applications.find((a) => a.id === selectedId);
+  const filtered = applications.filter(
+    (a) =>
+      (stageFilter === "All statuses" || a.stage === stageFilter) &&
+      (ownerFilter === "All teams" || a.owner === ownerFilter) &&
+      `${a.name} ${a.id} ${a.property} ${a.officer} ${a.program}`
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
-  const received = docs.filter((d) => d.status !== "Needed").length;
-  function reset() {
-    setView("staff");
-    setFilter("All cases");
-    setQuery("");
-    setSelected("RC-1842");
-    setAttempts(2);
-    setResponded(false);
-    setDocs(initialDocs);
-    setActivity([
-      "Dec 7 · Employer follow-up recorded; no response.",
-      "Dec 2 · Employer request sent alongside recertification letter.",
-    ]);
-    setMessages([]);
+  function update(
+    id: string,
+    fn: (a: Application) => Application,
+    event: string,
+  ) {
+    setApplications((items) =>
+      items.map((a) =>
+        a.id === id
+          ? { ...fn(a), activity: [`Today · ${event}`, ...a.activity] }
+          : a,
+      ),
+    );
+    setNotice(event);
+  }
+  function updateDoc(
+    id: string,
+    docId: string,
+    fn: (d: Doc) => Doc,
+    event: string,
+  ) {
+    update(
+      id,
+      (a) => ({ ...a, docs: a.docs.map((d) => (d.id === docId ? fn(d) : d)) }),
+      event,
+    );
+  }
+  function upload(a: Application, d: Doc, file?: File) {
+    if (!file) return;
+    if (
+      !["application/pdf", "image/jpeg", "image/png"].includes(file.type) ||
+      file.size > 10 * 1024 * 1024
+    ) {
+      setNotice("Choose a PDF, JPG or PNG smaller than 10 MB.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    updateDoc(
+      a.id,
+      d.id,
+      (item) => ({
+        ...item,
+        name: file.name,
+        url,
+        mime: file.type,
+        status: "Submitted",
+        feedback: undefined,
+      }),
+      `${d.title} submitted for staff review.`,
+    );
+  }
+  function openCase(id: string) {
+    setSelectedId(id);
+    setDetailTab("Overview");
+    setNote("");
     setMessage("");
-    setTour(null);
-    setNotice("Demo reset to the original sample cases.");
   }
-  function tourStep(index: number) {
-    setTour(index);
-    setView(steps[index].view);
-    setSelected("RC-1842");
-    setFilter("All cases");
-    setQuery("");
-  }
-  return (
-    <div className="app-shell">
-      <div className="demo-banner">
-        <span>
-          <b>CHA staff walkthrough</b> · Fictional cases · No live Yardi
-          connection
-        </span>
-        <button onClick={reset}>
-          <RotateCcw size={13} /> Reset demo
-        </button>
-      </div>
-      <header className="topbar">
-        <div className="brand">
-          <div className="brand-mark">
-            <Building2 size={25} />
-          </div>
-          <div>
-            <strong>Cambridge Housing Authority</strong>
-            <span>Recertification workspace</span>
-          </div>
-        </div>
-        <button className="outline" onClick={() => tourStep(0)}>
-          Start 3-minute walkthrough <ArrowUpRight size={16} />
-        </button>
-      </header>
-      <nav className="tabs" aria-label="Workspace views">
-        {(
-          [
-            ["staff", "Staff workspace"],
-            ["resident", "Resident experience"],
-            ["roadmap", "Evidence & rollout"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            aria-current={view === id ? "page" : undefined}
-            onClick={() => setView(id)}
+  function documentList(a: Application, staff: boolean) {
+    return (
+      <div className="simple-doc-list">
+        {a.docs.map((d) => (
+          <article
+            className={`simple-doc ${d.status === "Needed" || d.status === "Needs correction" ? "needed" : d.status === "Approved" ? "approved" : "uploaded"}`}
+            key={d.id}
           >
-            {label}
-          </button>
-        ))}
-      </nav>
-      <main>
-        {tour !== null && (
-          <section className="tour" aria-label="Guided walkthrough">
-            <div>
-              <span className="eyebrow">Walkthrough · {tour + 1} of 4</span>
-              <h2>{steps[tour].title}</h2>
-              <p>{steps[tour].text}</p>
+            <div className="doc-status-icon">
+              <FileCheck2 size={20} />
             </div>
-            <div className="button-row">
-              {tour > 0 && (
-                <button className="outline" onClick={() => tourStep(tour - 1)}>
-                  Back
+            <div className="doc-main">
+              <span>{d.member}</span>
+              <h4>{d.title}</h4>
+              <p>{d.description}</p>
+              <small>{d.name ?? "Document not yet provided"}</small>
+              {d.feedback && (
+                <p className="feedback">
+                  <b>Staff request:</b> {d.feedback}
+                </p>
+              )}
+            </div>
+            <div className="doc-actions">
+              <strong>{d.status}</strong>
+              {d.name && (
+                <button
+                  onClick={() =>
+                    setPreview({ doc: d, name: a.name, applicationId: a.id })
+                  }
+                >
+                  <Eye size={15} /> View file
                 </button>
               )}
-              <button
-                className="primary"
-                onClick={() =>
-                  tour === 3 ? setTour(null) : tourStep(tour + 1)
-                }
-              >
-                {tour === 3 ? "Finish" : "Next"} <ArrowRight size={15} />
-              </button>
-              <button className="text-button" onClick={() => setTour(null)}>
-                Exit
-              </button>
-            </div>
-          </section>
-        )}
-        {view === "staff" && (
-          <>
-            <section className="page-heading">
-              <div>
-                <span className="eyebrow">
-                  Shared visibility. Clear next steps.
-                </span>
-                <h1>Keep recertification moving.</h1>
-                <p>
-                  Coordinate the work around each household, from the first
-                  letter to the signed rent notice.
-                </p>
-              </div>
-              <span className="snapshot">
-                <Clock3 size={15} /> Sample snapshot · Dec 9, 2026
-              </span>
-            </section>
-            <section className="metrics" aria-label="Report findings">
-              <article>
-                <span>On time or early</span>
-                <strong>
-                  70<span>%</span>
-                </strong>
-                <p>Recertifications, as reported</p>
-              </article>
-              <article className="metric-focus">
-                <span>Unsuccessful verification</span>
-                <strong>
-                  25<span>%</span>
-                </strong>
-                <p>Requires an Unable to Obtain form</p>
-              </article>
-              <article>
-                <span>Top reported bottleneck</span>
-                <strong>
-                  50<span>%</span>
-                </strong>
-                <p>Named verifying tenant information</p>
-              </article>
-              <article className="metric-note">
-                <span>Why this workspace?</span>
-                <h2>
-                  Less chasing.
-                  <br />
-                  More clarity.
-                </h2>
-                <p>
-                  Surface delays and coordinate support, not rank individual
-                  staff.
-                </p>
-              </article>
-            </section>
-            <p className="source-note">
-              Source: final project report, pp. 1–2. Staff survey N=17 plus
-              interviews; these are reported findings, not live dashboard
-              metrics.
-            </p>
-            <section className="workspace-grid">
-              <section className="panel queue">
-                <div className="section-heading">
-                  <div>
-                    <span className="eyebrow">Illustrative caseload</span>
-                    <h2>Recertification queue</h2>
-                  </div>
-                  <span className="count">{filtered.length} cases</span>
-                </div>
-                <div className="queue-tools">
-                  <div className="filters" aria-label="Filter cases">
-                    {["All cases", "Verification", "Express candidates"].map(
-                      (f) => (
-                        <button
-                          key={f}
-                          aria-pressed={filter === f}
-                          onClick={() => setFilter(f)}
-                        >
-                          {f}
-                        </button>
-                      ),
-                    )}
-                  </div>
-                  <label className="search">
-                    <Search size={16} />
-                    <input
-                      aria-label="Search cases"
-                      placeholder="Search name, ID, property or owner"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                    />
+              {staff ? (
+                <>
+                  <label className="sr-only" htmlFor={`${a.id}-${d.id}`}>
+                    Review {d.title}
                   </label>
-                </div>
-                <div className="case-list">
-                  {filtered.map((c) => (
-                    <button
-                      className={`case-row ${selected === c.id ? "selected" : ""}`}
-                      key={c.id}
-                      onClick={() => setSelected(c.id)}
-                      aria-pressed={selected === c.id}
-                    >
-                      <div className="case-title">
-                        <strong>{c.name}</strong>
-                        <span
-                          className={`badge ${c.stage === "Verification" ? "amber" : ""}`}
-                        >
-                          {c.stage}
-                        </span>
-                      </div>
-                      <span className="case-meta">
-                        {c.id} · {c.property} · Due {c.due}
-                      </span>
-                      <div className="case-next">
-                        <span>{c.action}</span>
-                        <ArrowRight size={17} />
-                      </div>
-                      <span className="case-owner">
-                        {c.owner}
-                        {c.track !== "Standard"
-                          ? " · Express candidate · eligibility unconfirmed"
-                          : ""}
-                      </span>
-                    </button>
-                  ))}
-                  {filtered.length === 0 && (
-                    <p className="empty">
-                      No cases match. Try another search or select All cases.
-                    </p>
-                  )}
-                </div>
-              </section>
-              <section className="panel case-detail" aria-label="Selected case">
-                <div className="section-heading">
-                  <div>
-                    <span className="eyebrow">
-                      {currentCase.id} · Sample case
-                    </span>
-                    <h2>{currentCase.name}</h2>
-                  </div>
-                  <span className="badge">{currentCase.priority}</span>
-                </div>
-                <div className="case-facts">
-                  <div>
-                    <span>Responsible team</span>
-                    <strong>{currentCase.owner}</strong>
-                  </div>
-                  <div>
-                    <span>Recertification due</span>
-                    <strong>{currentCase.due}, 2026</strong>
-                  </div>
-                </div>
-                {selected === "RC-1842" ? (
-                  <>
-                    <div className="focus-box">
-                      <span className="eyebrow">Verification · Employer</span>
-                      <h3>
-                        {responded
-                          ? "Response received. Review next."
-                          : "Waiting on employer response"}
-                      </h3>
-                      <p>
-                        {responded
-                          ? "The APM still needs to review the response before this case can advance."
-                          : "Resident documents and third-party verification are separate tasks. Follow up before this delay carries into review."}
-                      </p>
-                      <div className="attempts">
-                        {[1, 2, 3].map((n) => (
-                          <span key={n} className={n <= attempts ? "done" : ""}>
-                            {n <= attempts ? <Check size={13} /> : n}
-                          </span>
-                        ))}
-                        <b>{attempts} of 3 attempts logged</b>
-                      </div>
-                      <small>
-                        Three-attempt process described in the report. The
-                        proposed two-attempt approach is not enabled in this
-                        demo.
-                      </small>
-                    </div>
-                    <div className="button-row wrap">
-                      <button
-                        className="outline"
-                        disabled={attempts >= 3 || responded}
-                        onClick={() => {
-                          setAttempts((a) => a + 1);
-                          setActivity((a) => [
-                            "Demo · Third employer contact attempt logged; no response.",
-                            ...a,
-                          ]);
-                          setNotice(
-                            "Third attempt recorded in this demo. No message was sent.",
-                          );
-                        }}
-                      >
-                        Log follow-up
-                      </button>
-                      <button
-                        className="primary"
-                        disabled={responded}
-                        onClick={() => {
-                          setResponded(true);
-                          setActivity((a) => [
-                            "Demo · Employer response received; queued for APM review.",
-                            ...a,
-                          ]);
-                          setNotice(
-                            "Sample response recorded. Maria’s case is now awaiting staff review.",
-                          );
-                        }}
-                      >
-                        Record sample response <ArrowRight size={15} />
-                      </button>
-                    </div>
-                    {attempts === 3 && !responded && (
-                      <p className="callout">
-                        No response after three attempts: staff would review the
-                        Unable to Obtain pathway described in the report,
-                        including resident and CHA signatures. No form is
-                        automatically approved.
-                      </p>
-                    )}
-                    <h3 className="subheading">Verification activity</h3>
-                    <ul className="activity">
-                      {activity.map((a, i) => (
-                        <li key={i}>{a}</li>
-                      ))}
-                    </ul>
-                    <button
-                      className="text-button"
-                      onClick={() => setView("resident")}
-                    >
-                      View Maria’s resident checklist <ArrowUpRight size={15} />
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="focus-box">
-                      <span className="eyebrow">
-                        Next action · {currentCase.stage}
-                      </span>
-                      <h3>{currentCase.action}</h3>
-                      <p>
-                        {selected === "RC-1843"
-                          ? "Fixed-income scenario for an express-lane pilot. Compliance must define eligibility before any household is fast-tracked."
-                          : selected === "RC-1844"
-                            ? "Tax-credit compliance review is a distinct handoff. Keep the responsible team and outstanding requirements visible."
-                            : "Digital document receipt does not replace a required in-person visit or wet signature."}
-                      </p>
-                    </div>
-                    <p className="detail-note">
-                      This sample illustrates a different handoff. Use Maria’s
-                      case to demonstrate verification actions.
-                    </p>
-                    <button
-                      className="outline"
-                      onClick={() => setSelected("RC-1842")}
-                    >
-                      Open verification example <ArrowRight size={15} />
-                    </button>
-                  </>
-                )}
-              </section>
-            </section>
-            <section className="handoff panel">
-              <div>
-                <span className="eyebrow">A shared process</span>
-                <h2>Every handoff has an owner.</h2>
-              </div>
-              <ol>
-                {[
-                  "Letter & packet",
-                  "Documents",
-                  "Verification",
-                  "Review / compliance",
-                  "Signed rent notice",
-                ].map((s, i) => (
-                  <li key={s}>
-                    <span>{i + 1}</span>
-                    <strong>{s}</strong>
-                    <small>
-                      {
-                        [
-                          "APM + resident",
-                          "Resident + APM",
-                          "APM + third parties",
-                          "Leasing / compliance",
-                          "Resident + CHA",
-                        ][i]
-                      }
-                    </small>
-                  </li>
-                ))}
-              </ol>
-              <p>
-                Verification can start alongside the letter. Review and
-                signature remain separate from document receipt.
-              </p>
-            </section>
-          </>
-        )}
-        {view === "resident" && (
-          <>
-            <section className="page-heading">
-              <div>
-                <span className="eyebrow">
-                  Resident experience · Maria Santos · Fictional household
-                </span>
-                <h1>Your next step, made clear.</h1>
-                <p>
-                  A household-specific checklist, visible progress and a way to
-                  ask for help.
-                </p>
-              </div>
-              <span className="badge">Long-term portal concept</span>
-            </section>
-            <section className="resident-hero">
-              <div>
-                <span className="eyebrow">Recertification · RC-1842</span>
-                <h2>
-                  {received === docs.length
-                    ? "Your documents are ready for staff review."
-                    : "Please add your current income documents."}
-                </h2>
-                <p>
-                  Sample document deadline: Dec 14, 2026 · Recertification due:
-                  Dec 18, 2026
-                </p>
-                <p>
-                  Receiving your documents does not mean your recertification is
-                  complete.
-                </p>
-              </div>
-              <div className="resident-progress">
-                <strong>
-                  {received}/{docs.length}
-                </strong>
-                <span>items received or reviewed</span>
-                <progress
-                  value={received}
-                  max={docs.length}
-                  aria-label="Checklist items received or reviewed"
-                />
-              </div>
-            </section>
-            <div className="resident-grid">
-              <section className="panel">
-                <div className="section-heading">
-                  <div>
-                    <span className="eyebrow">Tailored to your household</span>
-                    <h2>Your checklist</h2>
-                  </div>
-                  <FileCheck2 size={23} />
-                </div>
-                <p className="detail-note">
-                  Illustrative requests only. Your APM would confirm the
-                  documents and dates needed for your household.
-                </p>
-                {docs.map((d, i) => (
-                  <article className="document" key={d.title}>
-                    <div
-                      className={`doc-icon ${d.status === "Needed" ? "pending" : ""}`}
-                    >
-                      <FileCheck2 size={20} />
-                    </div>
-                    <div>
-                      <span className="eyebrow">{d.member}</span>
-                      <h3>{d.title}</h3>
-                      <p>{d.detail}</p>
-                      <span
-                        className={`badge ${d.status === "Needed" ? "amber" : ""}`}
-                      >
-                        {d.status}
-                      </span>
-                      {d.status === "Received" && (
-                        <small>Awaiting staff review</small>
-                      )}
-                    </div>
-                    <button
-                      className="outline"
-                      disabled={d.status !== "Needed"}
-                      onClick={() => {
-                        setDocs((items) =>
-                          items.map((item, j) =>
-                            j === i ? { ...item, status: "Received" } : item,
-                          ),
+                  <select
+                    id={`${a.id}-${d.id}`}
+                    value={d.status}
+                    onChange={(e) =>
+                      updateDoc(
+                        a.id,
+                        d.id,
+                        (item) => ({
+                          ...item,
+                          status: e.target.value as DocStatus,
+                        }),
+                        `${d.title}: ${e.target.value}.`,
+                      )
+                    }
+                  >
+                    <option>Needed</option>
+                    <option disabled={!d.name}>Submitted</option>
+                    <option disabled={!d.name}>Approved</option>
+                    <option>Needs correction</option>
+                  </select>
+                  <label className="sr-only" htmlFor={`feedback-${d.id}`}>
+                    Correction instructions for {d.title}
+                  </label>
+                  <input
+                    id={`feedback-${d.id}`}
+                    className="feedback-input"
+                    placeholder="Instructions for applicant"
+                    defaultValue={d.feedback ?? ""}
+                    key={`${a.id}-${d.id}-feedback`}
+                    onBlur={(e) => {
+                      if (e.target.value !== (d.feedback ?? ""))
+                        updateDoc(
+                          a.id,
+                          d.id,
+                          (item) => ({ ...item, feedback: e.target.value }),
+                          `Instructions updated for ${d.title}.`,
                         );
-                        setNotice(
-                          "Sample document received in this demo. No file was uploaded.",
-                        );
-                      }}
-                    >
-                      {d.status === "Needed" ? (
-                        "Add sample document"
-                      ) : (
-                        <>
-                          <CheckCircle2 size={15} /> On file
-                        </>
-                      )}
-                    </button>
-                  </article>
-                ))}
-                <div className="callout">
-                  <strong>What happens next?</strong>
-                  <p>
-                    {responded
-                      ? "The employer response is with your APM for review."
-                      : "CHA is following up with your employer. This is a staff task; you do not need to send the same document again."}{" "}
-                    Your APM would confirm any additional requests and signature
-                    arrangements.
-                  </p>
-                </div>
-              </section>
-              <aside className="panel">
-                <span className="eyebrow">Stay connected</span>
-                <h2>Ask your property team</h2>
-                <p className="detail-note">
-                  Sample message composer. Messages stay in this demo and are
-                  not sent to CHA.
-                </p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!message.trim()) return;
-                    setMessages((m) => [...m, message.trim()]);
-                    setMessage("");
-                    setNotice(
-                      "Sample message added locally. It was not sent to CHA.",
-                    );
-                  }}
-                >
-                  <label htmlFor="resident-message">Your question</label>
-                  <textarea
-                    id="resident-message"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="For example: I need help getting my income documents."
-                    required
+                    }}
                   />
-                  <button className="primary" disabled={!message.trim()}>
-                    Add demo message <ArrowRight size={16} />
+                </>
+              ) : (
+                <>
+                  <input
+                    ref={(el) => {
+                      inputs.current[d.id] = el;
+                    }}
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    aria-label={`Upload ${d.title}`}
+                    onChange={(e) => {
+                      upload(a, d, e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                  <button onClick={() => inputs.current[d.id]?.click()}>
+                    <UploadCloud size={15} />
+                    {d.name ? "Replace" : "Upload"}
                   </button>
-                </form>
-                {messages.map((m, i) => (
-                  <div className="message" key={i}>
-                    <span className="eyebrow">Demo message · Not sent</span>
-                    <p>{m}</p>
-                  </div>
-                ))}
-                <div className="support">
-                  <Users size={22} />
-                  <h3>Keep a supported route open.</h3>
-                  <p>
-                    Paper packets, in-person help and language assistance remain
-                    part of the proposed service. Required wet signatures still
-                    need an appropriate appointment.
-                  </p>
-                </div>
-              </aside>
+                  {d.name && d.status !== "Approved" && (
+                    <button
+                      aria-label={`Remove ${d.title}`}
+                      onClick={() =>
+                        updateDoc(
+                          a.id,
+                          d.id,
+                          (item) => ({
+                            ...item,
+                            name: undefined,
+                            url: undefined,
+                            mime: undefined,
+                            status: "Needed",
+                          }),
+                          `${d.title} removed.`,
+                        )
+                      }
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  )}
+                </>
+              )}
             </div>
-          </>
-        )}
-        {view === "roadmap" && (
-          <>
-            <section className="page-heading">
-              <div>
-                <span className="eyebrow">
-                  From findings to a measured pilot
-                </span>
-                <h1>Start small. Learn. Expand.</h1>
-                <p>
-                  The report’s four recommendations, with the safeguards needed
-                  to make them work.
-                </p>
-              </div>
-              <span className="badge">
-                Proposed roadmap · Not adopted policy
+          </article>
+        ))}
+      </div>
+    );
+  }
+  function timeline(a: Application) {
+    return (
+      <section className="panel process-panel">
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">Application process</span>
+            <h3>Current status: {a.stage}</h3>
+          </div>
+        </div>
+        <div className="process-steps">
+          {stages.map((s, i) => (
+            <article
+              key={s}
+              className={
+                i < stages.indexOf(a.stage) || a.stage === "Complete"
+                  ? "complete"
+                  : s === a.stage
+                    ? "current"
+                    : "upcoming"
+              }
+            >
+              <span>
+                {i < stages.indexOf(a.stage) || a.stage === "Complete" ? (
+                  <CheckCircle2 size={16} />
+                ) : (
+                  i + 1
+                )}
               </span>
-            </section>
-            <section className="evidence-grid">
-              <article className="panel">
-                <span className="eyebrow">The central finding</span>
-                <h2>Verification is the biggest reported source of delay.</h2>
-                <div className="bars">
-                  {[
-                    ["Verifying tenant information", 50],
-                    ["Submitting correct documents", 27],
-                    ["Other factors", 23],
-                  ].map(([label, value]) => (
-                    <div key={label}>
-                      <div>
-                        <span>{label}</span>
-                        <b>{value}%</b>
-                      </div>
-                      <progress
-                        value={Number(value)}
-                        max={100}
-                        aria-label={`${label}: ${value}%`}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <p className="source-note">
-                  Share of respondents naming the factor most affecting on-time,
-                  error-free recertifications. Percentages as reported; staff
-                  survey N=17, report p. 1.
-                </p>
+              <strong>{s}</strong>
+              <small>
+                {
+                  [
+                    "Applicant & property team",
+                    "CHA & third parties",
+                    "Assigned officer",
+                    "Applicant & CHA",
+                    "File closed",
+                  ][i]
+                }
+              </small>
+            </article>
+          ))}
+        </div>
+        <p className="helper">
+          Document receipt and third-party verification are tracked separately.
+          CHA staff update the application stage.
+        </p>
+      </section>
+    );
+  }
+  function messages(a: Application, staff: boolean) {
+    return (
+      <section className="panel">
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">Applicant communication</span>
+            <h3>
+              <MessageCircle size={18} /> Messages
+            </h3>
+          </div>
+        </div>
+        <div className="message-list">
+          {a.messages.length ? (
+            a.messages.map((m, i) => (
+              <article key={i} className={m.from === "CHA" ? "from-cha" : ""}>
+                <b>{m.from === "CHA" ? "CHA property team" : a.name}</b>
+                <p>{m.text}</p>
               </article>
-              <article className="panel">
-                <span className="eyebrow">
-                  Measure the process, not the person
-                </span>
-                <h2>Establish baselines before setting targets.</h2>
-                <ul className="measure-list">
-                  <li>On-time completion · report baseline: 70%</li>
-                  <li>Unsuccessful verification · report baseline: 25%</li>
-                  <li>Time at each handoff · establish baseline</li>
-                  <li>Repeat requests and errors · establish baseline</li>
-                  <li>Resident access and assistance needs · survey first</li>
-                </ul>
-                <p className="detail-note">
-                  Proposed monthly review after baseline collection. No invented
-                  targets or claims of improvement.
-                </p>
-              </article>
-            </section>
-            <section className="panel">
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">
-                    Implementation roadmap · Adapted from report p. 3
-                  </span>
-                  <h2>Four workstreams, phased over 24 months</h2>
-                </div>
-              </div>
-              <div
-                className="table-scroll"
-                tabIndex={0}
-                role="region"
-                aria-label="Scrollable implementation roadmap"
-              >
-                <table>
-                  <thead>
-                    <tr>
-                      {[
-                        "Workstream",
-                        "0–3 months",
-                        "3–6 months",
-                        "6–12 months",
-                        "12–24 months",
-                      ].map((h) => (
-                        <th key={h} scope="col">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {roadmap.map((row) => (
-                      <tr key={row[0]}>
-                        <th scope="row">{row[0]}</th>
-                        {row.slice(1).map((cell) => (
-                          <td key={cell}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-            <section className="guardrails">
-              {[
-                [
-                  "Connect to Yardi once",
-                  "Avoid duplicate entry and stale data. Define a source of truth, role-based access and who can see resident information.",
+            ))
+          ) : (
+            <p className="helper">No messages yet.</p>
+          )}
+        </div>
+        <form
+          className="message-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!message.trim()) return;
+            update(
+              a.id,
+              (item) => ({
+                ...item,
+                messages: [
+                  ...item.messages,
+                  { from: staff ? "CHA" : "Applicant", text: message.trim() },
                 ],
-                [
-                  "Confirm policy before piloting",
-                  "Express-lane criteria and fewer verification attempts need compliance review. Check document validity and define a fallback.",
-                ],
-                [
-                  "Keep assistance available",
-                  "Test with elderly, limited-English and low-internet households. Retain paper, staff assistance and required wet signatures.",
-                ],
-              ].map(([title, body]) => (
-                <article className="panel" key={title}>
-                  <CheckCircle2 size={22} />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </section>
-            <p className="source-note">
-              Source: Cambridge Housing Authority Recertification Redesign Final
-              Report · Toby Arment, TJ Cha, Lauren Mitchell and Emma Voligny ·
-              pp. 1–3. This prototype demonstrates recommendations; it does not
-              implement Yardi integration, access control, document storage or
-              policy changes.
-            </p>
-          </>
-        )}
-        <div className="live-status" role="status" aria-live="polite">
+              }),
+              "Message added to application.",
+            );
+            setMessage("");
+          }}
+        >
+          <label htmlFor="message">
+            {staff ? "Message to applicant" : "Message your property team"}
+          </label>
+          <textarea
+            id="message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            rows={3}
+            required
+          />
+          <button className="primary-button" disabled={!message.trim()}>
+            <Send size={16} /> Send message
+          </button>
+        </form>
+        <p className="helper">
+          Messages are shared between the two demo views only.
+        </p>
+      </section>
+    );
+  }
+  return (
+    <main className="app-shell">
+      <div className="dashboard">
+        <div className="demo-line">
+          MVP preview · Fictional records · No live CHA connection · Changes
+          last until refresh
+        </div>
+        <header className="topbar">
+          <div>
+            <h1>CAMBRIDGE HOUSING AUTHORITY</h1>
+            <p className="helper">Application & recertification dashboard</p>
+          </div>
+          <div className="portal-switch" aria-label="Portal view">
+            <button
+              aria-pressed={portal === "applicant"}
+              onClick={() => {
+                setPortal("applicant");
+                setMessage("");
+              }}
+            >
+              <UserRound size={17} /> Applicant portal
+            </button>
+            <button
+              aria-pressed={portal === "staff"}
+              onClick={() => {
+                setPortal("staff");
+                setMessage("");
+              }}
+            >
+              <Building2 size={17} /> CHA staff & officers
+            </button>
+          </div>
+        </header>
+        <div role="status" className={`notice ${notice ? "visible" : ""}`}>
           {notice}
         </div>
-      </main>
-      <footer>
-        <span>CHA recertification redesign · Staff discussion prototype</span>
-        <span>Sample data only · Changes reset on refresh</span>
-      </footer>
-    </div>
+        {portal === "applicant" ? (
+          <>
+            <div className="portal-heading">
+              <h2>My applications</h2>
+              <label>
+                Preview applicant{" "}
+                <select
+                  value={applicantId}
+                  onChange={(e) => {
+                    setApplicantId(e.target.value);
+                    setMessage("");
+                  }}
+                >
+                  {applications.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <section className="hero simple-hero">
+              <div className="hero-main">
+                <span className="status-pill">
+                  {applicant.id} · {applicant.type}
+                </span>
+                <h2>Welcome, {applicant.name.split(" ")[0]}</h2>
+                <p>
+                  {
+                    applicant.docs.filter(
+                      (d) =>
+                        d.status === "Needed" ||
+                        d.status === "Needs correction",
+                    ).length
+                  }{" "}
+                  document(s) need your attention. Track your application and
+                  keep your documents together.
+                </p>
+                <div className="hero-actions">
+                  <button
+                    onClick={() =>
+                      document
+                        .getElementById("checklist")
+                        ?.scrollIntoView({ behavior: "smooth" })
+                    }
+                  >
+                    <UploadCloud size={18} /> Review documents
+                  </button>
+                  <button
+                    className="secondary"
+                    onClick={() =>
+                      document
+                        .getElementById("applicant-messages")
+                        ?.scrollIntoView({ behavior: "smooth" })
+                    }
+                  >
+                    <Send size={18} /> Message CHA
+                  </button>
+                </div>
+              </div>
+              <aside className="quick-card">
+                <strong>
+                  {
+                    applicant.docs.filter(
+                      (d) =>
+                        d.status === "Approved" || d.status === "Submitted",
+                    ).length
+                  }
+                  /{applicant.docs.length}
+                </strong>
+                <span>documents received</span>
+                <div
+                  className="mini-progress"
+                  style={
+                    {
+                      "--progress": `${(applicant.docs.filter((d) => d.status === "Approved" || d.status === "Submitted").length / applicant.docs.length) * 100}%`,
+                    } as CSSProperties
+                  }
+                >
+                  <i />
+                </div>
+                <small>Due {applicant.due}</small>
+                <small>Received documents still require staff review.</small>
+              </aside>
+            </section>
+            {timeline(applicant)}
+            <section className="content-grid">
+              <section className="panel">
+                <div className="panel-heading">
+                  <div>
+                    <span className="eyebrow">Your application</span>
+                    <h3>{applicant.program}</h3>
+                  </div>
+                  <b>{applicant.stage}</b>
+                </div>
+                <dl className="facts">
+                  <div>
+                    <dt>Application type</dt>
+                    <dd>{applicant.type}</dd>
+                  </div>
+                  <div>
+                    <dt>Property / program</dt>
+                    <dd>{applicant.property}</dd>
+                  </div>
+                  <div>
+                    <dt>Your property team</dt>
+                    <dd>{applicant.owner}</dd>
+                  </div>
+                  <div>
+                    <dt>Assigned officer</dt>
+                    <dd>{applicant.officer}</dd>
+                  </div>
+                </dl>
+              </section>
+              <section className="panel">
+                <span className="eyebrow">What CHA is working on</span>
+                <h3>Verification & review</h3>
+                <p className="helper">
+                  {
+                    applicant.partners.filter((p) => p.status !== "Verified")
+                      .length
+                  }{" "}
+                  external request(s) remain open. Your team will contact you if
+                  more information is needed.
+                </p>
+                <p className="helper">
+                  Need help? Use messages to ask about paper submission,
+                  language assistance or an appointment.
+                </p>
+              </section>
+            </section>
+            <section id="checklist" className="panel">
+              <div className="panel-heading">
+                <div>
+                  <span className="eyebrow">Next steps</span>
+                  <h3>Document checklist</h3>
+                </div>
+                <span className="helper">PDF, JPG or PNG · Up to 10 MB</span>
+              </div>
+              {documentList(applicant, false)}
+            </section>
+            <div id="applicant-messages">{messages(applicant, false)}</div>
+          </>
+        ) : (
+          <>
+            <div className="portal-heading">
+              <div>
+                <span className="eyebrow">CHA staff & officers</span>
+                <h2>
+                  {selected ? "Application file" : "Applications workspace"}
+                </h2>
+              </div>
+              {selected && (
+                <button
+                  className="secondary-button"
+                  onClick={() => setSelectedId(null)}
+                >
+                  <ArrowLeft size={16} /> All applications
+                </button>
+              )}
+            </div>
+            {!selected ? (
+              <>
+                <section className="metrics staff-metrics">
+                  {[
+                    [FolderOpen, applications.length, "Application files"],
+                    [
+                      UploadCloud,
+                      applications.filter((a) =>
+                        a.docs.some(
+                          (d) =>
+                            d.status === "Needed" ||
+                            d.status === "Needs correction",
+                        ),
+                      ).length,
+                      "Awaiting documents",
+                    ],
+                    [
+                      Clock3,
+                      applications.reduce(
+                        (n, a) =>
+                          n +
+                          a.partners.filter(
+                            (p) => p.status === "Awaiting response",
+                          ).length,
+                        0,
+                      ),
+                      "Third-party responses pending",
+                    ],
+                    [
+                      FileCheck2,
+                      applications.filter((a) => a.stage === "Officer review")
+                        .length,
+                      "Officer review",
+                    ],
+                  ].map(([Icon, n, label]) => {
+                    const I = Icon as typeof FolderOpen;
+                    return (
+                      <article key={String(label)}>
+                        <I size={25} />
+                        <strong>{String(n)}</strong>
+                        <span>{String(label)}</span>
+                      </article>
+                    );
+                  })}
+                </section>
+                <section className="panel">
+                  <div className="panel-heading">
+                    <div>
+                      <span className="eyebrow">Application directory</span>
+                      <h3>Find and open a file</h3>
+                    </div>
+                    <b>{filtered.length} results</b>
+                  </div>
+                  <div className="directory-toolbar">
+                    <label className="search-box">
+                      <Search size={18} />
+                      <input
+                        aria-label="Search applications"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search applicant, file ID, property or officer"
+                      />
+                    </label>
+                    <select
+                      aria-label="Filter application status"
+                      value={stageFilter}
+                      onChange={(e) => setStageFilter(e.target.value)}
+                    >
+                      <option>All statuses</option>
+                      {stages.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Filter assigned team"
+                      value={ownerFilter}
+                      onChange={(e) => setOwnerFilter(e.target.value)}
+                    >
+                      <option>All teams</option>
+                      {applications.map((a) => (
+                        <option key={a.id}>{a.owner}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          {[
+                            "Applicant / file",
+                            "Program",
+                            "Status",
+                            "Assigned team",
+                            "Due",
+                            "Third parties",
+                            "",
+                          ].map((t, i) => (
+                            <th key={i}>{t}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filtered.map((a) => (
+                          <tr key={a.id}>
+                            <td>
+                              <strong>{a.name}</strong>
+                              <small>{a.id}</small>
+                            </td>
+                            <td>
+                              {a.program}
+                              <small>{a.type}</small>
+                            </td>
+                            <td>
+                              <span className="status-badge">{a.stage}</span>
+                            </td>
+                            <td>
+                              {a.owner}
+                              <small>{a.officer}</small>
+                            </td>
+                            <td>{a.due}</td>
+                            <td>
+                              {
+                                a.partners.filter(
+                                  (p) => p.status !== "Verified",
+                                ).length
+                              }{" "}
+                              open / {a.partners.length} linked
+                            </td>
+                            <td>
+                              <button
+                                className="primary-button"
+                                onClick={() => openCase(a.id)}
+                                aria-label={`Open file for ${a.name}`}
+                              >
+                                <FolderOpen size={15} /> Open file
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {!filtered.length && (
+                    <p className="empty">
+                      No matching applications. Adjust your search or filters.
+                    </p>
+                  )}
+                </section>
+              </>
+            ) : (
+              <>
+                <section className="file-header panel">
+                  <div>
+                    <span className="eyebrow">
+                      {selected.id} · {selected.type}
+                    </span>
+                    <h2>{selected.name}</h2>
+                    <p>
+                      {selected.program} · {selected.property} · Household of{" "}
+                      {selected.household}
+                    </p>
+                  </div>
+                  <label>
+                    Application status
+                    <select
+                      value={selected.stage}
+                      onChange={(e) =>
+                        update(
+                          selected.id,
+                          (a) => ({ ...a, stage: e.target.value as Stage }),
+                          `Application stage changed to ${e.target.value}.`,
+                        )
+                      }
+                    >
+                      {stages.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                </section>
+                <nav
+                  className="file-tabs"
+                  aria-label="Application file sections"
+                >
+                  {[
+                    "Overview",
+                    "Documents",
+                    "Third parties",
+                    "Notes & activity",
+                    "Messages",
+                  ].map((t) => (
+                    <button
+                      key={t}
+                      aria-current={detailTab === t ? "page" : undefined}
+                      onClick={() => {
+                        setDetailTab(t);
+                        setMessage("");
+                      }}
+                    >
+                      {t}
+                      {t === "Documents"
+                        ? ` (${selected.docs.length})`
+                        : t === "Third parties"
+                          ? ` (${selected.partners.length})`
+                          : ""}
+                    </button>
+                  ))}
+                </nav>
+                {detailTab === "Overview" && (
+                  <>
+                    {timeline(selected)}
+                    <section className="content-grid">
+                      <section className="panel">
+                        <div className="panel-heading">
+                          <h3>Application details</h3>
+                          <Users size={20} />
+                        </div>
+                        <dl className="facts">
+                          <div>
+                            <dt>Household</dt>
+                            <dd>{selected.household} members</dd>
+                          </div>
+                          <div>
+                            <dt>Deadline</dt>
+                            <dd>{selected.due}</dd>
+                          </div>
+                          <div>
+                            <dt>Property team</dt>
+                            <dd>{selected.owner}</dd>
+                          </div>
+                          <div>
+                            <dt>Leasing / program officer</dt>
+                            <dd>{selected.officer}</dd>
+                          </div>
+                        </dl>
+                        <label className="field-label">
+                          Assign officer
+                          <select
+                            value={selected.officer}
+                            onChange={(e) =>
+                              update(
+                                selected.id,
+                                (a) => ({ ...a, officer: e.target.value }),
+                                "Assigned officer updated.",
+                              )
+                            }
+                          >
+                            {[
+                              ...new Set(applications.map((a) => a.officer)),
+                            ].map((o) => (
+                              <option key={o}>{o}</option>
+                            ))}
+                          </select>
+                        </label>
+                      </section>
+                      <section className="panel">
+                        <div className="panel-heading">
+                          <h3>Outstanding work</h3>
+                        </div>
+                        <div className="summary-list">
+                          <button
+                            className="work-item"
+                            onClick={() => setDetailTab("Documents")}
+                          >
+                            <UploadCloud size={20} />
+                            <span>
+                              <strong>
+                                {
+                                  selected.docs.filter(
+                                    (d) => d.status !== "Approved",
+                                  ).length
+                                }{" "}
+                                documents to collect or review
+                              </strong>
+                              <small>Open document checklist</small>
+                            </span>
+                          </button>
+                          <button
+                            className="work-item"
+                            onClick={() => setDetailTab("Third parties")}
+                          >
+                            <Clock3 size={20} />
+                            <span>
+                              <strong>
+                                {
+                                  selected.partners.filter(
+                                    (p) => p.status !== "Verified",
+                                  ).length
+                                }{" "}
+                                third-party requests open
+                              </strong>
+                              <small>
+                                Open verification and compliance tracker
+                              </small>
+                            </span>
+                          </button>
+                        </div>
+                      </section>
+                    </section>
+                  </>
+                )}
+                {detailTab === "Documents" && (
+                  <section className="panel">
+                    <div className="panel-heading">
+                      <div>
+                        <span className="eyebrow">
+                          Individual application documents
+                        </span>
+                        <h3>Files & review</h3>
+                      </div>
+                    </div>
+                    <p className="helper">
+                      Open a file, update its review status, or add instructions
+                      for the applicant. Instructions save when you leave the
+                      field.
+                    </p>
+                    {documentList(selected, true)}
+                  </section>
+                )}
+                {detailTab === "Third parties" && (
+                  <section className="panel">
+                    <div className="panel-heading">
+                      <div>
+                        <span className="eyebrow">
+                          Organizations working on this application
+                        </span>
+                        <h3>Verification & compliance partners</h3>
+                      </div>
+                      <b>{selected.partners.length} linked</b>
+                    </div>
+                    <p className="helper">
+                      Track the household member, request, contact attempts and
+                      response for each partner. Contact details shown here are
+                      fictional.
+                    </p>
+                    {selected.partners.length ? (
+                      selected.partners.map((p) => (
+                        <article className="partner-card" key={p.id}>
+                          <div className="partner-heading">
+                            <div>
+                              <span className="eyebrow">{p.role}</span>
+                              <h3>{p.name}</h3>
+                              <p>{p.contact}</p>
+                            </div>
+                            <span className="status-badge">{p.status}</span>
+                          </div>
+                          <dl className="facts">
+                            <div>
+                              <dt>Household member</dt>
+                              <dd>{p.member}</dd>
+                            </div>
+                            <div>
+                              <dt>Request</dt>
+                              <dd>{p.request}</dd>
+                            </div>
+                            <div>
+                              <dt>Follow-up due</dt>
+                              <dd>{p.due}</dd>
+                            </div>
+                            <div>
+                              <dt>Last activity</dt>
+                              <dd>
+                                {p.updated} · {p.attempts} contact attempt(s)
+                              </dd>
+                            </div>
+                          </dl>
+                          <div className="partner-actions">
+                            <label>
+                              Request status
+                              <select
+                                aria-label={`Status for ${p.name}`}
+                                value={p.status}
+                                onChange={(e) =>
+                                  update(
+                                    selected.id,
+                                    (a) => ({
+                                      ...a,
+                                      partners: a.partners.map((item) =>
+                                        item.id === p.id
+                                          ? {
+                                              ...item,
+                                              status: e.target
+                                                .value as Partner["status"],
+                                              updated: "Today",
+                                            }
+                                          : item,
+                                      ),
+                                    }),
+                                    `${p.name}: ${e.target.value}.`,
+                                  )
+                                }
+                              >
+                                {[
+                                  "Not requested",
+                                  "Awaiting response",
+                                  "Response received",
+                                  "Verified",
+                                ].map((s) => (
+                                  <option key={s}>{s}</option>
+                                ))}
+                              </select>
+                            </label>
+                            <button
+                              className="secondary-button"
+                              disabled={p.status === "Verified"}
+                              onClick={() =>
+                                update(
+                                  selected.id,
+                                  (a) => ({
+                                    ...a,
+                                    partners: a.partners.map((item) =>
+                                      item.id === p.id
+                                        ? {
+                                            ...item,
+                                            attempts: item.attempts + 1,
+                                            updated: "Today",
+                                            status:
+                                              item.status === "Not requested"
+                                                ? "Awaiting response"
+                                                : item.status,
+                                          }
+                                        : item,
+                                    ),
+                                  }),
+                                  `Contact attempt logged for ${p.name}.`,
+                                )
+                              }
+                            >
+                              Log contact attempt
+                            </button>
+                          </div>
+                        </article>
+                      ))
+                    ) : (
+                      <p className="empty">
+                        No third parties are linked to this application.
+                      </p>
+                    )}
+                  </section>
+                )}
+                {detailTab === "Notes & activity" && (
+                  <div className="content-grid">
+                    <section className="panel">
+                      <h3>Internal staff notes</h3>
+                      <p className="helper">
+                        Visible in the staff workspace only.
+                      </p>
+                      <form
+                        className="message-form"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          if (!note.trim()) return;
+                          update(
+                            selected.id,
+                            (a) => ({ ...a, notes: [note.trim(), ...a.notes] }),
+                            "Internal staff note added.",
+                          );
+                          setNote("");
+                        }}
+                      >
+                        <label htmlFor="staff-note">Add a note</label>
+                        <textarea
+                          id="staff-note"
+                          value={note}
+                          onChange={(e) => setNote(e.target.value)}
+                          rows={3}
+                          required
+                        />
+                        <button
+                          className="primary-button"
+                          disabled={!note.trim()}
+                        >
+                          Save note
+                        </button>
+                      </form>
+                      {selected.notes.map((n, i) => (
+                        <p className="staff-note" key={i}>
+                          {n}
+                        </p>
+                      ))}
+                    </section>
+                    <section className="panel activity-panel">
+                      <h3>Application activity</h3>
+                      {selected.activity.map((a, i) => (
+                        <p className="staff-note" key={i}>
+                          {a}
+                        </p>
+                      ))}
+                    </section>
+                  </div>
+                )}
+                {detailTab === "Messages" && messages(selected, true)}
+              </>
+            )}
+          </>
+        )}
+        <footer className="mvp-footer">
+          Cambridge Housing Authority · Applicant and staff workspace MVP
+        </footer>
+      </div>
+      {preview && (
+        <div
+          className="file-overlay"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setPreview(null);
+          }}
+        >
+          <section
+            className="file-viewer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="file-title"
+          >
+            <header>
+              <div>
+                <span className="eyebrow">
+                  {preview.applicationId} · {preview.name}
+                </span>
+                <h3 id="file-title">{preview.doc.name}</h3>
+              </div>
+              <button
+                className="icon-button"
+                autoFocus
+                aria-label="Close file preview"
+                onClick={() => setPreview(null)}
+              >
+                <X size={20} />
+              </button>
+            </header>
+            {preview.doc.url ? (
+              <>
+                {preview.doc.mime === "application/pdf" ? (
+                  <iframe src={preview.doc.url} title={preview.doc.title} />
+                ) : (
+                  <img src={preview.doc.url} alt={preview.doc.title} />
+                )}
+                <a
+                  className="primary-button"
+                  href={preview.doc.url}
+                  download={preview.doc.name}
+                >
+                  <Download size={16} /> Download file
+                </a>
+              </>
+            ) : (
+              <div className="sample-document">
+                <FileCheck2 size={42} />
+                <span className="eyebrow">Sample document record</span>
+                <h2>{preview.doc.title}</h2>
+                <p>{preview.doc.description}</p>
+                <dl className="facts">
+                  <div>
+                    <dt>Applicant</dt>
+                    <dd>{preview.name}</dd>
+                  </div>
+                  <div>
+                    <dt>Household member</dt>
+                    <dd>{preview.doc.member}</dd>
+                  </div>
+                  <div>
+                    <dt>Review status</dt>
+                    <dd>{preview.doc.status}</dd>
+                  </div>
+                </dl>
+                <p>
+                  This seeded record has no attached personal document. Upload a
+                  test PDF or image in the applicant portal to preview its
+                  actual contents here.
+                </p>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+    </main>
   );
 }
 export default App;

@@ -1,28 +1,24 @@
-# CHA Recertification Workspace
+# CHA Application Dashboard MVP
 
-A staff walkthrough prototype based on the **Cambridge Housing Authority Recertification Redesign Final Report** by Toby Arment, TJ Cha, Lauren Mitchell and Emma Voligny (pp. 1–3).
+Two connected views in the original blue-and-white dashboard layout:
 
-## Three-minute walkthrough
+- **Applicant portal:** application details, status timeline, assigned staff, document upload and preview, correction instructions, and messages.
+- **CHA staff & officers:** searchable application directory with status and team filters. Open each application to see household and program details, assigned officer, document files, third parties, internal notes, activity and applicant messages.
 
-Use **Start 3-minute walkthrough** for the four-step presentation guide.
+## Try the workflow
 
-1. **Staff workspace (45 seconds):** Introduce the report findings, then the sample queue. Filter by verification or search by resident, case ID, property or owner. Select another case to show the handoffs and express-lane eligibility caveat.
-2. **Verification (60 seconds):** Open Maria Santos. Log the third follow-up to reveal the Unable to Obtain pathway. Record a sample response to move the case to staff review. Receipt does not approve verification or complete recertification.
-3. **Resident experience (45 seconds):** Add a sample income document. Show the distinction between receipt and review, the per-member checklist and the demo message composer. Discuss paper, language assistance and required wet signatures.
-4. **Evidence & rollout (30 seconds):** Close with the four workstreams and phased pilot. Explain that baselines come before targets, policy changes require compliance review, and Yardi integration should prevent duplicate entry.
+1. Select Maria Santos in the applicant preview and upload a test PDF, JPG or PNG (up to 10 MB) for proof of income.
+2. Switch to CHA staff & officers and open Maria's application file. Under Documents, preview the actual uploaded file, update its review status and add correction instructions. Instructions save when the field loses focus.
+3. Under Third parties, inspect the employer, school and bank requests, household members, contacts, deadlines and attempt history. Log a contact attempt or record a response status.
+4. Update the application stage or assigned officer. Add an internal note or send an applicant message.
+5. Return to the applicant portal to see shared document statuses, instructions, application stage and messages. Internal notes and partner contact details remain in the staff view.
 
-Use **Reset demo** before presenting. Refreshing also resets the demo.
+## Prototype scope
 
-## Data and scope
+All seeded records and contacts are fictional. The view switch and applicant selector are demonstration controls, not authentication or authorization. State lives in browser memory and resets on refresh. Uploaded files use local browser object URLs and are not transmitted to CHA or a server. Seeded document records show their metadata; they do not pretend to contain real personal files. Upload a test document to demonstrate actual preview and download.
 
-- All named households, case records, properties, deadlines and activity are fictional demonstration data.
-- The 70% on-time, 25% unsuccessful verification and 50% top-bottleneck figures are report findings, not measurements from the demo cases. The report combines interviews with a staff survey (N=17).
-- The two-attempt rule, express lane and rollout are proposals, not adopted CHA policies. The demonstration tracker retains the three-attempt process described in the report.
-- No Yardi connection, authentication, role-based access, document storage, real message delivery or e-signature is implemented. Sample actions change in-memory state only; no personal documents are requested.
-- This is a discussion prototype, not a tenant service or a system for eligibility decisions.
+This MVP is not a production tenant system. Production use needs authenticated applicant/staff roles, server-enforced permissions, secure document storage, persistent records and audit history, and integration with CHA's systems. No real emails or verification requests are sent by this prototype.
 
 ## Development
 
-Use Node 24, matching CI. Run `npm ci`, then `npm run dev`. Run `npm run build` for TypeScript validation and a production build in `dist/`.
-
-GitHub Actions deploys pushes to `main` to GitHub Pages at `/CHAdashboard/`.
+Use Node 24. Run `npm ci`, then `npm run dev`. `npm run build` runs TypeScript validation and creates `dist/`. GitHub Actions deploys pushes to `main` to GitHub Pages at `/CHAdashboard/`.
