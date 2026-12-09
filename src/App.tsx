@@ -123,7 +123,7 @@ const baseApplications: Omit<
     partners: [
       {
         id: "employer",
-        name: "Sample employer · Payroll",
+        name: "Employer · Payroll",
         role: "Employer verification",
         contact: "payroll@example.com",
         member: "Maria Santos",
@@ -135,7 +135,7 @@ const baseApplications: Omit<
       },
       {
         id: "school",
-        name: "Sample college · Student services",
+        name: "College · Student services",
         role: "Student verification",
         contact: "students@example.com",
         member: "Alex Santos",
@@ -148,7 +148,7 @@ const baseApplications: Omit<
       },
       {
         id: "bank",
-        name: "Sample bank · Verification team",
+        name: "Bank · Verification team",
         role: "Asset verification",
         contact: "verification@example.com",
         member: "Maria Santos",
@@ -188,7 +188,7 @@ const baseApplications: Omit<
     partners: [
       {
         id: "benefits",
-        name: "Sample benefits administrator",
+        name: "Benefits administrator",
         role: "Benefit verification",
         contact: "benefits@example.com",
         member: "James Chen",
@@ -218,7 +218,7 @@ const baseApplications: Omit<
     partners: [
       {
         id: "compliance",
-        name: "Sample compliance reviewer",
+        name: "Compliance reviewer",
         role: "Tax-credit compliance",
         contact: "compliance@example.com",
         member: "Household",
@@ -316,7 +316,7 @@ const currentApplications: Application[] = [
       partners: [
         {
           id: "income-source",
-          name: `Sample ${i % 2 ? "benefits administrator" : "employer"} ${i + 1}`,
+          name: `${i % 2 ? "benefits administrator" : "employer"} ${i + 1}`,
           role: "Income verification",
           contact: `verification${i + 1}@example.com`,
           member: name,
@@ -338,7 +338,7 @@ const currentApplications: Application[] = [
         `Dec 7, 2026 · Application status recorded: ${stage}.`,
         "Nov 2, 2026 · Application packet opened and assigned to property team.",
       ],
-      notes: ["Fictional application created for the MVP demonstration."],
+      notes: ["Application packet created."],
       messages: [],
     };
   }),
@@ -754,9 +754,6 @@ function App() {
             <Send size={16} /> Send message
           </button>
         </form>
-        <p className="helper">
-          Messages are shared between the two demo views only.
-        </p>
       </section>
     );
   }
@@ -766,9 +763,7 @@ function App() {
       <section className="panel linked-property">
         <div className="panel-heading">
           <div>
-            <span className="eyebrow">
-              Linked property · Hypothetical assignment
-            </span>
+            <span className="eyebrow">Linked property</span>
             <h3>{property.name}</h3>
             <p className="helper">{property.address}</p>
           </div>
@@ -777,11 +772,7 @@ function App() {
           </a>
         </div>
         <PropertyMap selectedId={property.id} single onSelect={() => {}} />
-        <p className="helper">
-          City GIS building address point; this applicant’s property association
-          is fictional and does not establish residence, placement, or program
-          eligibility.
-        </p>
+        <p className="helper">Location shown at the building address.</p>
         {portal === "staff" && (
           <button
             className="secondary-button"
@@ -803,10 +794,6 @@ function App() {
   return (
     <main className="app-shell">
       <div className="dashboard">
-        <div className="demo-line">
-          MVP preview · Fictional records · No live CHA connection · Changes
-          last until refresh
-        </div>
         <header className="topbar">
           <div>
             <h1>CAMBRIDGE HOUSING AUTHORITY</h1>
@@ -849,7 +836,7 @@ function App() {
             <div className="portal-heading">
               <h2>My applications</h2>
               <label>
-                Preview applicant
+                Applicant
                 <select
                   id="preview-applicant"
                   value={
@@ -1102,9 +1089,9 @@ function App() {
                       <span className="eyebrow">Application directory</span>
                       <h3>Find and open a file</h3>
                       <p className="helper">
-                        120 hypothetical applicants · 240 application files ·
-                        2022–2026. Filter by application year to retrieve
-                        current or historical records.
+                        120 applicants · 240 application files · 2022–2026.
+                        Filter by application year to retrieve current or
+                        historical records.
                       </p>
                     </div>
                     <b>{filtered.length} results</b>
@@ -1239,7 +1226,7 @@ function App() {
                       </div>
                     )}
                     <p className="helper">
-                      Real property names from{" "}
+                      Property information from{" "}
                       <a
                         href="https://cambridge-housing.org/applicants/housing-directory/"
                         target="_blank"
@@ -1255,10 +1242,7 @@ function App() {
                       >
                         City of Cambridge address-point dataset
                       </a>
-                      . Building suffix limitations are shown on hover. All
-                      applicant links and counts are fictional demo data,
-                      including historical associations. This is not CHA’s
-                      complete portfolio.
+                      . Building address details are shown on hover.
                     </p>
                   </section>
                   <div className="table-wrap">
@@ -1608,8 +1592,7 @@ function App() {
                     </div>
                     <p className="helper">
                       Track the household member, request, contact attempts and
-                      response for each partner. Contact details shown here are
-                      fictional.
+                      response for each partner.
                     </p>
                     {selected.partners.length ? (
                       selected.partners.map((p) => (
@@ -1777,7 +1760,7 @@ function App() {
           </>
         )}
         <footer className="mvp-footer">
-          Cambridge Housing Authority · Applicant and staff workspace MVP
+          Cambridge Housing Authority · Applicant and staff workspace
         </footer>
       </div>
       {preview && (
@@ -1827,7 +1810,7 @@ function App() {
             ) : (
               <div className="sample-document">
                 <FileCheck2 size={42} />
-                <span className="eyebrow">Sample document record</span>
+                <span className="eyebrow">Document record</span>
                 <h2>{preview.doc.title}</h2>
                 <p>{preview.doc.description}</p>
                 <dl className="facts">
@@ -1844,11 +1827,7 @@ function App() {
                     <dd>{preview.doc.status}</dd>
                   </div>
                 </dl>
-                <p>
-                  This seeded record has no attached personal document. Upload a
-                  test PDF or image in the applicant portal to preview its
-                  actual contents here.
-                </p>
+                <p>No file is attached to this document record.</p>
               </div>
             )}
           </section>

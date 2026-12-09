@@ -153,7 +153,7 @@ export default function PropertyMap({
         }
         if (!single) {
           const count = document.createElement("span");
-          count.textContent = `${values[p.id] ?? 0} matching hypothetical application(s)`;
+          count.textContent = `${values[p.id] ?? 0} matching application(s)`;
           label.append(count);
         }
         const note = document.createElement("small");
@@ -161,7 +161,7 @@ export default function PropertyMap({
         label.append(note);
         const hint = document.createElement("small");
         hint.textContent = single
-          ? "Linked demo property"
+          ? "Linked property"
           : "Click to view linked applications.";
         label.append(hint);
         marker.bindTooltip(label, {
