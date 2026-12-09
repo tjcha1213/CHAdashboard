@@ -2228,3 +2228,7 @@ textarea:disabled {
     flex-direction: column;
   }
 }
+.row-reminder-button {
+  margin-top: 8px;
+  white-space: nowrap;
+}

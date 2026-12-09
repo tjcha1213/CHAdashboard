@@ -1605,6 +1605,22 @@ function App() {
                               >
                                 <FolderOpen size={15} /> Open file
                               </button>
+                              <button
+                                className="secondary-button row-reminder-button"
+                                aria-label={`Send reminder to ${a.name} for ${a.id}`}
+                                disabled={a.year < 2026}
+                                title={
+                                  a.year < 2026
+                                    ? "Historical files are read-only"
+                                    : "Send an application reminder"
+                                }
+                                onClick={() => {
+                                  openCase(a.id);
+                                  startReminder(a, true);
+                                }}
+                              >
+                                <Bell size={15} /> Send reminder
+                              </button>
                             </td>
                           </tr>
                         ))}
