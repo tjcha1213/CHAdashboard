@@ -11,6 +11,16 @@ The deterministic fictional dataset contains **120 unique applicants and 240 app
 
 Staff can combine application year, status, assigned team and text filters. Results are paginated at 20 files per page. Open **Application history** inside an individual file to navigate that applicant's records across years; open **Notes & activity** to read the selected file's log. Historical files remain read-only. Applicants can select a prior application through their own **Application history** selector and read its completion log.
 
+## Applicant search and property map
+
+The applicant preview includes a search field for names, current application IDs and property names. Searching narrows the dropdown without silently switching the currently viewed applicant.
+
+Ten real CHA directory locations appear on an interactive Leaflet/OpenStreetMap map. Click a marker, property-list entry or property dropdown to filter the staff directory. Counts reflect year, status, assigned-team and text filters. Each application's overview and applicant portal include its linked property's address, map and official CHA details link. Historical files retain the same illustrative property association.
+
+Property names, addresses and coordinates were retrieved on December 9, 2026 from [CHA's official housing directory](https://cambridge-housing.org/applicants/housing-directory/) and its public store-search endpoint. Selected sites: Jackson Gardens, Putnam Gardens, Lincoln Way, Woodrow Wilson Court, Roosevelt Towers Low Rise, Newtowne Court, Millers River Apartments, Frank J. Manning Apartments, Daniel F. Burns Apartments and Jefferson Park State. Per-property source URLs are in `src/properties.ts`. Map points come from the directory and do not identify units or establish historical ownership.
+
+**All applicant-to-property associations remain fictional**, including voucher and historical records. They do not represent actual residents, placements, eligibility or CHA's complete portfolio. Street tiles load from OpenStreetMap and require internet access; the property list and filters remain usable when tiles fail. Applicant names and files are not sent to the map provider.
+
 ## Try the workflow
 
 1. Select Maria Santos in the applicant preview and upload a test PDF, JPG or PNG (up to 10 MB) for proof of income.

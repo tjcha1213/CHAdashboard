@@ -1,3 +1,5 @@
+import PropertyMap from "./PropertyMap";
+import { properties } from "./properties";
 import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
@@ -56,6 +58,7 @@ type Application = {
   program: string;
   type: string;
   property: string;
+  propertyId: string;
   household: number;
   due: string;
   owner: string;
@@ -103,7 +106,7 @@ const makeDocs = (name: string, ready = false): Doc[] => [
 ];
 const baseApplications: Omit<
   Application,
-  "year" | "applicantKey" | "opened"
+  "year" | "applicantKey" | "opened" | "propertyId"
 >[] = [
   {
     id: "CHA-2026-1842",
@@ -284,6 +287,7 @@ const currentApplications: Application[] = [
   ...baseApplications.map((a, i) => ({
     ...a,
     year: 2026,
+    propertyId: properties[i % properties.length].id,
     applicantKey: `resident-${i + 1}`,
     opened: "Dec 2, 2026",
   })),
@@ -303,6 +307,7 @@ const currentApplications: Application[] = [
       household: 1 + (i % 5),
       stage,
       due: `Dec ${12 + (i % 17)}, 2026`,
+      propertyId: properties[(i + 4) % properties.length].id,
       property:
         template.program === "Housing Choice Voucher"
           ? "Voucher program"
@@ -379,12 +384,21 @@ const historicalApplications: Application[] = currentApplications.map(
     };
   },
 );
-const initialApplications = [...currentApplications, ...historicalApplications];
+const initialApplications = [
+  ...currentApplications,
+  ...historicalApplications,
+].map((a) => {
+  const property =
+    properties[(Number(a.applicantKey.split("-")[1]) - 1) % properties.length];
+  return { ...a, propertyId: property.id, property: property.name };
+});
 function App() {
   const [applications, setApplications] = useState(initialApplications);
   const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
   const [applicantId, setApplicantId] = useState(initialApplications[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [applicantSearch, setApplicantSearch] = useState("");
+  const [propertyFilter, setPropertyFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [yearFilter, setYearFilter] = useState("All years");
   const [page, setPage] = useState(1);
@@ -402,7 +416,7 @@ function App() {
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
   const applicant = applications.find((a) => a.id === applicantId)!;
   const selected = applications.find((a) => a.id === selectedId);
-  const filtered = applications.filter(
+  const matchingApplications = applications.filter(
     (a) =>
       (yearFilter === "All years" || String(a.year) === yearFilter) &&
       (stageFilter === "All statuses" || a.stage === stageFilter) &&
@@ -411,6 +425,27 @@ function App() {
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  const filtered = matchingApplications.filter(
+    (a) => propertyFilter === "all" || a.propertyId === propertyFilter,
+  );
+  const propertyCounts = Object.fromEntries(
+    properties.map((p) => [
+      p.id,
+      matchingApplications.filter((a) => a.propertyId === p.id).length,
+    ]),
+  );
+  const selectedProperty = properties.find((p) => p.id === propertyFilter);
+  const previewApplicants = applications.filter(
+    (a) =>
+      a.year === 2026 &&
+      `${a.name} ${a.id} ${a.property}`
+        .toLowerCase()
+        .includes(applicantSearch.trim().toLowerCase()),
+  );
+  function selectProperty(id: string) {
+    setPropertyFilter(id);
+    setPage(1);
+  }
   const pages = Math.max(1, Math.ceil(filtered.length / 20));
   const currentPage = Math.min(page, pages);
   const visibleApplications = filtered.slice(
@@ -733,6 +768,46 @@ function App() {
       </section>
     );
   }
+  function propertyCard(a: Application) {
+    const property = properties.find((p) => p.id === a.propertyId)!;
+    return (
+      <section className="panel linked-property">
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">
+              Linked property · Hypothetical assignment
+            </span>
+            <h3>{property.name}</h3>
+            <p className="helper">{property.address}</p>
+          </div>
+          <a href={property.source} target="_blank" rel="noreferrer">
+            CHA property details ↗
+          </a>
+        </div>
+        <PropertyMap selectedId={property.id} single onSelect={() => {}} />
+        <p className="helper">
+          Real CHA directory location; this applicant’s property association is
+          fictional and does not establish residence, placement, or program
+          eligibility.
+        </p>
+        {portal === "staff" && (
+          <button
+            className="secondary-button"
+            onClick={() => {
+              setSelectedId(null);
+              selectProperty(property.id);
+              setYearFilter("All years");
+              setStageFilter("All statuses");
+              setOwnerFilter("All teams");
+              setQuery("");
+            }}
+          >
+            View all applications at this property
+          </button>
+        )}
+      </section>
+    );
+  }
   return (
     <main className="app-shell">
       <div className="dashboard">
@@ -781,30 +856,54 @@ function App() {
           <>
             <div className="portal-heading">
               <h2>My applications</h2>
-              <label>
-                Preview applicant{" "}
+              <div className="applicant-picker">
+                <label htmlFor="applicant-search">Search applicants</label>
+                <div className="picker-search">
+                  <Search size={16} />
+                  <input
+                    id="applicant-search"
+                    type="search"
+                    value={applicantSearch}
+                    onChange={(e) => setApplicantSearch(e.target.value)}
+                    placeholder="Name, application ID or property"
+                  />
+                </div>
+                <label htmlFor="preview-applicant">Preview applicant</label>
                 <select
+                  id="preview-applicant"
                   value={
-                    applications.find(
-                      (a) =>
-                        a.applicantKey === applicant.applicantKey &&
-                        a.year === 2026,
-                    )!.id
+                    previewApplicants.some(
+                      (a) => a.applicantKey === applicant.applicantKey,
+                    )
+                      ? applications.find(
+                          (a) =>
+                            a.applicantKey === applicant.applicantKey &&
+                            a.year === 2026,
+                        )!.id
+                      : ""
                   }
                   onChange={(e) => {
-                    setApplicantId(e.target.value);
-                    setMessage("");
+                    if (e.target.value) {
+                      setApplicantId(e.target.value);
+                      setMessage("");
+                    }
                   }}
                 >
-                  {applications
-                    .filter((a) => a.year === 2026)
-                    .map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.name}
-                      </option>
-                    ))}
+                  <option value="" disabled>
+                    {previewApplicants.length
+                      ? "Select a matching applicant"
+                      : "No applicants found"}
+                  </option>
+                  {previewApplicants.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.name} · {a.property}
+                    </option>
+                  ))}
                 </select>
-              </label>
+                <small role="status">
+                  {previewApplicants.length} matches · Viewing {applicant.name}
+                </small>
+              </div>
             </div>
             <section className="panel history-selector">
               <label className="field-label">
@@ -942,6 +1041,7 @@ function App() {
                 </p>
               </section>
             </section>
+            {propertyCard(applicant)}
             <section id="checklist" className="panel">
               <div className="panel-heading">
                 <div>
@@ -1054,6 +1154,18 @@ function App() {
                       />
                     </label>
                     <select
+                      aria-label="Filter property"
+                      value={propertyFilter}
+                      onChange={(e) => selectProperty(e.target.value)}
+                    >
+                      <option value="all">All properties</option>
+                      {properties.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                    <select
                       aria-label="Filter application year"
                       value={yearFilter}
                       onChange={(e) => {
@@ -1097,6 +1209,78 @@ function App() {
                       )}
                     </select>
                   </div>
+                  <section
+                    className="property-explorer"
+                    aria-label="Explore applications by property"
+                  >
+                    <div className="panel-heading">
+                      <div>
+                        <h3>Cambridge property map</h3>
+                        <p className="helper">
+                          Choose a marker or property to filter the applications
+                          below. Marker counts reflect your year, status, team
+                          and search filters.
+                        </p>
+                      </div>
+                      <button
+                        className="secondary-button"
+                        onClick={() => selectProperty("all")}
+                      >
+                        All properties
+                      </button>
+                    </div>
+                    <div className="map-layout">
+                      <PropertyMap
+                        selectedId={propertyFilter}
+                        counts={propertyCounts}
+                        onSelect={selectProperty}
+                      />
+                      <div
+                        className="property-list"
+                        aria-label="CHA properties"
+                      >
+                        {properties.map((p) => (
+                          <button
+                            key={p.id}
+                            aria-pressed={propertyFilter === p.id}
+                            onClick={() => selectProperty(p.id)}
+                          >
+                            <strong>{p.name}</strong>
+                            <span>{p.address}</span>
+                            <small>
+                              {propertyCounts[p.id]} matching application(s)
+                            </small>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {selectedProperty && (
+                      <div className="selected-property">
+                        <strong>{selectedProperty.name}</strong>
+                        <span>{selectedProperty.address}</span>
+                        <a
+                          href={selectedProperty.source}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          CHA property details ↗
+                        </a>
+                      </div>
+                    )}
+                    <p className="helper">
+                      Selected real properties and directory map points from{" "}
+                      <a
+                        href="https://cambridge-housing.org/applicants/housing-directory/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        CHA’s official housing directory
+                      </a>{" "}
+                      (retrieved Dec 9, 2026). All applicant links and counts
+                      are fictional demo data, including historical
+                      associations. This is not CHA’s complete portfolio.
+                    </p>
+                  </section>
                   <div className="table-wrap">
                     <table>
                       <thead>
@@ -1104,6 +1288,7 @@ function App() {
                           {[
                             "Applicant / file",
                             "Year",
+                            "Property",
                             "Program",
                             "Status",
                             "Assigned team",
@@ -1123,6 +1308,14 @@ function App() {
                               <small>{a.id}</small>
                             </td>
                             <td>{a.year}</td>
+                            <td>
+                              <button
+                                className="property-link"
+                                onClick={() => selectProperty(a.propertyId)}
+                              >
+                                {a.property}
+                              </button>
+                            </td>
                             <td>
                               {a.program}
                               <small>{a.type}</small>
@@ -1298,6 +1491,7 @@ function App() {
                 {detailTab === "Overview" && (
                   <>
                     {timeline(selected)}
+                    {propertyCard(selected)}
                     <section className="content-grid">
                       <section className="panel">
                         <div className="panel-heading">
