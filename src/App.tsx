@@ -1598,29 +1598,45 @@ function App() {
                               open / {a.partners.length} linked
                             </td>
                             <td>
-                              <button
-                                className="primary-button"
-                                onClick={() => openCase(a.id)}
-                                aria-label={`Open file for ${a.name}`}
-                              >
-                                <FolderOpen size={15} /> Open file
-                              </button>
-                              <button
-                                className="secondary-button row-reminder-button"
-                                aria-label={`Send reminder to ${a.name} for ${a.id}`}
-                                disabled={a.year < 2026}
-                                title={
-                                  a.year < 2026
-                                    ? "Historical files are read-only"
-                                    : "Send an application reminder"
-                                }
-                                onClick={() => {
-                                  openCase(a.id);
-                                  startReminder(a, true);
-                                }}
-                              >
-                                <Bell size={15} /> Send reminder
-                              </button>
+                              <div className="application-row-actions">
+                                <button
+                                  className="primary-button"
+                                  onClick={() => openCase(a.id)}
+                                  aria-label={`Open file for ${a.name}`}
+                                >
+                                  <FolderOpen size={15} /> Open file
+                                </button>
+                                <button
+                                  className={`secondary-button row-reminder-button ${(a.reminders ?? []).some((r) => r.from === "CHA") ? "reminder-sent" : ""}`}
+                                  aria-label={`Send reminder to ${a.name} for ${a.id}`}
+                                  disabled={a.year < 2026}
+                                  title={
+                                    a.year < 2026
+                                      ? "Historical files are read-only"
+                                      : (a.reminders ?? []).some(
+                                            (r) => r.from === "CHA",
+                                          )
+                                        ? "Reminder sent. Send another reminder"
+                                        : "Send an application reminder"
+                                  }
+                                  onClick={() => {
+                                    openCase(a.id);
+                                    startReminder(a, true);
+                                  }}
+                                >
+                                  {(a.reminders ?? []).some(
+                                    (r) => r.from === "CHA",
+                                  ) ? (
+                                    <>
+                                      <CheckCircle2 size={13} /> Reminder sent
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Bell size={13} /> Send reminder
+                                    </>
+                                  )}
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}

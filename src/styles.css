@@ -2228,7 +2228,25 @@ textarea:disabled {
     flex-direction: column;
   }
 }
-.row-reminder-button {
-  margin-top: 8px;
+.application-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.application-row-actions .primary-button {
   white-space: nowrap;
+}
+.application-row-actions .row-reminder-button {
+  margin: 0;
+  padding: 6px 8px;
+  min-height: 30px;
+  font-size: 0.7rem;
+  gap: 4px;
+  white-space: nowrap;
+}
+.application-row-actions .reminder-sent {
+  background: var(--soft-green);
+  border-color: #b5d9c8;
+  color: #176344;
 }
