@@ -397,7 +397,6 @@ function App() {
   const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
   const [applicantId, setApplicantId] = useState(initialApplications[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [applicantSearch, setApplicantSearch] = useState("");
   const [propertyFilter, setPropertyFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [yearFilter, setYearFilter] = useState("All years");
@@ -435,13 +434,6 @@ function App() {
     ]),
   );
   const selectedProperty = properties.find((p) => p.id === propertyFilter);
-  const previewApplicants = applications.filter(
-    (a) =>
-      a.year === 2026 &&
-      `${a.name} ${a.id} ${a.property}`
-        .toLowerCase()
-        .includes(applicantSearch.trim().toLowerCase()),
-  );
   function selectProperty(id: string) {
     setPropertyFilter(id);
     setPage(1);
@@ -786,8 +778,8 @@ function App() {
         </div>
         <PropertyMap selectedId={property.id} single onSelect={() => {}} />
         <p className="helper">
-          Real CHA directory location; this applicant’s property association is
-          fictional and does not establish residence, placement, or program
+          City GIS building address point; this applicant’s property association
+          is fictional and does not establish residence, placement, or program
           eligibility.
         </p>
         {portal === "staff" && (
@@ -856,54 +848,31 @@ function App() {
           <>
             <div className="portal-heading">
               <h2>My applications</h2>
-              <div className="applicant-picker">
-                <label htmlFor="applicant-search">Search applicants</label>
-                <div className="picker-search">
-                  <Search size={16} />
-                  <input
-                    id="applicant-search"
-                    type="search"
-                    value={applicantSearch}
-                    onChange={(e) => setApplicantSearch(e.target.value)}
-                    placeholder="Name, application ID or property"
-                  />
-                </div>
-                <label htmlFor="preview-applicant">Preview applicant</label>
+              <label>
+                Preview applicant
                 <select
                   id="preview-applicant"
                   value={
-                    previewApplicants.some(
-                      (a) => a.applicantKey === applicant.applicantKey,
-                    )
-                      ? applications.find(
-                          (a) =>
-                            a.applicantKey === applicant.applicantKey &&
-                            a.year === 2026,
-                        )!.id
-                      : ""
+                    applications.find(
+                      (a) =>
+                        a.applicantKey === applicant.applicantKey &&
+                        a.year === 2026,
+                    )!.id
                   }
                   onChange={(e) => {
-                    if (e.target.value) {
-                      setApplicantId(e.target.value);
-                      setMessage("");
-                    }
+                    setApplicantId(e.target.value);
+                    setMessage("");
                   }}
                 >
-                  <option value="" disabled>
-                    {previewApplicants.length
-                      ? "Select a matching applicant"
-                      : "No applicants found"}
-                  </option>
-                  {previewApplicants.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name} · {a.property}
-                    </option>
-                  ))}
+                  {applications
+                    .filter((a) => a.year === 2026)
+                    .map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.name}
+                      </option>
+                    ))}
                 </select>
-                <small role="status">
-                  {previewApplicants.length} matches · Viewing {applicant.name}
-                </small>
-              </div>
+              </label>
             </div>
             <section className="panel history-selector">
               <label className="field-label">
@@ -1217,9 +1186,11 @@ function App() {
                       <div>
                         <h3>Cambridge property map</h3>
                         <p className="helper">
-                          Choose a marker or property to filter the applications
-                          below. Marker counts reflect your year, status, team
-                          and search filters.
+                          Zoom into a group to see individual address pins.
+                          Hover over a pin for property details; click it to
+                          filter the applications below. Group numbers count
+                          properties; hover details show applications matching
+                          your filters.
                         </p>
                       </div>
                       <button
@@ -1268,7 +1239,7 @@ function App() {
                       </div>
                     )}
                     <p className="helper">
-                      Selected real properties and directory map points from{" "}
+                      Real property names from{" "}
                       <a
                         href="https://cambridge-housing.org/applicants/housing-directory/"
                         target="_blank"
@@ -1276,9 +1247,18 @@ function App() {
                       >
                         CHA’s official housing directory
                       </a>{" "}
-                      (retrieved Dec 9, 2026). All applicant links and counts
-                      are fictional demo data, including historical
-                      associations. This is not CHA’s complete portfolio.
+                      (retrieved Dec 9, 2026). Pin locations use the{" "}
+                      <a
+                        href="https://www.cambridgema.gov/gis/gisdatadictionary/address/address_addresspoints"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        City of Cambridge address-point dataset
+                      </a>
+                      . Building suffix limitations are shown on hover. All
+                      applicant links and counts are fictional demo data,
+                      including historical associations. This is not CHA’s
+                      complete portfolio.
                     </p>
                   </section>
                   <div className="table-wrap">

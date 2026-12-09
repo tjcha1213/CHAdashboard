@@ -1998,3 +1998,55 @@ textarea:disabled {
     max-width: 100%;
   }
 }
+.address-pin-wrapper,
+.property-cluster-wrapper {
+  background: none;
+  border: 0;
+}
+.address-pin {
+  display: block;
+  width: 30px;
+  height: 42px;
+  color: #164e63;
+  filter: drop-shadow(0 2px 3px #17242a66);
+}
+.address-pin.selected {
+  color: #2563eb;
+}
+.property-cluster {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6f3f5;
+  border: 5px solid #164e6388;
+  box-shadow: 0 1px 5px #17242a44;
+  color: #164e63;
+  font-size: 14px;
+  font-weight: 800;
+}
+.property-details-tooltip {
+  white-space: normal;
+  max-width: 290px;
+  padding: 12px 14px;
+  border: 1px solid #bfd0da;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #17242a26;
+}
+.property-hover {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  color: #17242a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.property-hover strong {
+  font-size: 14px;
+  color: #164e63;
+}
+.property-hover small {
+  color: #5f6f76;
+  font-size: 11px;
+}

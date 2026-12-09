@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { properties } from "./properties";
+import type { Property } from "./properties";
 
 type Props = {
   selectedId: string;
@@ -56,24 +57,130 @@ export default function PropertyMap({
       ? properties.filter((p) => p.id === selectedId)
       : properties;
     const values = JSON.parse(countsKey) as Record<string, number>;
-    visible.forEach((p) => {
-      const count = values[p.id] ?? 0;
-      const icon = L.divIcon({
-        className: "property-marker-wrapper",
-        html: `<span class="property-marker ${p.id === selectedId ? "selected" : ""}">${single ? "●" : count}</span>`,
-        iconSize: [38, 38],
-        iconAnchor: [19, 19],
+    function drawMarkers() {
+      group.clearLayers();
+      const clusters: Property[][] = [];
+      for (const property of visible) {
+        const point = map!.project(
+          [property.lat, property.lng],
+          map!.getZoom(),
+        );
+        const near =
+          !single && map!.getZoom() < 17
+            ? clusters.find((cluster) =>
+                cluster.some(
+                  (p) =>
+                    point.distanceTo(
+                      map!.project([p.lat, p.lng], map!.getZoom()),
+                    ) < 65,
+                ),
+              )
+            : undefined;
+        if (near) near.push(property);
+        else clusters.push([property]);
+      }
+      clusters.forEach((cluster) => {
+        if (cluster.length > 1) {
+          const bounds = L.latLngBounds(
+            cluster.map((p) => [p.lat, p.lng] as L.LatLngTuple),
+          );
+          const icon = L.divIcon({
+            className: "property-cluster-wrapper",
+            html: `<span class="property-cluster">${cluster.length}</span>`,
+            iconSize: [44, 44],
+            iconAnchor: [22, 22],
+          });
+          const marker = L.marker(bounds.getCenter(), {
+            icon,
+            title: `${cluster.length} properties · Zoom in to see address pins`,
+            keyboard: true,
+          }).addTo(group);
+          const label = document.createElement("div");
+          label.className = "property-hover";
+          const heading = document.createElement("strong");
+          heading.textContent = `${cluster.length} properties`;
+          label.append(heading);
+          for (const property of cluster) {
+            const row = document.createElement("span");
+            row.textContent = property.name;
+            label.append(row);
+          }
+          const hint = document.createElement("small");
+          hint.textContent = "Click to zoom in and separate the pins.";
+          label.append(hint);
+          marker.bindTooltip(label, {
+            direction: "top",
+            className: "property-details-tooltip",
+          });
+          marker.on("click", () => {
+            map!.fitBounds(bounds, {
+              padding: [65, 65],
+              maxZoom: 17,
+              animate: false,
+            });
+            if (map!.getZoom() < 17)
+              map!.setZoom(Math.min(17, map!.getZoom() + 1), {
+                animate: false,
+              });
+          });
+          return;
+        }
+        const p = cluster[0];
+        const icon = L.divIcon({
+          className: "address-pin-wrapper",
+          html: `<svg class="address-pin ${p.id === selectedId ? "selected" : ""}" viewBox="0 0 30 42" aria-hidden="true"><path d="M15 42 C12 35 1 25 1 15 A14 14 0 1 1 29 15 C29 25 18 35 15 42Z" fill="currentColor" stroke="white" stroke-width="1.5"/><circle cx="15" cy="15" r="5" fill="white"/></svg>`,
+          iconSize: [30, 42],
+          iconAnchor: [15, 42],
+          tooltipAnchor: [0, -38],
+        });
+        const marker = L.marker([p.lat, p.lng], {
+          icon,
+          title: `${p.name} · ${p.address}`,
+          keyboard: true,
+        }).addTo(group);
+        const label = document.createElement("div");
+        label.className = "property-hover";
+        const heading = document.createElement("strong");
+        heading.textContent = p.name;
+        label.append(heading);
+        const address = document.createElement("span");
+        address.textContent = p.address;
+        label.append(address);
+        if (p.directoryAddress) {
+          const directory = document.createElement("span");
+          directory.textContent = `CHA listing: ${p.directoryAddress}`;
+          label.append(directory);
+        }
+        if (!single) {
+          const count = document.createElement("span");
+          count.textContent = `${values[p.id] ?? 0} matching hypothetical application(s)`;
+          label.append(count);
+        }
+        const note = document.createElement("small");
+        note.textContent = p.locationNote;
+        label.append(note);
+        const hint = document.createElement("small");
+        hint.textContent = single
+          ? "Linked demo property"
+          : "Click to view linked applications.";
+        label.append(hint);
+        marker.bindTooltip(label, {
+          direction: "top",
+          className: "property-details-tooltip",
+          opacity: 1,
+        });
+        marker.on("click", () => callback.current(p.id));
+        {
+          const el = marker.getElement();
+          el?.addEventListener("focus", () => marker.openTooltip());
+          el?.addEventListener("blur", () => marker.closeTooltip());
+        }
       });
-      const marker = L.marker([p.lat, p.lng], {
-        icon,
-        title: `${p.name}${single ? "" : `: ${count} matching applications`}`,
-        keyboard: true,
-      }).addTo(group);
-      const label = document.createElement("span");
-      label.textContent = p.name;
-      marker.bindTooltip(label).on("click", () => callback.current(p.id));
-    });
+    }
+    drawMarkers();
+    map.on("zoomend", drawMarkers);
     return () => {
+      map.off("zoomend", drawMarkers);
       group.remove();
     };
   }, [selectedId, single, countsKey]);
@@ -82,7 +189,7 @@ export default function PropertyMap({
     if (!map) return;
     const selected = properties.find((p) => p.id === selectedId);
     if (selected)
-      map.setView([selected.lat, selected.lng], single ? 15 : 14, {
+      map.setView([selected.lat, selected.lng], Math.max(map.getZoom(), 17), {
         animate: false,
       });
     else
