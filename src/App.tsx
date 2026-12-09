@@ -1,7 +1,11 @@
+import {
+  LanguageContext, languages, initialLanguage, localize, translate, formatDateTime,
+} from "./i18n";
+import type { Language } from "./i18n";
 import PropertyPhoto from "./PropertyPhoto";
 import PropertyMap from "./PropertyMap";
 import { properties } from "./properties";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   Bell,
@@ -51,6 +55,7 @@ type Partner = {
   due: string;
 };
 type Reminder = {
+  custom?: boolean;
   id: string;
   from: "Applicant" | "CHA";
   sender: string;
@@ -61,6 +66,7 @@ type Reminder = {
   acknowledgedAt?: string;
 };
 type ReminderDraft = {
+  custom?: boolean;
   applicationId: string;
   from: "Applicant" | "CHA";
   recipient: string;
@@ -88,7 +94,8 @@ type Application = {
   partners: Partner[];
   activity: string[];
   notes: string[];
-  messages: { from: "Applicant" | "CHA"; text: string }[];
+  userNotes?: string[];
+  messages: { from: "Applicant" | "CHA"; text: string; original?: boolean }[];
 };
 const stages: Stage[] = [
   "Documents",
@@ -421,6 +428,16 @@ const initialApplications = [
   return { ...a, propertyId: property.id, property: property.name };
 });
 function App() {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  const t = (text: string) => translate(text, language);
+  useEffect(() => {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.title = translate("CHA application dashboard", language);
+    try {
+      window.localStorage.setItem("cha-language", language);
+    } catch { /* Optional preference storage. */ }
+  }, [language]);
   const [applications, setApplications] = useState(initialApplications);
   const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
   const [applicantId, setApplicantId] = useState(initialApplications[0].id);
@@ -451,7 +468,7 @@ function App() {
       (yearFilter === "All years" || String(a.year) === yearFilter) &&
       (stageFilter === "All statuses" || a.stage === stageFilter) &&
       (ownerFilter === "All teams" || a.owner === ownerFilter) &&
-      `${a.name} ${a.id} ${a.property} ${a.officer} ${a.program}`
+      `${a.name} ${a.id} ${a.property} ${a.officer} ${a.program} ${t(a.officer)} ${t(a.program)}`
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
@@ -562,7 +579,7 @@ function App() {
               <small>{d.name ?? "Document not yet provided"}</small>
               {d.feedback && (
                 <p className="feedback">
-                  <b>Staff request:</b> {d.feedback}
+                  <b>Staff request:</b> <span translate="no">{d.feedback}</span>
                 </p>
               )}
             </div>
@@ -823,6 +840,7 @@ function App() {
                 recipient: draft.recipient,
                 topic: draft.topic,
                 text: draft.text.trim(),
+                custom: draft.custom,
                 sentAt,
               };
               update(
@@ -865,6 +883,7 @@ function App() {
                       ...draft,
                       topic: e.target.value,
                       text: reminderText(a, e.target.value),
+                      custom: false,
                     })
                   }
                 >
@@ -880,14 +899,14 @@ function App() {
               autoFocus
               maxLength={500}
               rows={3}
-              value={draft.text}
+              value={draft.custom ? draft.text : t(draft.text)}
               onChange={(e) =>
-                setReminderDraft({ ...draft, text: e.target.value })
+                setReminderDraft({ ...draft, text: e.target.value, custom: true })
               }
               required
             />
             <small>
-              {draft.text.length}/500 characters · {a.id}
+              {(draft.custom ? draft.text : t(draft.text)).length}/500 characters · {a.id}
             </small>
             {duplicate && (
               <p className="helper">
@@ -917,9 +936,9 @@ function App() {
               <strong>{r.topic}</strong>
               <small>
                 From {r.sender} · To {r.recipient} ·{" "}
-                {new Date(r.sentAt).toLocaleString()}
+                {formatDateTime(r.sentAt, language)}
               </small>
-              <p>{r.text}</p>
+              <p translate={r.custom ? "no" : undefined}>{r.text}</p>
             </div>
             <button
               className="secondary-button"
@@ -961,12 +980,12 @@ function App() {
                 </div>
                 <small>
                   {r.sender} → {r.recipient} ·{" "}
-                  {new Date(r.sentAt).toLocaleString()}
+                  {formatDateTime(r.sentAt, language)}
                 </small>
-                <p>{r.text}</p>
+                <p translate={r.custom ? "no" : undefined}>{r.text}</p>
                 {r.acknowledgedAt && (
                   <small>
-                    Acknowledged {new Date(r.acknowledgedAt).toLocaleString()}
+                    Acknowledged {formatDateTime(r.acknowledgedAt, language)}
                   </small>
                 )}
               </article>
@@ -994,13 +1013,14 @@ function App() {
             a.messages.map((m, i) => (
               <article key={i} className={m.from === "CHA" ? "from-cha" : ""}>
                 <b>{m.from === "CHA" ? "CHA property team" : a.name}</b>
-                <p>{m.text}</p>
+                <p translate={m.original ? "no" : undefined}>{m.text}</p>
               </article>
             ))
           ) : (
             <p className="helper">No messages yet.</p>
           )}
         </div>
+        <p className="helper">Messages you write and uploaded files remain in their original language.</p>
         <form
           className="message-form"
           onSubmit={(e) => {
@@ -1012,7 +1032,7 @@ function App() {
                 ...item,
                 messages: [
                   ...item.messages,
-                  { from: staff ? "CHA" : "Applicant", text: message.trim() },
+                  { from: staff ? "CHA" : "Applicant", text: message.trim(), original: true },
                 ],
               }),
               "Message added to application.",
@@ -1079,13 +1099,21 @@ function App() {
     );
   }
   return (
+    <LanguageContext.Provider value={language}>{localize(
     <main className="app-shell">
       <div className="dashboard">
         <header className="topbar">
           <div>
-            <h1>CAMBRIDGE HOUSING AUTHORITY</h1>
+            <h1 translate="no">CAMBRIDGE HOUSING AUTHORITY</h1>
             <p className="helper">Application & recertification dashboard</p>
           </div>
+          <label className="language-selector">
+            <span>Language</span>
+            <select aria-label="Choose language" value={language}
+              onChange={(e) => setLanguage(e.target.value as Language)}>
+              {languages.map((item) => <option key={item.code} value={item.code} lang={item.code} translate="no">{item.label}</option>)}
+            </select>
+          </label>
           <div className="portal-switch" aria-label="Portal view">
             <button
               aria-pressed={portal === "applicant"}
@@ -1768,7 +1796,7 @@ function App() {
                             </p>
                             <small>
                               Opened {a.opened}
-                              {a.closed ? ` · Completed ${a.closed}` : ""}
+                              {a.closed ? ` · ${t("Completed")} ${t(a.closed)}` : ""}
                             </small>
                           </div>
                           <span className="status-badge">{a.stage}</span>
@@ -1776,7 +1804,7 @@ function App() {
                             className="primary-button"
                             onClick={() => openCase(a.id)}
                           >
-                            Open {a.year} file
+                            {`Open ${a.year} file`}
                           </button>
                         </article>
                       ))}
@@ -2046,7 +2074,7 @@ function App() {
                           if (!note.trim()) return;
                           update(
                             selected.id,
-                            (a) => ({ ...a, notes: [note.trim(), ...a.notes] }),
+                            (a) => ({ ...a, notes: [note.trim(), ...a.notes], userNotes: [...(a.userNotes ?? []), note.trim()] }),
                             "Internal staff note added.",
                           );
                           setNote("");
@@ -2069,7 +2097,7 @@ function App() {
                         </button>
                       </form>
                       {selected.notes.map((n, i) => (
-                        <p className="staff-note" key={i}>
+                        <p className="staff-note" key={i} translate={selected.userNotes?.includes(n) ? "no" : undefined}>
                           {n}
                         </p>
                       ))}
@@ -2163,7 +2191,7 @@ function App() {
           </section>
         </div>
       )}
-    </main>
+    </main>, language)}</LanguageContext.Provider>
   );
 }
 export default App;

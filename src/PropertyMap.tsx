@@ -1,3 +1,4 @@
+import { useLanguage, translate } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import * as L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -16,6 +17,8 @@ export default function PropertyMap({
   onSelect,
   single = false,
 }: Props) {
+  const language = useLanguage();
+  const t = (text: string) => translate(text, language);
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const callback = useRef(onSelect);
@@ -92,13 +95,13 @@ export default function PropertyMap({
           });
           const marker = L.marker(bounds.getCenter(), {
             icon,
-            title: `${cluster.length} properties · Zoom in to see address pins`,
+            title: t(`${cluster.length} properties · Zoom in to see address pins`),
             keyboard: true,
           }).addTo(group);
           const label = document.createElement("div");
           label.className = "property-hover";
           const heading = document.createElement("strong");
-          heading.textContent = `${cluster.length} properties`;
+          heading.textContent = t(`${cluster.length} properties`);
           label.append(heading);
           for (const property of cluster) {
             const row = document.createElement("span");
@@ -106,7 +109,7 @@ export default function PropertyMap({
             label.append(row);
           }
           const hint = document.createElement("small");
-          hint.textContent = "Click to zoom in and separate the pins.";
+          hint.textContent = t("Click to zoom in and separate the pins.");
           label.append(hint);
           marker.bindTooltip(label, {
             direction: "top",
@@ -145,7 +148,7 @@ export default function PropertyMap({
         label.append(heading);
         const photo = document.createElement("img");
         photo.src = p.photo;
-        photo.alt = `${p.name} exterior`;
+        photo.alt = t(`${p.name} exterior`);
         photo.className = "property-hover-photo";
         photo.decoding = "async";
         photo.addEventListener("error", () => {
@@ -155,28 +158,28 @@ export default function PropertyMap({
         photo.addEventListener("load", () => marker.getTooltip()?.update());
         label.append(photo);
         const credit = document.createElement("small");
-        credit.textContent = "Photo: Cambridge Housing Authority";
+        credit.textContent = t("Photo: Cambridge Housing Authority");
         label.append(credit);
         const address = document.createElement("span");
         address.textContent = p.address;
         label.append(address);
         if (p.directoryAddress) {
           const directory = document.createElement("span");
-          directory.textContent = `CHA listing: ${p.directoryAddress}`;
+          directory.textContent = t(`CHA listing: ${p.directoryAddress}`);
           label.append(directory);
         }
         if (!single) {
           const count = document.createElement("span");
-          count.textContent = `${values[p.id] ?? 0} matching application(s)`;
+          count.textContent = t(`${values[p.id] ?? 0} matching application(s)`);
           label.append(count);
         }
         const note = document.createElement("small");
-        note.textContent = p.locationNote;
+        note.textContent = t(p.locationNote);
         label.append(note);
         const hint = document.createElement("small");
         hint.textContent = single
-          ? "Linked property"
-          : "Click to view linked applications.";
+          ? t("Linked property")
+          : t("Click to view linked applications.");
         label.append(hint);
         marker.bindTooltip(label, {
           direction: "auto",
@@ -197,7 +200,7 @@ export default function PropertyMap({
       map.off("zoomend", drawMarkers);
       group.remove();
     };
-  }, [selectedId, single, countsKey]);
+  }, [selectedId, single, countsKey, language]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -212,18 +215,35 @@ export default function PropertyMap({
         { padding: [35, 35], animate: false },
       );
   }, [selectedId, single]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.eachLayer((layer) => {
+      if (!(layer instanceof L.TileLayer)) return;
+      const attribution = `&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ${t("contributors")}`;
+      if (layer.options.attribution === attribution) return;
+      if (layer.options.attribution) map.attributionControl.removeAttribution(layer.options.attribution);
+      layer.options.attribution = attribution;
+      map.attributionControl.addAttribution(attribution);
+    });
+    container.current?.querySelector(".leaflet-control-attribution a[title]")?.removeAttribute("title");
+    const controls = container.current?.querySelectorAll<HTMLAnchorElement>(".leaflet-control-zoom a");
+    controls?.forEach((control, index) => {
+      control.title = t(index === 0 ? "Zoom in" : "Zoom out");
+      control.setAttribute("aria-label", control.title);
+    });
+  }, [language]);
   return (
     <div className="property-map-shell">
       <div
         ref={container}
         className={`property-map ${single ? "single-map" : ""}`}
         role="region"
-        aria-label="Cambridge CHA property map"
+        aria-label={t("Cambridge CHA property map")}
       />
       {tileError && (
         <p className="helper" role="status">
-          Street tiles could not load. Property selection and the address list
-          remain available.
+          {t("Street tiles could not load. Property selection and the address list remain available.")}
         </p>
       )}
     </div>

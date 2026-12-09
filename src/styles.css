@@ -2290,3 +2290,44 @@ textarea:disabled {
   border-color: var(--brand-navy);
   box-shadow: inset 3px 0 var(--brand-red);
 }
+
+/* Language controls remain available in both portals and all file views. */
+.topbar { flex-wrap: wrap; }
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+.language-selector select {
+  min-height: 42px;
+  max-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid #b9c4d6;
+  border-radius: 8px;
+  background: white;
+  color: var(--brand-navy);
+  font: inherit;
+}
+.language-selector select:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
+.topbar h1 { border-left: 0; padding-left: 0; border-inline-start: 5px solid var(--brand-red); padding-inline-start: 12px; }
+[dir="rtl"] .directory-toolbar input,
+[dir="rtl"] .property-list button,
+[dir="rtl"] .work-item,
+[dir="rtl"] th,
+[dir="rtl"] td { text-align: start; }
+[dir="rtl"] .file-tabs,
+[dir="rtl"] .portal-switch { flex-wrap: wrap; }
+[dir="rtl"] .leaflet-container { direction: ltr; }
+[dir="rtl"] .property-hover { direction: rtl; text-align: right; }
+[dir="rtl"] .from-cha { margin-inline-start: 0; }
+@media (max-width: 760px) {
+  .language-selector { margin-inline-start: 0; align-self: flex-start; }
+  .topbar > .portal-switch { width: 100%; flex-wrap: wrap; }
+  .portal-switch button { flex: 1 1 160px; white-space: normal; }
+  .portal-heading { flex-wrap: wrap; gap: 12px; }
+  .file-tabs { flex-wrap: wrap; }
+}

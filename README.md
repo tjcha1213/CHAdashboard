@@ -49,6 +49,16 @@ All seeded records and contacts are fictional. The view switch and applicant sel
 
 This MVP is not a production tenant system. Production use needs authenticated applicant/staff roles, server-enforced permissions, secure document storage, persistent records and audit history, and integration with CHA's systems. No real emails or verification requests are sent by this prototype.
 
+## Portal languages
+
+A language selector in the shared header is available throughout both applicant and staff portals: English, Spanish, Portuguese, Haitian Creole, Simplified Chinese, Arabic and Amharic. The choice is saved locally on the device and carries between portals without resetting the open file, filters, or in-memory application changes. Arabic sets right-to-left page direction. Accessible labels, document metadata, dates, map controls/tooltips, seeded messages and historical logs, and reminder templates are localized.
+
+Translations are bundled locally in `src/locales/catalog.json`; switching languages makes no translation-service requests and sends no applicant information outside the dashboard. The CHA header, proper names, official addresses, IDs and filenames remain unchanged. User-written messages, edited reminders, staff notes/instructions and uploaded document contents remain in their original language; automatic translation of private correspondence or file contents is not implemented. Map street labels are part of the external map imagery.
+
+`src/i18n.tsx` localizes React elements before rendering, with stable original values for select options and application status logic. It does not mutate React-owned DOM. Separate map/photo components use the language context. New visible copy needs entries in all six translated columns, in the order Spanish, Portuguese, Haitian Creole, Chinese, Arabic and Amharic. Placeholder numbers must be preserved. Mark user-authored content with `translate="no"`. These are prototype translations, not CHA-approved language materials; qualified language reviewers should review them before production use.
+
+Run `npm run test:i18n` for catalog completeness, placeholder, source-copy coverage, date, identity-preservation and dropdown-value checks.
+
 ## Development
 
 Use Node 24. Run `npm ci`, then `npm run dev`. `npm run build` runs TypeScript validation and creates `dist/`. GitHub Actions deploys pushes to `main` to GitHub Pages at `/CHAdashboard/`.

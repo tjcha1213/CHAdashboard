@@ -1,0 +1,2426 @@
+{
+  "Language": [
+    "Idioma",
+    "Idioma",
+    "Lang",
+    "语言",
+    "اللغة",
+    "ቋንቋ"
+  ],
+  "Choose language": [
+    "Elegir idioma",
+    "Escolher idioma",
+    "Chwazi lang",
+    "选择语言",
+    "اختر اللغة",
+    "ቋንቋ ይምረጡ"
+  ],
+  "CHA application dashboard": [
+    "Panel de solicitudes de CHA",
+    "Painel de solicitações da CHA",
+    "Tablo aplikasyon CHA",
+    "CHA 申请控制台",
+    "لوحة طلبات CHA",
+    "የCHA ማመልከቻ መከታተያ"
+  ],
+  "Needed": [
+    "Pendiente",
+    "Necessário",
+    "Nesesè",
+    "待提供",
+    "مطلوب",
+    "ያስፈልጋል"
+  ],
+  "Submitted": [
+    "Enviado",
+    "Enviado",
+    "Soumèt",
+    "已提交",
+    "تم التقديم",
+    "ገብቷል"
+  ],
+  "Approved": [
+    "Aprobado",
+    "Aprovado",
+    "Apwouve",
+    "已批准",
+    "معتمد",
+    "ጸድቋል"
+  ],
+  "Needs correction": [
+    "Requiere corrección",
+    "Precisa de correção",
+    "Bezwen koreksyon",
+    "需要更正",
+    "يحتاج إلى تصحيح",
+    "ማስተካከያ ያስፈልጋል"
+  ],
+  "Documents": [
+    "Documentos",
+    "Documentos",
+    "Dokiman",
+    "文件",
+    "المستندات",
+    "ሰነዶች"
+  ],
+  "Verification": [
+    "Verificación",
+    "Verificação",
+    "Verifikasyon",
+    "核实",
+    "التحقق",
+    "ማረጋገጫ"
+  ],
+  "Officer review": [
+    "Revisión del funcionario",
+    "Análise do responsável",
+    "Revizyon ajan an",
+    "专员审核",
+    "مراجعة الموظف المسؤول",
+    "የባለሥልጣን ግምገማ"
+  ],
+  "Signature": [
+    "Firma",
+    "Assinatura",
+    "Siyati",
+    "签字",
+    "التوقيع",
+    "ፊርማ"
+  ],
+  "Complete": [
+    "Completado",
+    "Concluído",
+    "Fini",
+    "已完成",
+    "مكتمل",
+    "ተጠናቋል"
+  ],
+  "Not requested": [
+    "No solicitado",
+    "Não solicitado",
+    "Poko mande",
+    "尚未请求",
+    "لم يُطلب بعد",
+    "ገና አልተጠየቀም"
+  ],
+  "Awaiting response": [
+    "Esperando respuesta",
+    "Aguardando resposta",
+    "Ap tann repons",
+    "等待回复",
+    "بانتظار الرد",
+    "ምላሽ በመጠባበቅ ላይ"
+  ],
+  "Response received": [
+    "Respuesta recibida",
+    "Resposta recebida",
+    "Resevwa repons",
+    "已收到回复",
+    "تم استلام الرد",
+    "ምላሽ ደርሷል"
+  ],
+  "Verified": [
+    "Verificado",
+    "Verificado",
+    "Verifye",
+    "已核实",
+    "تم التحقق",
+    "ተረጋግጧል"
+  ],
+  "Applicant": [
+    "Solicitante",
+    "Solicitante",
+    "Aplikan",
+    "申请人",
+    "مقدم الطلب",
+    "አመልካች"
+  ],
+  "Photo ID": [
+    "Identificación con foto",
+    "Documento de identidade com foto",
+    "Pyès idantite ak foto",
+    "带照片的身份证件",
+    "هوية تحمل صورة",
+    "ፎቶ ያለው መታወቂያ"
+  ],
+  "Government-issued identification for the primary applicant.": [
+    "Identificación oficial del solicitante principal.",
+    "Documento de identidade oficial do solicitante principal.",
+    "Pyès idantite gouvènman an bay pou aplikan prensipal la.",
+    "主申请人的政府签发身份证件。",
+    "هوية صادرة عن جهة حكومية لمقدم الطلب الرئيسي.",
+    "ለዋናው አመልካች በመንግሥት የተሰጠ መታወቂያ።"
+  ],
+  "Proof of income": [
+    "Comprobante de ingresos",
+    "Comprovante de renda",
+    "Prèv revni",
+    "收入证明",
+    "إثبات الدخل",
+    "የገቢ ማስረጃ"
+  ],
+  "Current pay stubs or benefit letter for the period requested by your property team.": [
+    "Recibos de sueldo o carta de beneficios del período solicitado por su equipo de administración.",
+    "Contracheques ou carta de benefícios do período solicitado pela equipe do imóvel.",
+    "Fich peman oswa lèt benefis pou peryòd ekip lojman w lan mande a.",
+    "物业团队要求的期间内的工资单或福利证明信。",
+    "قسائم الراتب أو خطاب المزايا للفترة التي طلبها فريق العقار.",
+    "የመኖሪያ ቤት ቡድንዎ ለጠየቀው ጊዜ የደመወዝ ወረቀቶች ወይም የድጎማ ደብዳቤ።"
+  ],
+  "Household information": [
+    "Información del hogar",
+    "Informações da família",
+    "Enfòmasyon sou moun nan kay la",
+    "家庭信息",
+    "معلومات الأسرة",
+    "የቤተሰብ መረጃ"
+  ],
+  "Review household members and report any changes.": [
+    "Revise los miembros del hogar e informe cualquier cambio.",
+    "Revise os membros da família e informe quaisquer alterações.",
+    "Revize moun ki nan kay la epi rapòte nenpòt chanjman.",
+    "核对家庭成员并报告任何变化。",
+    "راجع أفراد الأسرة وأبلغ عن أي تغييرات.",
+    "የቤተሰብ አባላትን ይገምግሙና ለውጦችን ያሳውቁ።"
+  ],
+  "All household members": [
+    "Todos los miembros del hogar",
+    "Todos os membros da família",
+    "Tout moun nan kay la",
+    "所有家庭成员",
+    "جميع أفراد الأسرة",
+    "ሁሉም የቤተሰብ አባላት"
+  ],
+  "Public Housing": [
+    "Vivienda pública",
+    "Habitação pública",
+    "Lojman piblik",
+    "公共住房",
+    "الإسكان العام",
+    "የሕዝብ መኖሪያ ቤት"
+  ],
+  "Recertification": [
+    "Recertificación",
+    "Recertificação",
+    "Renouvèlman sètifikasyon",
+    "资格复审",
+    "إعادة إثبات الأهلية",
+    "የብቃት እንደገና ማረጋገጫ"
+  ],
+  "Housing Choice Voucher": [
+    "Vale de elección de vivienda",
+    "Vale de escolha de moradia",
+    "Koupon chwa lojman",
+    "住房选择券",
+    "قسيمة اختيار السكن",
+    "የመኖሪያ ቤት ምርጫ ቫውቸር"
+  ],
+  "Application": [
+    "Solicitud",
+    "Solicitação",
+    "Aplikasyon",
+    "申请",
+    "طلب",
+    "ማመልከቻ"
+  ],
+  "Voucher program": [
+    "Programa de vales",
+    "Programa de vales",
+    "Pwogram koupon",
+    "住房券项目",
+    "برنامج القسائم",
+    "የቫውቸር ፕሮግራም"
+  ],
+  "Public Housing · Tax credit": [
+    "Vivienda pública · Crédito fiscal",
+    "Habitação pública · Crédito fiscal",
+    "Lojman piblik · Kredi taks",
+    "公共住房 · 税收抵免",
+    "الإسكان العام · ائتمان ضريبي",
+    "የሕዝብ መኖሪያ ቤት · የግብር ቅናሽ"
+  ],
+  "Property team {0}": [
+    "Equipo de administración {0}",
+    "Equipe do imóvel {0}",
+    "Ekip lojman {0}",
+    "物业团队 {0}",
+    "فريق العقار {0}",
+    "የመኖሪያ ቤት ቡድን {0}"
+  ],
+  "Leasing officer": [
+    "Funcionario de arrendamiento",
+    "Responsável pela locação",
+    "Ajan lokasyon",
+    "租赁专员",
+    "مسؤول التأجير",
+    "የኪራይ ኃላፊ"
+  ],
+  "Voucher team": [
+    "Equipo de vales",
+    "Equipe de vales",
+    "Ekip koupon",
+    "住房券团队",
+    "فريق القسائم",
+    "የቫውቸር ቡድን"
+  ],
+  "Voucher officer": [
+    "Funcionario de vales",
+    "Responsável por vales",
+    "Ajan koupon",
+    "住房券专员",
+    "مسؤول القسائم",
+    "የቫውቸር ኃላፊ"
+  ],
+  "Employer · Payroll": [
+    "Empleador · Nómina",
+    "Empregador · Folha de pagamento",
+    "Anplwayè · Pewòl",
+    "雇主 · 薪资部门",
+    "صاحب العمل · الرواتب",
+    "ቀጣሪ · ደመወዝ"
+  ],
+  "Employer verification": [
+    "Verificación del empleador",
+    "Verificação do empregador",
+    "Verifikasyon anplwayè",
+    "雇主核实",
+    "التحقق من صاحب العمل",
+    "የቀጣሪ ማረጋገጫ"
+  ],
+  "Confirm current employment and earnings": [
+    "Confirmar empleo e ingresos actuales",
+    "Confirmar emprego e renda atuais",
+    "Konfime travay ak revni aktyèl",
+    "确认当前就业和收入",
+    "تأكيد العمل والدخل الحاليين",
+    "ወቅታዊ ሥራና ገቢን ያረጋግጡ"
+  ],
+  "College · Student services": [
+    "Universidad · Servicios estudiantiles",
+    "Faculdade · Serviços estudantis",
+    "Kolèj · Sèvis etidyan",
+    "大学 · 学生服务部门",
+    "الكلية · خدمات الطلاب",
+    "ኮሌጅ · የተማሪ አገልግሎቶች"
+  ],
+  "Student verification": [
+    "Verificación de estudiante",
+    "Verificação de estudante",
+    "Verifikasyon etidyan",
+    "学生身份核实",
+    "التحقق من حالة الطالب",
+    "የተማሪ ማረጋገጫ"
+  ],
+  "Confirm student information requested for adult household member": [
+    "Confirmar la información estudiantil solicitada para un adulto del hogar",
+    "Confirmar as informações estudantis solicitadas para um adulto da família",
+    "Konfime enfòmasyon etidyan yo mande pou yon granmoun nan kay la",
+    "确认成年家庭成员所需的学生信息",
+    "تأكيد معلومات الدراسة المطلوبة لفرد بالغ في الأسرة",
+    "ለአዋቂ የቤተሰብ አባል የተጠየቀውን የተማሪ መረጃ ያረጋግጡ"
+  ],
+  "Bank · Verification team": [
+    "Banco · Equipo de verificación",
+    "Banco · Equipe de verificação",
+    "Bank · Ekip verifikasyon",
+    "银行 · 核实团队",
+    "البنك · فريق التحقق",
+    "ባንክ · የማረጋገጫ ቡድን"
+  ],
+  "Asset verification": [
+    "Verificación de activos",
+    "Verificação de patrimônio",
+    "Verifikasyon byen",
+    "资产核实",
+    "التحقق من الأصول",
+    "የንብረት ማረጋገጫ"
+  ],
+  "Confirm requested asset information": [
+    "Confirmar la información de activos solicitada",
+    "Confirmar as informações patrimoniais solicitadas",
+    "Konfime enfòmasyon yo mande sou byen yo",
+    "确认所需的资产信息",
+    "تأكيد معلومات الأصول المطلوبة",
+    "የተጠየቀውን የንብረት መረጃ ያረጋግጡ"
+  ],
+  "Benefits administrator": [
+    "Administrador de beneficios",
+    "Administrador de benefícios",
+    "Administratè benefis",
+    "福利管理机构",
+    "مسؤول المزايا",
+    "የድጎማ አስተዳዳሪ"
+  ],
+  "benefits administrator {0}": [
+    "Administrador de beneficios {0}",
+    "Administrador de benefícios {0}",
+    "Administratè benefis {0}",
+    "福利管理机构 {0}",
+    "مسؤول المزايا {0}",
+    "የድጎማ አስተዳዳሪ {0}"
+  ],
+  "employer {0}": [
+    "Empleador {0}",
+    "Empregador {0}",
+    "Anplwayè {0}",
+    "雇主 {0}",
+    "صاحب العمل {0}",
+    "ቀጣሪ {0}"
+  ],
+  "Benefit verification": [
+    "Verificación de beneficios",
+    "Verificação de benefícios",
+    "Verifikasyon benefis",
+    "福利核实",
+    "التحقق من المزايا",
+    "የድጎማ ማረጋገጫ"
+  ],
+  "Confirm current benefit income": [
+    "Confirmar los ingresos actuales por beneficios",
+    "Confirmar a renda atual de benefícios",
+    "Konfime revni benefis aktyèl",
+    "确认当前福利收入",
+    "تأكيد الدخل الحالي من المزايا",
+    "ወቅታዊ የድጎማ ገቢን ያረጋግጡ"
+  ],
+  "Not started": [
+    "Sin iniciar",
+    "Não iniciado",
+    "Poko kòmanse",
+    "尚未开始",
+    "لم يبدأ",
+    "አልተጀመረም"
+  ],
+  "Compliance reviewer": [
+    "Revisor de cumplimiento",
+    "Revisor de conformidade",
+    "Revizè konfòmite",
+    "合规审核员",
+    "مراجع الامتثال",
+    "የደንብ ተገዢነት ገምጋሚ"
+  ],
+  "Tax-credit compliance": [
+    "Cumplimiento del crédito fiscal",
+    "Conformidade com crédito fiscal",
+    "Konfòmite kredi taks",
+    "税收抵免合规",
+    "الامتثال للائتمان الضريبي",
+    "የግብር ቅናሽ ደንብ ተገዢነት"
+  ],
+  "Household": [
+    "Hogar",
+    "Família",
+    "Moun nan kay la",
+    "家庭",
+    "الأسرة",
+    "ቤተሰብ"
+  ],
+  "Review tax-credit recertification packet": [
+    "Revisar el paquete de recertificación del crédito fiscal",
+    "Revisar o pacote de recertificação do crédito fiscal",
+    "Revize dosye renouvèlman sètifikasyon kredi taks la",
+    "审核税收抵免资格复审材料",
+    "مراجعة ملف إعادة إثبات أهلية الائتمان الضريبي",
+    "የግብር ቅናሽ ዳግም ማረጋገጫ ሰነዶችን ይገምግሙ"
+  ],
+  "Income verification": [
+    "Verificación de ingresos",
+    "Verificação de renda",
+    "Verifikasyon revni",
+    "收入核实",
+    "التحقق من الدخل",
+    "የገቢ ማረጋገጫ"
+  ],
+  "Confirm income for this application period": [
+    "Confirmar ingresos para este período de solicitud",
+    "Confirmar a renda para este período da solicitação",
+    "Konfime revni pou peryòd aplikasyon sa a",
+    "确认本申请期间的收入",
+    "تأكيد الدخل لفترة هذا الطلب",
+    "ለዚህ የማመልከቻ ጊዜ ገቢን ያረጋግጡ"
+  ],
+  "All years": [
+    "Todos los años",
+    "Todos os anos",
+    "Tout ane yo",
+    "所有年份",
+    "جميع السنوات",
+    "ሁሉም ዓመታት"
+  ],
+  "All statuses": [
+    "Todos los estados",
+    "Todos os status",
+    "Tout estati yo",
+    "所有状态",
+    "جميع الحالات",
+    "ሁሉም ሁኔታዎች"
+  ],
+  "All teams": [
+    "Todos los equipos",
+    "Todas as equipes",
+    "Tout ekip yo",
+    "所有团队",
+    "جميع الفرق",
+    "ሁሉም ቡድኖች"
+  ],
+  "Overview": [
+    "Resumen",
+    "Visão geral",
+    "Apèsi",
+    "概览",
+    "نظرة عامة",
+    "አጠቃላይ እይታ"
+  ],
+  "Historical files are read-only.": [
+    "Los archivos históricos son de solo lectura.",
+    "Os arquivos históricos são somente para leitura.",
+    "Ansyen dosye yo se pou lekti sèlman.",
+    "历史档案为只读。",
+    "الملفات السابقة للقراءة فقط.",
+    "የቀድሞ ፋይሎች ለንባብ ብቻ ናቸው።"
+  ],
+  "Choose a PDF, JPG or PNG smaller than 10 MB.": [
+    "Elija un PDF, JPG o PNG de menos de 10 MB.",
+    "Escolha um PDF, JPG ou PNG menor que 10 MB.",
+    "Chwazi yon PDF, JPG oswa PNG ki pi piti pase 10 MB.",
+    "请选择小于 10 MB 的 PDF、JPG 或 PNG。",
+    "اختر ملف PDF أو JPG أو PNG بحجم أقل من 10 ميغابايت.",
+    "ከ10 MB ያነሰ PDF፣ JPG ወይም PNG ይምረጡ።"
+  ],
+  "{0} submitted for staff review.": [
+    "{0} enviado para revisión del personal.",
+    "{0} enviado para análise da equipe.",
+    "{0} soumèt pou anplwaye yo revize.",
+    "{0} 已提交工作人员审核。",
+    "تم تقديم {0} لمراجعة الموظفين.",
+    "{0} ለሠራተኞች ግምገማ ገብቷል።"
+  ],
+  "Document not yet provided": [
+    "Documento aún no entregado",
+    "Documento ainda não fornecido",
+    "Dokiman poko bay",
+    "尚未提供文件",
+    "لم يُقدّم المستند بعد",
+    "ሰነዱ ገና አልቀረበም"
+  ],
+  "Staff request:": [
+    "Solicitud del personal:",
+    "Solicitação da equipe:",
+    "Demann anplwaye yo:",
+    "工作人员要求：",
+    "طلب الموظفين:",
+    "የሠራተኞች ጥያቄ፦"
+  ],
+  "View file": [
+    "Ver archivo",
+    "Ver arquivo",
+    "Gade dosye",
+    "查看文件",
+    "عرض الملف",
+    "ፋይል ይመልከቱ"
+  ],
+  "Review": [
+    "Revisar",
+    "Revisar",
+    "Revize",
+    "审核",
+    "مراجعة",
+    "ይገምግሙ"
+  ],
+  "Correction instructions for": [
+    "Instrucciones de corrección para",
+    "Instruções de correção para",
+    "Enstriksyon koreksyon pou",
+    "更正说明：",
+    "تعليمات التصحيح لـ",
+    "የማስተካከያ መመሪያ ለ"
+  ],
+  "Instructions for applicant": [
+    "Instrucciones para el solicitante",
+    "Instruções para o solicitante",
+    "Enstriksyon pou aplikan an",
+    "申请人须知",
+    "تعليمات لمقدم الطلب",
+    "ለአመልካቹ መመሪያዎች"
+  ],
+  "Instructions updated for {0}.": [
+    "Instrucciones actualizadas para {0}.",
+    "Instruções atualizadas para {0}.",
+    "Enstriksyon mete ajou pou {0}.",
+    "已更新 {0} 的说明。",
+    "تم تحديث التعليمات الخاصة بـ {0}.",
+    "ለ{0} መመሪያዎች ተዘምነዋል።"
+  ],
+  "Upload {0}": [
+    "Subir {0}",
+    "Enviar {0}",
+    "Telechaje {0}",
+    "上传 {0}",
+    "رفع {0}",
+    "{0} ይስቀሉ"
+  ],
+  "Replace": [
+    "Reemplazar",
+    "Substituir",
+    "Ranplase",
+    "替换",
+    "استبدال",
+    "ይተኩ"
+  ],
+  "Upload": [
+    "Subir",
+    "Enviar",
+    "Telechaje",
+    "上传",
+    "رفع",
+    "ይስቀሉ"
+  ],
+  "Remove {0}": [
+    "Eliminar {0}",
+    "Remover {0}",
+    "Retire {0}",
+    "移除 {0}",
+    "إزالة {0}",
+    "{0} ያስወግዱ"
+  ],
+  "{0} removed.": [
+    "{0} eliminado.",
+    "{0} removido.",
+    "{0} retire.",
+    "已移除 {0}。",
+    "تمت إزالة {0}.",
+    "{0} ተወግዷል።"
+  ],
+  "Application process": [
+    "Proceso de solicitud",
+    "Processo de solicitação",
+    "Pwosesis aplikasyon",
+    "申请流程",
+    "إجراءات الطلب",
+    "የማመልከቻ ሂደት"
+  ],
+  "Current status:": [
+    "Estado actual:",
+    "Status atual:",
+    "Estati aktyèl:",
+    "当前状态：",
+    "الحالة الحالية:",
+    "ወቅታዊ ሁኔታ፦"
+  ],
+  "Applicant & property team": [
+    "Solicitante y equipo de administración",
+    "Solicitante e equipe do imóvel",
+    "Aplikan ak ekip lojman",
+    "申请人与物业团队",
+    "مقدم الطلب وفريق العقار",
+    "አመልካች እና የመኖሪያ ቤት ቡድን"
+  ],
+  "CHA & third parties": [
+    "CHA y terceros",
+    "CHA e terceiros",
+    "CHA ak lòt òganizasyon",
+    "CHA 与第三方",
+    "CHA والجهات الخارجية",
+    "CHA እና ሌሎች ወገኖች"
+  ],
+  "Assigned officer": [
+    "Funcionario asignado",
+    "Responsável designado",
+    "Ajan ki responsab",
+    "指定专员",
+    "الموظف المسؤول المعيّن",
+    "የተመደበ ኃላፊ"
+  ],
+  "Applicant & CHA": [
+    "Solicitante y CHA",
+    "Solicitante e CHA",
+    "Aplikan ak CHA",
+    "申请人与 CHA",
+    "مقدم الطلب وCHA",
+    "አመልካች እና CHA"
+  ],
+  "File closed": [
+    "Archivo cerrado",
+    "Arquivo encerrado",
+    "Dosye fèmen",
+    "档案已关闭",
+    "الملف مغلق",
+    "ፋይሉ ተዘግቷል"
+  ],
+  "Document receipt and third-party verification are tracked separately. CHA staff update the application stage.": [
+    "La recepción de documentos y la verificación de terceros se registran por separado. El personal de CHA actualiza la etapa de la solicitud.",
+    "O recebimento de documentos e a verificação de terceiros são acompanhados separadamente. A equipe da CHA atualiza a etapa da solicitação.",
+    "Resepsyon dokiman ak verifikasyon lòt òganizasyon yo swiv apa. Anplwaye CHA yo mete etap aplikasyon an ajou.",
+    "文件接收与第三方核实分别跟踪。CHA 工作人员负责更新申请阶段。",
+    "يُتتبّع استلام المستندات والتحقق من الجهات الخارجية بشكل منفصل. يحدّث موظفو CHA مرحلة الطلب.",
+    "የሰነድ መቀበልና የሌሎች ወገኖች ማረጋገጫ በተናጠል ይከታተላሉ። የCHA ሠራተኞች የማመልከቻውን ደረጃ ያዘምናሉ።"
+  ],
+  "Missing documents": [
+    "Documentos faltantes",
+    "Documentos pendentes",
+    "Dokiman ki manke",
+    "缺失文件",
+    "مستندات ناقصة",
+    "የጎደሉ ሰነዶች"
+  ],
+  "Upcoming deadline": [
+    "Fecha límite próxima",
+    "Prazo próximo",
+    "Dat limit k ap vini",
+    "即将到期",
+    "موعد نهائي قريب",
+    "እየቀረበ ያለ የመጨረሻ ቀን"
+  ],
+  "Signature appointment": [
+    "Cita para firma",
+    "Agendamento para assinatura",
+    "Randevou pou siyati",
+    "签字预约",
+    "موعد التوقيع",
+    "የፊርማ ቀጠሮ"
+  ],
+  "Status update": [
+    "Actualización de estado",
+    "Atualização de status",
+    "Mizajou estati",
+    "状态更新",
+    "تحديث الحالة",
+    "የሁኔታ ማሻሻያ"
+  ],
+  "Review my documents": [
+    "Revisar mis documentos",
+    "Revisar meus documentos",
+    "Revize dokiman mwen yo",
+    "审核我的文件",
+    "مراجعة مستنداتي",
+    "ሰነዶቼን ይገምግሙ"
+  ],
+  "Appointment follow-up": [
+    "Seguimiento de cita",
+    "Acompanhamento de agendamento",
+    "Swivi randevou",
+    "预约跟进",
+    "متابعة الموعد",
+    "የቀጠሮ ክትትል"
+  ],
+  "Hello {0}, please review the outstanding items in your checklist: {1}. Let us know if you need help.": [
+    "Hola {0}, revise los elementos pendientes de su lista: {1}. Avísenos si necesita ayuda.",
+    "Olá {0}, revise os itens pendentes da sua lista: {1}. Avise-nos se precisar de ajuda.",
+    "Bonjou {0}, tanpri revize sa ki manke nan lis ou a: {1}. Fè nou konnen si w bezwen èd.",
+    "您好 {0}，请查看清单中未完成的项目：{1}。如需帮助，请告知我们。",
+    "مرحبًا {0}، يرجى مراجعة البنود المعلقة في قائمتك: {1}. أخبرنا إذا احتجت إلى مساعدة.",
+    "ሰላም {0}፣ በዝርዝርዎ ያሉትን ያልተጠናቀቁ ነገሮች ይመልከቱ፦ {1}። እርዳታ ከፈለጉ ያሳውቁን።"
+  ],
+  "Hello {0}, please check your application for any updates from your property team.": [
+    "Hola {0}, consulte su solicitud para ver las novedades de su equipo de administración.",
+    "Olá {0}, consulte sua solicitação para ver atualizações da equipe do imóvel.",
+    "Bonjou {0}, tanpri tcheke aplikasyon w lan pou mizajou ekip lojman w lan voye.",
+    "您好 {0}，请查看物业团队对您申请的最新通知。",
+    "مرحبًا {0}، يرجى الاطلاع على طلبك لمعرفة أي تحديثات من فريق العقار.",
+    "ሰላም {0}፣ ከመኖሪያ ቤት ቡድንዎ የመጡ ማሻሻያዎችን በማመልከቻዎ ይመልከቱ።"
+  ],
+  "Hello {0}, this is a reminder that your application deadline is {1}. Please check your outstanding items and contact us if you need assistance.": [
+    "Hola {0}, le recordamos que la fecha límite de su solicitud es {1}. Revise sus pendientes y contáctenos si necesita ayuda.",
+    "Olá {0}, lembramos que o prazo da sua solicitação é {1}. Verifique os itens pendentes e entre em contato se precisar de ajuda.",
+    "Bonjou {0}, nou raple w dat limit aplikasyon w lan se {1}. Tcheke sa ki manke yo epi kontakte nou si w bezwen èd.",
+    "您好 {0}，提醒您申请截止日期为 {1}。请查看未完成的项目，如需帮助请联系我们。",
+    "مرحبًا {0}، نذكّرك بأن الموعد النهائي لطلبك هو {1}. يرجى مراجعة البنود المعلقة والتواصل معنا إذا احتجت إلى مساعدة.",
+    "ሰላም {0}፣ የማመልከቻዎ የመጨረሻ ቀን {1} መሆኑን እናስታውሳለን። የቀሩትን ነገሮች ይመልከቱና እርዳታ ከፈለጉ ያነጋግሩን።"
+  ],
+  "Hello {0}, please contact your property team to confirm arrangements for any required signatures.": [
+    "Hola {0}, contacte a su equipo de administración para confirmar los detalles de las firmas necesarias.",
+    "Olá {0}, entre em contato com a equipe do imóvel para confirmar os procedimentos das assinaturas necessárias.",
+    "Bonjou {0}, tanpri kontakte ekip lojman w lan pou konfime aranjman pou siyati ki nesesè yo.",
+    "您好 {0}，请联系物业团队，确认所需签字的安排。",
+    "مرحبًا {0}، يرجى التواصل مع فريق العقار لتأكيد ترتيبات التوقيعات المطلوبة.",
+    "ሰላም {0}፣ ለሚያስፈልጉ ፊርማዎች ዝግጅቶችን ለማረጋገጥ የመኖሪያ ቤት ቡድንዎን ያነጋግሩ።"
+  ],
+  "Hello, could you review the documents submitted for {0} and let me know if anything else is needed?": [
+    "Hola, ¿podrían revisar los documentos enviados para {0} e indicarme si falta algo más?",
+    "Olá, poderiam revisar os documentos enviados para {0} e informar se é necessário mais alguma coisa?",
+    "Bonjou, èske nou ka revize dokiman yo soumèt pou {0} epi di m si gen lòt bagay ki nesesè?",
+    "您好，能否审核为 {0} 提交的文件，并告知是否还需要其他材料？",
+    "مرحبًا، هل يمكنكم مراجعة المستندات المقدمة للطلب {0} وإخباري إن كانت هناك حاجة إلى شيء آخر؟",
+    "ሰላም፣ ለ{0} የገቡትን ሰነዶች ገምግማችሁ ሌላ የሚያስፈልግ ካለ ታሳውቁኛላችሁ?"
+  ],
+  "Hello, could you confirm the next appointment or signature arrangements for {0}?": [
+    "Hola, ¿podrían confirmar la próxima cita o los detalles de la firma para {0}?",
+    "Olá, poderiam confirmar o próximo agendamento ou os procedimentos de assinatura para {0}?",
+    "Bonjou, èske nou ka konfime pwochen randevou oswa aranjman siyati pou {0}?",
+    "您好，能否确认 {0} 的下一次预约或签字安排？",
+    "مرحبًا، هل يمكنكم تأكيد الموعد القادم أو ترتيبات التوقيع للطلب {0}؟",
+    "ሰላም፣ ለ{0} የሚቀጥለውን ቀጠሮ ወይም የፊርማ ዝግጅት ታረጋግጡልኛላችሁ?"
+  ],
+  "Hello, could you provide an update on application {0}? Thank you.": [
+    "Hola, ¿podrían informarme sobre el estado de la solicitud {0}? Gracias.",
+    "Olá, poderiam me atualizar sobre a solicitação {0}? Obrigado.",
+    "Bonjou, èske nou ka ban m nouvèl sou aplikasyon {0}? Mèsi.",
+    "您好，能否告知申请 {0} 的最新进展？谢谢。",
+    "مرحبًا، هل يمكنكم إطلاعي على مستجدات الطلب {0}؟ شكرًا لكم.",
+    "ሰላም፣ ስለ ማመልከቻ {0} አዲስ መረጃ ትሰጡኛላችሁ? አመሰግናለሁ።"
+  ],
+  "Application reminders": [
+    "Recordatorios de la solicitud",
+    "Lembretes da solicitação",
+    "Rapèl aplikasyon",
+    "申请提醒",
+    "تذكيرات الطلب",
+    "የማመልከቻ ማስታወሻዎች"
+  ],
+  "Quick follow-up": [
+    "Seguimiento rápido",
+    "Acompanhamento rápido",
+    "Swivi rapid",
+    "快速跟进",
+    "متابعة سريعة",
+    "ፈጣን ክትትል"
+  ],
+  "Reminders": [
+    "Recordatorios",
+    "Lembretes",
+    "Rapèl",
+    "提醒",
+    "التذكيرات",
+    "ማስታወሻዎች"
+  ],
+  "awaiting your response": [
+    "esperando su respuesta",
+    "aguardando sua resposta",
+    "ap tann repons ou",
+    "等待您的回复",
+    "بانتظار ردك",
+    "ምላሽዎን በመጠባበቅ ላይ"
+  ],
+  "Send reminder": [
+    "Enviar recordatorio",
+    "Enviar lembrete",
+    "Voye rapèl",
+    "发送提醒",
+    "إرسال تذكير",
+    "ማስታወሻ ይላኩ"
+  ],
+  "Send an in-app reminder to": [
+    "Enviar un recordatorio en la aplicación a",
+    "Envie um lembrete no portal para",
+    "Voye yon rapèl nan pòtay la bay",
+    "在门户内发送提醒给",
+    "أرسل تذكيرًا داخل البوابة إلى",
+    "በመተግበሪያው ማስታወሻ ይላኩ ለ"
+  ],
+  "the applicant": [
+    "el solicitante",
+    "o solicitante",
+    "aplikan an",
+    "申请人",
+    "مقدم الطلب",
+    "አመልካቹ"
+  ],
+  "your property team or assigned officer": [
+    "su equipo de administración o funcionario asignado",
+    "sua equipe do imóvel ou responsável designado",
+    "ekip lojman w lan oswa ajan ki responsab la",
+    "您的物业团队或指定专员",
+    "فريق العقار أو الموظف المسؤول المعيّن",
+    "የመኖሪያ ቤት ቡድንዎ ወይም የተመደበ ኃላፊ"
+  ],
+  ". Acknowledgements appear here.": [
+    ". Las confirmaciones aparecen aquí.",
+    ". As confirmações aparecem aqui.",
+    ". Konfimasyon yo parèt isit la.",
+    "。确认信息会显示在此处。",
+    ". تظهر تأكيدات الاستلام هنا.",
+    "። የደረሰኝ ማረጋገጫዎች እዚህ ይታያሉ።"
+  ],
+  "CHA staff": [
+    "Personal de CHA",
+    "Equipe da CHA",
+    "Anplwaye CHA",
+    "CHA 工作人员",
+    "موظفو CHA",
+    "የCHA ሠራተኞች"
+  ],
+  "In-app reminder sent to {0}: {1}.": [
+    "Recordatorio enviado en el portal a {0}: {1}.",
+    "Lembrete enviado no portal para {0}: {1}.",
+    "Rapèl voye nan pòtay la bay {0}: {1}.",
+    "已在门户内向 {0} 发送提醒：{1}。",
+    "تم إرسال تذكير داخل البوابة إلى {0}: {1}.",
+    "በመተግበሪያው ማስታወሻ ለ{0} ተልኳል፦ {1}።"
+  ],
+  "To": [
+    "Para",
+    "Para",
+    "Pou",
+    "收件人",
+    "إلى",
+    "ለ"
+  ],
+  "Reminder recipient": [
+    "Destinatario del recordatorio",
+    "Destinatário do lembrete",
+    "Moun k ap resevwa rapèl la",
+    "提醒收件人",
+    "مستلم التذكير",
+    "የማስታወሻ ተቀባይ"
+  ],
+  "Reason": [
+    "Motivo",
+    "Motivo",
+    "Rezon",
+    "原因",
+    "السبب",
+    "ምክንያት"
+  ],
+  "Reminder reason": [
+    "Motivo del recordatorio",
+    "Motivo do lembrete",
+    "Rezon rapèl la",
+    "提醒原因",
+    "سبب التذكير",
+    "የማስታወሻ ምክንያት"
+  ],
+  "Reminder message": [
+    "Mensaje del recordatorio",
+    "Mensagem do lembrete",
+    "Mesaj rapèl la",
+    "提醒内容",
+    "رسالة التذكير",
+    "የማስታወሻ መልእክት"
+  ],
+  "/500 characters ·": [
+    "/500 caracteres ·",
+    "/500 caracteres ·",
+    "/500 karaktè ·",
+    "/500 字符 ·",
+    "/500 حرف ·",
+    "/500 ፊደላት ·"
+  ],
+  "This reminder is already awaiting acknowledgement.": [
+    "Este recordatorio ya está esperando confirmación.",
+    "Este lembrete já está aguardando confirmação.",
+    "Rapèl sa a deja ap tann konfimasyon.",
+    "此提醒正在等待确认。",
+    "هذا التذكير بانتظار تأكيد الاستلام بالفعل.",
+    "ይህ ማስታወሻ አስቀድሞ ማረጋገጫ እየጠበቀ ነው።"
+  ],
+  "Send now": [
+    "Enviar ahora",
+    "Enviar agora",
+    "Voye kounye a",
+    "立即发送",
+    "إرسال الآن",
+    "አሁን ይላኩ"
+  ],
+  "Cancel": [
+    "Cancelar",
+    "Cancelar",
+    "Anile",
+    "取消",
+    "إلغاء",
+    "ይቅር"
+  ],
+  "From": [
+    "De",
+    "De",
+    "Soti nan",
+    "发件人",
+    "من",
+    "ከ"
+  ],
+  "· To": [
+    "· Para",
+    "· Para",
+    "· Pou",
+    "· 收件人",
+    "· إلى",
+    "· ለ"
+  ],
+  "Reminder acknowledged: {0}.": [
+    "Recordatorio confirmado: {0}.",
+    "Lembrete confirmado: {0}.",
+    "Rapèl konfime: {0}.",
+    "已确认提醒：{0}。",
+    "تم تأكيد استلام التذكير: {0}.",
+    "ማስታወሻ መድረሱ ተረጋግጧል፦ {0}።"
+  ],
+  "Acknowledge": [
+    "Confirmar recepción",
+    "Confirmar recebimento",
+    "Konfime resepsyon",
+    "确认收到",
+    "تأكيد الاستلام",
+    "መድረሱን ያረጋግጡ"
+  ],
+  "Reminder history (": [
+    "Historial de recordatorios (",
+    "Histórico de lembretes (",
+    "Istwa rapèl (",
+    "提醒记录（",
+    "سجل التذكيرات (",
+    "የማስታወሻ ታሪክ ("
+  ],
+  "Acknowledged": [
+    "Confirmado",
+    "Confirmado",
+    "Konfime",
+    "已确认",
+    "تم تأكيد الاستلام",
+    "ተረጋግጧል"
+  ],
+  "Awaiting acknowledgement": [
+    "Esperando confirmación",
+    "Aguardando confirmação",
+    "Ap tann konfimasyon",
+    "等待确认",
+    "بانتظار تأكيد الاستلام",
+    "ማረጋገጫ በመጠባበቅ ላይ"
+  ],
+  "No reminders yet.": [
+    "Aún no hay recordatorios.",
+    "Ainda não há lembretes.",
+    "Poko gen rapèl.",
+    "暂无提醒。",
+    "لا توجد تذكيرات بعد.",
+    "ገና ማስታወሻዎች የሉም።"
+  ],
+  "Applicant communication": [
+    "Comunicación con el solicitante",
+    "Comunicação com o solicitante",
+    "Kominikasyon ak aplikan",
+    "申请人沟通",
+    "التواصل مع مقدم الطلب",
+    "ከአመልካች ጋር ግንኙነት"
+  ],
+  "Messages": [
+    "Mensajes",
+    "Mensagens",
+    "Mesaj",
+    "消息",
+    "الرسائل",
+    "መልእክቶች"
+  ],
+  "CHA property team": [
+    "Equipo de administración de CHA",
+    "Equipe de imóveis da CHA",
+    "Ekip lojman CHA",
+    "CHA 物业团队",
+    "فريق عقارات CHA",
+    "የCHA መኖሪያ ቤት ቡድን"
+  ],
+  "No messages yet.": [
+    "Aún no hay mensajes.",
+    "Ainda não há mensagens.",
+    "Poko gen mesaj.",
+    "暂无消息。",
+    "لا توجد رسائل بعد.",
+    "ገና መልእክቶች የሉም።"
+  ],
+  "Message added to application.": [
+    "Mensaje añadido a la solicitud.",
+    "Mensagem adicionada à solicitação.",
+    "Mesaj ajoute nan aplikasyon an.",
+    "消息已添加至申请。",
+    "تمت إضافة الرسالة إلى الطلب.",
+    "መልእክት ወደ ማመልከቻው ተጨምሯል።"
+  ],
+  "Message to applicant": [
+    "Mensaje al solicitante",
+    "Mensagem ao solicitante",
+    "Mesaj pou aplikan",
+    "给申请人的消息",
+    "رسالة إلى مقدم الطلب",
+    "ለአመልካች መልእክት"
+  ],
+  "Message your property team": [
+    "Escriba a su equipo de administración",
+    "Envie uma mensagem à equipe do imóvel",
+    "Voye mesaj bay ekip lojman w lan",
+    "联系您的物业团队",
+    "راسل فريق العقار",
+    "ለመኖሪያ ቤት ቡድንዎ መልእክት ይላኩ"
+  ],
+  "Send message": [
+    "Enviar mensaje",
+    "Enviar mensagem",
+    "Voye mesaj",
+    "发送消息",
+    "إرسال رسالة",
+    "መልእክት ይላኩ"
+  ],
+  "Messages you write and uploaded files remain in their original language.": [
+    "Los mensajes que escriba y los archivos que suba conservan su idioma original.",
+    "As mensagens que você escreve e os arquivos enviados permanecem no idioma original.",
+    "Mesaj ou ekri ak fichye ou telechaje yo rete nan lang orijinal yo.",
+    "您撰写的消息和上传的文件保留原始语言。",
+    "تبقى الرسائل التي تكتبها والملفات التي ترفعها بلغتها الأصلية.",
+    "የሚጽፉት መልእክቶችና የሚሰቅሉት ፋይሎች በመጀመሪያ ቋንቋቸው ይቆያሉ።"
+  ],
+  "Linked property": [
+    "Propiedad vinculada",
+    "Imóvel vinculado",
+    "Pwopriyete ki lye",
+    "关联物业",
+    "العقار المرتبط",
+    "የተገናኘ መኖሪያ ቤት"
+  ],
+  "CHA property details ↗": [
+    "Detalles de la propiedad de CHA ↗",
+    "Detalhes do imóvel da CHA ↗",
+    "Detay pwopriyete CHA ↗",
+    "CHA 物业详情 ↗",
+    "تفاصيل عقار CHA ↗",
+    "የCHA መኖሪያ ቤት ዝርዝር ↗"
+  ],
+  "Location shown at the building address.": [
+    "La ubicación muestra la dirección del edificio.",
+    "A localização indica o endereço do edifício.",
+    "Kote a montre adrès bilding lan.",
+    "位置标记位于楼宇地址。",
+    "الموقع المعروض عند عنوان المبنى.",
+    "ቦታው በሕንፃው አድራሻ ይታያል።"
+  ],
+  "View all applications at this property": [
+    "Ver todas las solicitudes de esta propiedad",
+    "Ver todas as solicitações deste imóvel",
+    "Gade tout aplikasyon pou pwopriyete sa a",
+    "查看此物业的所有申请",
+    "عرض جميع طلبات هذا العقار",
+    "የዚህን መኖሪያ ቤት ሁሉንም ማመልከቻዎች ይመልከቱ"
+  ],
+  "Application & recertification dashboard": [
+    "Panel de solicitudes y recertificación",
+    "Painel de solicitações e recertificação",
+    "Tablo aplikasyon ak renouvèlman sètifikasyon",
+    "申请与资格复审控制台",
+    "لوحة الطلبات وإعادة إثبات الأهلية",
+    "የማመልከቻ እና ዳግም ማረጋገጫ መከታተያ"
+  ],
+  "Portal view": [
+    "Vista del portal",
+    "Visualização do portal",
+    "Vi pòtay la",
+    "门户视图",
+    "عرض البوابة",
+    "የፖርታል እይታ"
+  ],
+  "Applicant portal": [
+    "Portal del solicitante",
+    "Portal do solicitante",
+    "Pòtay aplikan",
+    "申请人门户",
+    "بوابة مقدمي الطلبات",
+    "የአመልካች ፖርታል"
+  ],
+  "CHA staff & officers": [
+    "Personal y funcionarios de CHA",
+    "Equipe e responsáveis da CHA",
+    "Anplwaye ak ajan CHA",
+    "CHA 工作人员与专员",
+    "موظفو ومسؤولو CHA",
+    "የCHA ሠራተኞችና ኃላፊዎች"
+  ],
+  "Historical file · Read-only. Documents, messages and dated logs are retained for reference.": [
+    "Archivo histórico · Solo lectura. Los documentos, mensajes y registros fechados se conservan como referencia.",
+    "Arquivo histórico · Somente leitura. Documentos, mensagens e registros datados são mantidos para consulta.",
+    "Ansyen dosye · Lekti sèlman. Dokiman, mesaj ak jounal ki gen dat yo konsève pou referans.",
+    "历史档案 · 只读。文件、消息和带日期的日志保留供参考。",
+    "ملف سابق · للقراءة فقط. تُحفظ المستندات والرسائل والسجلات المؤرخة للرجوع إليها.",
+    "የቀድሞ ፋይል · ለንባብ ብቻ። ሰነዶች፣ መልእክቶችና ቀን ያላቸው መዝገቦች ለማጣቀሻ ይቀመጣሉ።"
+  ],
+  "My applications": [
+    "Mis solicitudes",
+    "Minhas solicitações",
+    "Aplikasyon mwen yo",
+    "我的申请",
+    "طلباتي",
+    "የእኔ ማመልከቻዎች"
+  ],
+  "Application history": [
+    "Historial de solicitudes",
+    "Histórico de solicitações",
+    "Istwa aplikasyon",
+    "申请历史",
+    "سجل الطلبات",
+    "የማመልከቻ ታሪክ"
+  ],
+  "Select your application year": [
+    "Seleccione el año de su solicitud",
+    "Selecione o ano da solicitação",
+    "Chwazi ane aplikasyon w lan",
+    "选择申请年份",
+    "اختر سنة طلبك",
+    "የማመልከቻዎን ዓመት ይምረጡ"
+  ],
+  "Each year opens its own application, document records and messages.": [
+    "Cada año abre su propia solicitud, documentos y mensajes.",
+    "Cada ano abre sua própria solicitação, documentos e mensagens.",
+    "Chak ane louvri pwòp aplikasyon, dosye dokiman ak mesaj pa li.",
+    "每个年份均有独立的申请、文件记录和消息。",
+    "لكل سنة طلبها وسجلات مستنداتها ورسائلها الخاصة.",
+    "እያንዳንዱ ዓመት የራሱን ማመልከቻ፣ የሰነድ መዝገቦችና መልእክቶች ይከፍታል።"
+  ],
+  "Welcome,": [
+    "Bienvenido/a,",
+    "Boas-vindas,",
+    "Byenveni,",
+    "欢迎，",
+    "مرحبًا،",
+    "እንኳን ደህና መጡ፣"
+  ],
+  "document(s) need your attention. Track your application and keep your documents together.": [
+    "documento(s) requieren su atención. Siga su solicitud y mantenga sus documentos juntos.",
+    "documento(s) precisam da sua atenção. Acompanhe sua solicitação e mantenha os documentos juntos.",
+    "dokiman bezwen atansyon w. Swiv aplikasyon w lan epi kenbe dokiman w yo ansanm.",
+    "份文件需要您处理。跟踪申请并集中管理您的文件。",
+    "مستندات تحتاج إلى اهتمامك. تابع طلبك واحتفظ بمستنداتك معًا.",
+    "ሰነዶች ትኩረትዎን ይፈልጋሉ። ማመልከቻዎን ይከታተሉና ሰነዶችዎን በአንድ ላይ ያስቀምጡ።"
+  ],
+  "Review documents": [
+    "Revisar documentos",
+    "Revisar documentos",
+    "Revize dokiman",
+    "查看文件",
+    "مراجعة المستندات",
+    "ሰነዶችን ይገምግሙ"
+  ],
+  "Message CHA": [
+    "Escribir a CHA",
+    "Enviar mensagem à CHA",
+    "Voye mesaj bay CHA",
+    "联系 CHA",
+    "مراسلة CHA",
+    "ለCHA መልእክት ይላኩ"
+  ],
+  "documents received": [
+    "documentos recibidos",
+    "documentos recebidos",
+    "dokiman resevwa",
+    "份文件已收到",
+    "مستندات مستلمة",
+    "ሰነዶች ደርሰዋል"
+  ],
+  "Due": [
+    "Fecha límite",
+    "Prazo",
+    "Dat limit",
+    "截止日期",
+    "الموعد النهائي",
+    "የመጨረሻ ቀን"
+  ],
+  "Received documents still require staff review.": [
+    "Los documentos recibidos aún requieren revisión del personal.",
+    "Os documentos recebidos ainda precisam de análise da equipe.",
+    "Dokiman nou resevwa yo toujou bezwen revizyon anplwaye yo.",
+    "已收到的文件仍需工作人员审核。",
+    "المستندات المستلمة لا تزال تتطلب مراجعة الموظفين.",
+    "የደረሱ ሰነዶች አሁንም የሠራተኛ ግምገማ ያስፈልጋቸዋል።"
+  ],
+  "Your application": [
+    "Su solicitud",
+    "Sua solicitação",
+    "Aplikasyon w lan",
+    "您的申请",
+    "طلبك",
+    "የእርስዎ ማመልከቻ"
+  ],
+  "Application type": [
+    "Tipo de solicitud",
+    "Tipo de solicitação",
+    "Kalite aplikasyon",
+    "申请类型",
+    "نوع الطلب",
+    "የማመልከቻ ዓይነት"
+  ],
+  "Property / program": [
+    "Propiedad / programa",
+    "Imóvel / programa",
+    "Pwopriyete / pwogram",
+    "物业 / 项目",
+    "العقار / البرنامج",
+    "መኖሪያ ቤት / ፕሮግራም"
+  ],
+  "Your property team": [
+    "Su equipo de administración",
+    "Sua equipe do imóvel",
+    "Ekip lojman w lan",
+    "您的物业团队",
+    "فريق العقار الخاص بك",
+    "የእርስዎ መኖሪያ ቤት ቡድን"
+  ],
+  "What CHA is working on": [
+    "En qué está trabajando CHA",
+    "No que a CHA está trabalhando",
+    "Sa CHA ap travay sou li",
+    "CHA 正在处理的事项",
+    "ما تعمل عليه CHA",
+    "CHA እየሠራበት ያለው"
+  ],
+  "Verification & review": [
+    "Verificación y revisión",
+    "Verificação e análise",
+    "Verifikasyon ak revizyon",
+    "核实与审核",
+    "التحقق والمراجعة",
+    "ማረጋገጫ እና ግምገማ"
+  ],
+  "external request(s) remain open. Your team will contact you if more information is needed.": [
+    "solicitud(es) externas siguen pendientes. Su equipo se comunicará con usted si necesita más información.",
+    "solicitação(ões) externas continuam pendentes. Sua equipe entrará em contato se precisar de mais informações.",
+    "demann ekstèn rete ouvè. Ekip ou a ap kontakte w si yo bezwen plis enfòmasyon.",
+    "项外部请求尚未完成。如需更多信息，您的团队会联系您。",
+    "طلبات خارجية لا تزال مفتوحة. سيتواصل فريقك معك إذا لزم مزيد من المعلومات.",
+    "ውጫዊ ጥያቄዎች አልተጠናቀቁም። ተጨማሪ መረጃ ካስፈለገ ቡድንዎ ያነጋግርዎታል።"
+  ],
+  "Need help? Use messages to ask about paper submission, language assistance or an appointment.": [
+    "¿Necesita ayuda? Use los mensajes para consultar sobre entrega en papel, asistencia lingüística o una cita.",
+    "Precisa de ajuda? Use as mensagens para perguntar sobre entrega em papel, assistência linguística ou agendamento.",
+    "Ou bezwen èd? Sèvi ak mesaj pou mande sou dokiman sou papye, èd pou lang oswa yon randevou.",
+    "需要帮助？可通过消息询问纸质提交、语言协助或预约。",
+    "هل تحتاج إلى مساعدة؟ استخدم الرسائل للسؤال عن التقديم الورقي أو المساعدة اللغوية أو تحديد موعد.",
+    "እርዳታ ይፈልጋሉ? ስለ ወረቀት ማቅረብ፣ የቋንቋ እርዳታ ወይም ቀጠሮ በመልእክት ይጠይቁ።"
+  ],
+  "Next steps": [
+    "Próximos pasos",
+    "Próximas etapas",
+    "Pwochen etap yo",
+    "下一步",
+    "الخطوات التالية",
+    "ቀጣይ እርምጃዎች"
+  ],
+  "Document checklist": [
+    "Lista de documentos",
+    "Lista de documentos",
+    "Lis dokiman",
+    "文件清单",
+    "قائمة المستندات",
+    "የሰነድ ማረጋገጫ ዝርዝር"
+  ],
+  "PDF, JPG or PNG · Up to 10 MB": [
+    "PDF, JPG o PNG · Hasta 10 MB",
+    "PDF, JPG ou PNG · Até 10 MB",
+    "PDF, JPG oswa PNG · Jiska 10 MB",
+    "PDF、JPG 或 PNG · 最大 10 MB",
+    "PDF أو JPG أو PNG · حتى 10 ميغابايت",
+    "PDF፣ JPG ወይም PNG · እስከ 10 MB"
+  ],
+  "Application history log ·": [
+    "Registro histórico de solicitudes ·",
+    "Registro do histórico de solicitações ·",
+    "Jounal istwa aplikasyon ·",
+    "申请历史日志 ·",
+    "سجل تاريخ الطلب ·",
+    "የማመልከቻ ታሪክ መዝገብ ·"
+  ],
+  "Application file": [
+    "Archivo de solicitud",
+    "Arquivo da solicitação",
+    "Dosye aplikasyon",
+    "申请档案",
+    "ملف الطلب",
+    "የማመልከቻ ፋይል"
+  ],
+  "Applications workspace": [
+    "Área de solicitudes",
+    "Área de solicitações",
+    "Espas travay aplikasyon",
+    "申请工作区",
+    "مساحة عمل الطلبات",
+    "የማመልከቻ የሥራ ቦታ"
+  ],
+  "All applications": [
+    "Todas las solicitudes",
+    "Todas as solicitações",
+    "Tout aplikasyon yo",
+    "所有申请",
+    "جميع الطلبات",
+    "ሁሉም ማመልከቻዎች"
+  ],
+  "Application files": [
+    "Archivos de solicitudes",
+    "Arquivos de solicitações",
+    "Dosye aplikasyon yo",
+    "申请档案",
+    "ملفات الطلبات",
+    "የማመልከቻ ፋይሎች"
+  ],
+  "Awaiting documents": [
+    "Esperando documentos",
+    "Aguardando documentos",
+    "Ap tann dokiman",
+    "等待文件",
+    "بانتظار المستندات",
+    "ሰነዶችን በመጠባበቅ ላይ"
+  ],
+  "Third-party responses pending": [
+    "Respuestas de terceros pendientes",
+    "Respostas de terceiros pendentes",
+    "Repons lòt òganizasyon an atant",
+    "待第三方回复",
+    "ردود الجهات الخارجية معلقة",
+    "የሌሎች ወገኖች ምላሾች ይጠበቃሉ"
+  ],
+  "Application directory": [
+    "Directorio de solicitudes",
+    "Diretório de solicitações",
+    "Anyè aplikasyon",
+    "申请目录",
+    "دليل الطلبات",
+    "የማመልከቻ ማውጫ"
+  ],
+  "Find and open a file": [
+    "Buscar y abrir un archivo",
+    "Encontrar e abrir um arquivo",
+    "Jwenn epi louvri yon dosye",
+    "查找并打开档案",
+    "البحث عن ملف وفتحه",
+    "ፋይል ያግኙና ይክፈቱ"
+  ],
+  "120 applicants · 240 application files · 2022–2026. Filter by application year to retrieve current or historical records.": [
+    "120 solicitantes · 240 archivos de solicitudes · 2022–2026. Filtre por año para consultar registros actuales o históricos.",
+    "120 solicitantes · 240 arquivos · 2022–2026. Filtre por ano para consultar registros atuais ou históricos.",
+    "120 aplikan · 240 dosye aplikasyon · 2022–2026. Filtre pa ane pou jwenn dosye aktyèl oswa ansyen dosye.",
+    "120 位申请人 · 240 份申请档案 · 2022–2026 年。按申请年份筛选当前或历史记录。",
+    "120 مقدم طلب · 240 ملف طلب · 2022–2026. صفِّ حسب سنة الطلب لاسترجاع السجلات الحالية أو السابقة.",
+    "120 አመልካቾች · 240 የማመልከቻ ፋይሎች · 2022–2026። ወቅታዊ ወይም የቀድሞ መዝገቦችን ለማግኘት በዓመት ያጣሩ።"
+  ],
+  "results": [
+    "resultados",
+    "resultados",
+    "rezilta",
+    "项结果",
+    "نتائج",
+    "ውጤቶች"
+  ],
+  "Search applications": [
+    "Buscar solicitudes",
+    "Pesquisar solicitações",
+    "Chèche aplikasyon",
+    "搜索申请",
+    "البحث في الطلبات",
+    "ማመልከቻዎችን ይፈልጉ"
+  ],
+  "Search applicant, file ID, property or officer": [
+    "Buscar solicitante, ID de archivo, propiedad o funcionario",
+    "Pesquisar solicitante, ID do arquivo, imóvel ou responsável",
+    "Chèche aplikan, nimewo dosye, pwopriyete oswa ajan",
+    "搜索申请人、档案编号、物业或专员",
+    "ابحث عن مقدم الطلب أو رقم الملف أو العقار أو المسؤول",
+    "አመልካች፣ የፋይል ቁጥር፣ መኖሪያ ቤት ወይም ኃላፊ ይፈልጉ"
+  ],
+  "Filter property": [
+    "Filtrar por propiedad",
+    "Filtrar imóvel",
+    "Filtre pwopriyete",
+    "筛选物业",
+    "تصفية العقار",
+    "መኖሪያ ቤት ያጣሩ"
+  ],
+  "All properties": [
+    "Todas las propiedades",
+    "Todos os imóveis",
+    "Tout pwopriyete yo",
+    "所有物业",
+    "جميع العقارات",
+    "ሁሉም መኖሪያ ቤቶች"
+  ],
+  "Filter application year": [
+    "Filtrar año de solicitud",
+    "Filtrar ano da solicitação",
+    "Filtre ane aplikasyon",
+    "筛选申请年份",
+    "تصفية سنة الطلب",
+    "የማመልከቻ ዓመት ያጣሩ"
+  ],
+  "Filter application status": [
+    "Filtrar estado de solicitud",
+    "Filtrar status da solicitação",
+    "Filtre estati aplikasyon",
+    "筛选申请状态",
+    "تصفية حالة الطلب",
+    "የማመልከቻ ሁኔታ ያጣሩ"
+  ],
+  "Filter assigned team": [
+    "Filtrar equipo asignado",
+    "Filtrar equipe designada",
+    "Filtre ekip ki responsab",
+    "筛选指定团队",
+    "تصفية الفريق المعيّن",
+    "የተመደበ ቡድን ያጣሩ"
+  ],
+  "Explore applications by property": [
+    "Explorar solicitudes por propiedad",
+    "Explorar solicitações por imóvel",
+    "Gade aplikasyon pa pwopriyete",
+    "按物业浏览申请",
+    "استكشاف الطلبات حسب العقار",
+    "ማመልከቻዎችን በመኖሪያ ቤት ይመልከቱ"
+  ],
+  "Cambridge property map": [
+    "Mapa de propiedades de Cambridge",
+    "Mapa de imóveis de Cambridge",
+    "Kat pwopriyete Cambridge",
+    "Cambridge 物业地图",
+    "خريطة عقارات Cambridge",
+    "የCambridge መኖሪያ ቤት ካርታ"
+  ],
+  "Zoom into a group to see individual address pins. Hover over a pin for property details; click it to filter the applications below. Group numbers count properties; hover details show applications matching your filters.": [
+    "Amplíe un grupo para ver cada dirección. Pase el cursor sobre un marcador para ver detalles; haga clic para filtrar las solicitudes. Los números de los grupos cuentan propiedades; los detalles muestran las solicitudes que coinciden con sus filtros.",
+    "Amplie um grupo para ver cada endereço. Passe o cursor sobre um marcador para ver detalhes; clique para filtrar as solicitações. Os números dos grupos contam imóveis; os detalhes mostram as solicitações correspondentes aos filtros.",
+    "Agrandi yon gwoup pou wè chak adrès. Pase sourit sou yon makè pou detay; klike pou filtre aplikasyon yo. Nimewo gwoup yo konte pwopriyete; detay yo montre aplikasyon ki koresponn ak filtè w yo.",
+    "放大群组以查看各地址标记。将鼠标悬停在标记上查看物业详情，点击以筛选下方申请。群组数字表示物业数量；悬停详情显示符合筛选条件的申请。",
+    "كبّر المجموعة لرؤية علامات العناوين الفردية. مرّر المؤشر فوق العلامة لعرض تفاصيل العقار وانقر لتصفية الطلبات. أرقام المجموعات تعدّ العقارات؛ والتفاصيل تعرض الطلبات المطابقة للتصفية.",
+    "የእያንዳንዱን አድራሻ ምልክት ለማየት ቡድኑን ያጉሉ። ዝርዝሩን ለማየት ጠቋሚውን በምልክቱ ላይ ያንዣብቡ፤ ማመልከቻዎችን ለማጣራት ይጫኑ። የቡድን ቁጥሮች መኖሪያ ቤቶችን ይቆጥራሉ፤ ዝርዝሮች ከማጣሪያዎ ጋር የሚዛመዱ ማመልከቻዎችን ያሳያሉ።"
+  ],
+  "CHA properties": [
+    "Propiedades de CHA",
+    "Imóveis da CHA",
+    "Pwopriyete CHA",
+    "CHA 物业",
+    "عقارات CHA",
+    "የCHA መኖሪያ ቤቶች"
+  ],
+  "matching application(s)": [
+    "solicitud(es) coincidentes",
+    "solicitação(ões) correspondentes",
+    "aplikasyon ki koresponn",
+    "份匹配的申请",
+    "طلبات مطابقة",
+    "የሚዛመዱ ማመልከቻዎች"
+  ],
+  "Property information from": [
+    "Información de propiedades de",
+    "Informações dos imóveis de",
+    "Enfòmasyon pwopriyete soti nan",
+    "物业信息来源：",
+    "معلومات العقار من",
+    "የመኖሪያ ቤት መረጃ ከ"
+  ],
+  "CHA’s official housing directory": [
+    "Directorio oficial de viviendas de CHA",
+    "Diretório oficial de moradias da CHA",
+    "Anyè lojman ofisyèl CHA",
+    "CHA 官方住房目录",
+    "دليل الإسكان الرسمي لـCHA",
+    "የCHA ይፋዊ የመኖሪያ ቤት ማውጫ"
+  ],
+  "(retrieved Dec 9, 2026). Pin locations use the": [
+    "(consultado el 9 de diciembre de 2026). Las ubicaciones usan el",
+    "(consultado em 9 de dezembro de 2026). Os marcadores usam o",
+    "(konsilte 9 desanm 2026). Kote makè yo sèvi ak",
+    "(检索于 2026 年 12 月 9 日）。标记位置使用",
+    "(تم الاطلاع في 9 ديسمبر 2026). تستخدم مواقع العلامات",
+    "(ታኅሣሥ 9፣ 2026 የተገኘ)። የምልክት ቦታዎች የሚጠቀሙት"
+  ],
+  "City of Cambridge address-point dataset": [
+    "Conjunto de datos de direcciones de la ciudad de Cambridge",
+    "Conjunto de dados de pontos de endereço da cidade de Cambridge",
+    "Done pwen adrès Vil Cambridge",
+    "Cambridge 市地址点数据集",
+    "مجموعة بيانات نقاط العناوين لمدينة Cambridge",
+    "የCambridge ከተማ የአድራሻ ነጥብ መረጃ ስብስብ"
+  ],
+  ". Building address details are shown on hover.": [
+    ". Los detalles de la dirección se muestran al pasar el cursor.",
+    ". Os detalhes do endereço aparecem ao passar o cursor.",
+    ". Detay adrès yo parèt lè w pase sourit sou makè a.",
+    "。悬停时显示楼宇地址详情。",
+    ". تظهر تفاصيل عنوان المبنى عند تمرير المؤشر.",
+    "። የሕንፃ አድራሻ ዝርዝሮች ጠቋሚውን ሲያንዣብቡ ይታያሉ።"
+  ],
+  "Applicant / file": [
+    "Solicitante / archivo",
+    "Solicitante / arquivo",
+    "Aplikan / dosye",
+    "申请人 / 档案",
+    "مقدم الطلب / الملف",
+    "አመልካች / ፋይል"
+  ],
+  "Year": [
+    "Año",
+    "Ano",
+    "Ane",
+    "年份",
+    "السنة",
+    "ዓመት"
+  ],
+  "Property": [
+    "Propiedad",
+    "Imóvel",
+    "Pwopriyete",
+    "物业",
+    "العقار",
+    "መኖሪያ ቤት"
+  ],
+  "Program": [
+    "Programa",
+    "Programa",
+    "Pwogram",
+    "项目",
+    "البرنامج",
+    "ፕሮግራም"
+  ],
+  "Status": [
+    "Estado",
+    "Status",
+    "Estati",
+    "状态",
+    "الحالة",
+    "ሁኔታ"
+  ],
+  "Assigned team": [
+    "Equipo asignado",
+    "Equipe designada",
+    "Ekip ki responsab",
+    "指定团队",
+    "الفريق المعيّن",
+    "የተመደበ ቡድን"
+  ],
+  "Third parties": [
+    "Terceros",
+    "Terceiros",
+    "Lòt òganizasyon",
+    "第三方",
+    "الجهات الخارجية",
+    "ሌሎች ወገኖች"
+  ],
+  "Reminder received": [
+    "Recordatorio recibido",
+    "Lembrete recebido",
+    "Rapèl resevwa",
+    "已收到提醒",
+    "تم استلام تذكير",
+    "ማስታወሻ ደርሷል"
+  ],
+  "open /": [
+    "pendientes /",
+    "pendentes /",
+    "ouvè /",
+    "项未完成 /",
+    "مفتوحة /",
+    "ያልተጠናቀቁ /"
+  ],
+  "linked": [
+    "vinculados",
+    "vinculados",
+    "lye",
+    "项关联",
+    "مرتبطة",
+    "የተገናኙ"
+  ],
+  "Open file for {0}": [
+    "Abrir archivo de {0}",
+    "Abrir arquivo de {0}",
+    "Louvri dosye pou {0}",
+    "打开 {0} 的档案",
+    "فتح ملف {0}",
+    "የ{0} ፋይል ይክፈቱ"
+  ],
+  "Open file": [
+    "Abrir archivo",
+    "Abrir arquivo",
+    "Louvri dosye",
+    "打开档案",
+    "فتح الملف",
+    "ፋይል ይክፈቱ"
+  ],
+  "Send reminder to {0} for {1}": [
+    "Enviar recordatorio a {0} para {1}",
+    "Enviar lembrete a {0} para {1}",
+    "Voye rapèl bay {0} pou {1}",
+    "向 {0} 发送关于 {1} 的提醒",
+    "إرسال تذكير إلى {0} بشأن {1}",
+    "ለ{0} ስለ {1} ማስታወሻ ይላኩ"
+  ],
+  "Historical files are read-only": [
+    "Los archivos históricos son de solo lectura",
+    "Os arquivos históricos são somente para leitura",
+    "Ansyen dosye yo se pou lekti sèlman",
+    "历史档案为只读",
+    "الملفات السابقة للقراءة فقط",
+    "የቀድሞ ፋይሎች ለንባብ ብቻ ናቸው"
+  ],
+  "Reminder sent. Send another reminder": [
+    "Recordatorio enviado. Enviar otro recordatorio",
+    "Lembrete enviado. Enviar outro lembrete",
+    "Rapèl voye. Voye yon lòt rapèl",
+    "提醒已发送。再发送一条提醒",
+    "تم إرسال التذكير. إرسال تذكير آخر",
+    "ማስታወሻ ተልኳል። ሌላ ማስታወሻ ይላኩ"
+  ],
+  "Send an application reminder": [
+    "Enviar recordatorio de solicitud",
+    "Enviar lembrete da solicitação",
+    "Voye yon rapèl aplikasyon",
+    "发送申请提醒",
+    "إرسال تذكير بالطلب",
+    "የማመልከቻ ማስታወሻ ይላኩ"
+  ],
+  "Reminder sent": [
+    "Recordatorio enviado",
+    "Lembrete enviado",
+    "Rapèl voye",
+    "提醒已发送",
+    "تم إرسال التذكير",
+    "ማስታወሻ ተልኳል"
+  ],
+  "of": [
+    "de",
+    "de",
+    "sou",
+    "/",
+    "من",
+    "ከ"
+  ],
+  "applications · Page": [
+    "solicitudes · Página",
+    "solicitações · Página",
+    "aplikasyon · Paj",
+    "份申请 · 页",
+    "طلبات · الصفحة",
+    "ማመልከቻዎች · ገጽ"
+  ],
+  "Previous": [
+    "Anterior",
+    "Anterior",
+    "Anvan",
+    "上一页",
+    "السابق",
+    "ቀዳሚ"
+  ],
+  "Next": [
+    "Siguiente",
+    "Próximo",
+    "Pwochen",
+    "下一页",
+    "التالي",
+    "ቀጣይ"
+  ],
+  "No matching applications. Adjust your search or filters.": [
+    "No hay solicitudes coincidentes. Ajuste su búsqueda o filtros.",
+    "Nenhuma solicitação encontrada. Ajuste a pesquisa ou os filtros.",
+    "Pa gen aplikasyon ki koresponn. Ajiste rechèch oswa filtè yo.",
+    "没有匹配的申请。请调整搜索或筛选条件。",
+    "لا توجد طلبات مطابقة. عدّل البحث أو عوامل التصفية.",
+    "የሚዛመዱ ማመልከቻዎች የሉም። ፍለጋዎን ወይም ማጣሪያዎችን ያስተካክሉ።"
+  ],
+  "· Household of": [
+    "· Hogar de",
+    "· Família de",
+    "· Moun nan kay la:",
+    "· 家庭人数",
+    "· عدد أفراد الأسرة",
+    "· የቤተሰብ ብዛት"
+  ],
+  "Application status": [
+    "Estado de solicitud",
+    "Status da solicitação",
+    "Estati aplikasyon",
+    "申请状态",
+    "حالة الطلب",
+    "የማመልከቻ ሁኔታ"
+  ],
+  "Application stage changed to {0}.": [
+    "Etapa de solicitud cambiada a {0}.",
+    "Etapa da solicitação alterada para {0}.",
+    "Etap aplikasyon chanje pou {0}.",
+    "申请阶段已更改为 {0}。",
+    "تم تغيير مرحلة الطلب إلى {0}.",
+    "የማመልከቻ ደረጃ ወደ {0} ተቀይሯል።"
+  ],
+  "Application file sections": [
+    "Secciones del archivo de solicitud",
+    "Seções do arquivo da solicitação",
+    "Seksyon dosye aplikasyon",
+    "申请档案栏目",
+    "أقسام ملف الطلب",
+    "የማመልከቻ ፋይል ክፍሎች"
+  ],
+  "Notes & activity": [
+    "Notas y actividad",
+    "Notas e atividades",
+    "Nòt ak aktivite",
+    "备注与活动",
+    "الملاحظات والنشاط",
+    "ማስታወሻዎች እና እንቅስቃሴ"
+  ],
+  "All applications for this applicant": [
+    "Todas las solicitudes de este solicitante",
+    "Todas as solicitações deste solicitante",
+    "Tout aplikasyon pou aplikan sa a",
+    "此申请人的所有申请",
+    "جميع طلبات هذا المتقدم",
+    "የዚህ አመልካች ሁሉም ማመልከቻዎች"
+  ],
+  "· File history": [
+    "· Historial del archivo",
+    "· Histórico do arquivo",
+    "· Istwa dosye",
+    "· 档案历史",
+    "· سجل الملف",
+    "· የፋይል ታሪክ"
+  ],
+  "Opened": [
+    "Abierto",
+    "Aberto",
+    "Louvri",
+    "已建立",
+    "تاريخ الفتح",
+    "የተከፈተው"
+  ],
+  "Open {0} file": [
+    "Abrir archivo de {0}",
+    "Abrir arquivo de {0}",
+    "Louvri dosye {0}",
+    "打开 {0} 年档案",
+    "فتح ملف {0}",
+    "የ{0} ፋይል ይክፈቱ"
+  ],
+  "Application details": [
+    "Detalles de la solicitud",
+    "Detalhes da solicitação",
+    "Detay aplikasyon",
+    "申请详情",
+    "تفاصيل الطلب",
+    "የማመልከቻ ዝርዝሮች"
+  ],
+  "Application year": [
+    "Año de solicitud",
+    "Ano da solicitação",
+    "Ane aplikasyon",
+    "申请年份",
+    "سنة الطلب",
+    "የማመልከቻ ዓመት"
+  ],
+  "Completed": [
+    "Completado",
+    "Concluído",
+    "Fini",
+    "已完成",
+    "مكتمل",
+    "ተጠናቋል"
+  ],
+  "members": [
+    "miembros",
+    "membros",
+    "moun",
+    "人",
+    "أفراد",
+    "አባላት"
+  ],
+  "Deadline": [
+    "Fecha límite",
+    "Prazo",
+    "Dat limit",
+    "截止日期",
+    "الموعد النهائي",
+    "የመጨረሻ ቀን"
+  ],
+  "Property team": [
+    "Equipo de administración",
+    "Equipe do imóvel",
+    "Ekip lojman",
+    "物业团队",
+    "فريق العقار",
+    "የመኖሪያ ቤት ቡድን"
+  ],
+  "Leasing / program officer": [
+    "Funcionario de arrendamiento / programa",
+    "Responsável pela locação / programa",
+    "Ajan lokasyon / pwogram",
+    "租赁 / 项目专员",
+    "مسؤول التأجير / البرنامج",
+    "የኪራይ / ፕሮግራም ኃላፊ"
+  ],
+  "Assign officer": [
+    "Asignar funcionario",
+    "Designar responsável",
+    "Chwazi ajan",
+    "分配专员",
+    "تعيين مسؤول",
+    "ኃላፊ ይመድቡ"
+  ],
+  "Assigned officer updated.": [
+    "Funcionario asignado actualizado.",
+    "Responsável designado atualizado.",
+    "Ajan ki responsab mete ajou.",
+    "已更新指定专员。",
+    "تم تحديث المسؤول المعيّن.",
+    "የተመደበ ኃላፊ ተዘምኗል።"
+  ],
+  "Outstanding work": [
+    "Trabajo pendiente",
+    "Trabalho pendente",
+    "Travay ki rete",
+    "待办工作",
+    "الأعمال المعلقة",
+    "የቀረ ሥራ"
+  ],
+  "documents to collect or review": [
+    "documentos por recopilar o revisar",
+    "documentos para coletar ou revisar",
+    "dokiman pou ranmase oswa revize",
+    "份文件待收集或审核",
+    "مستندات لجمعها أو مراجعتها",
+    "ሰነዶች ለመሰብሰብ ወይም ለመገምገም"
+  ],
+  "Open document checklist": [
+    "Abrir lista de documentos",
+    "Abrir lista de documentos",
+    "Louvri lis dokiman",
+    "打开文件清单",
+    "فتح قائمة المستندات",
+    "የሰነድ ዝርዝር ይክፈቱ"
+  ],
+  "third-party requests open": [
+    "solicitudes de terceros pendientes",
+    "solicitações de terceiros pendentes",
+    "demann lòt òganizasyon ouvè",
+    "项第三方请求未完成",
+    "طلبات جهات خارجية مفتوحة",
+    "ያልተጠናቀቁ የሌሎች ወገኖች ጥያቄዎች"
+  ],
+  "Open verification and compliance tracker": [
+    "Abrir seguimiento de verificación y cumplimiento",
+    "Abrir acompanhamento de verificação e conformidade",
+    "Louvri zouti swivi verifikasyon ak konfòmite",
+    "打开核实与合规跟踪",
+    "فتح متتبع التحقق والامتثال",
+    "የማረጋገጫና ተገዢነት መከታተያ ይክፈቱ"
+  ],
+  "Individual application documents": [
+    "Documentos de la solicitud individual",
+    "Documentos da solicitação individual",
+    "Dokiman aplikasyon endividyèl",
+    "个人申请文件",
+    "مستندات الطلب الفردي",
+    "የግል ማመልከቻ ሰነዶች"
+  ],
+  "Files & review": [
+    "Archivos y revisión",
+    "Arquivos e análise",
+    "Dosye ak revizyon",
+    "文件与审核",
+    "الملفات والمراجعة",
+    "ፋይሎች እና ግምገማ"
+  ],
+  "Open a file, update its review status, or add instructions for the applicant. Instructions save when you leave the field.": [
+    "Abra un archivo, actualice su estado o añada instrucciones para el solicitante. Las instrucciones se guardan al salir del campo.",
+    "Abra um arquivo, atualize o status da análise ou adicione instruções para o solicitante. As instruções são salvas ao sair do campo.",
+    "Louvri yon dosye, mete estati revizyon li ajou, oswa ajoute enstriksyon pou aplikan an. Enstriksyon yo anrejistre lè w kite chan an.",
+    "打开文件、更新审核状态或添加申请人须知。离开输入框时自动保存说明。",
+    "افتح ملفًا أو حدّث حالة مراجعته أو أضف تعليمات لمقدم الطلب. تُحفظ التعليمات عند مغادرة الحقل.",
+    "ፋይል ይክፈቱ፣ የግምገማ ሁኔታውን ያዘምኑ ወይም ለአመልካቹ መመሪያ ያክሉ። መስኩን ሲለቁ መመሪያዎቹ ይቀመጣሉ።"
+  ],
+  "Organizations working on this application": [
+    "Organizaciones que trabajan en esta solicitud",
+    "Organizações trabalhando nesta solicitação",
+    "Òganizasyon k ap travay sou aplikasyon sa a",
+    "处理此申请的机构",
+    "المنظمات التي تعمل على هذا الطلب",
+    "በዚህ ማመልከቻ ላይ የሚሠሩ ድርጅቶች"
+  ],
+  "Verification & compliance partners": [
+    "Socios de verificación y cumplimiento",
+    "Parceiros de verificação e conformidade",
+    "Patnè verifikasyon ak konfòmite",
+    "核实与合规合作方",
+    "شركاء التحقق والامتثال",
+    "የማረጋገጫና ተገዢነት አጋሮች"
+  ],
+  "Track the household member, request, contact attempts and response for each partner.": [
+    "Registre el miembro del hogar, la solicitud, los intentos de contacto y la respuesta de cada socio.",
+    "Acompanhe o membro da família, a solicitação, as tentativas de contato e a resposta de cada parceiro.",
+    "Swiv moun nan kay la, demann, tantativ kontak ak repons pou chak patnè.",
+    "跟踪各合作方对应的家庭成员、请求、联系次数和回复。",
+    "تابع فرد الأسرة والطلب ومحاولات الاتصال والرد لكل شريك.",
+    "ለእያንዳንዱ አጋር የቤተሰብ አባል፣ ጥያቄ፣ የግንኙነት ሙከራዎችና ምላሽ ይከታተሉ።"
+  ],
+  "Household member": [
+    "Miembro del hogar",
+    "Membro da família",
+    "Moun nan kay la",
+    "家庭成员",
+    "فرد الأسرة",
+    "የቤተሰብ አባል"
+  ],
+  "Request": [
+    "Solicitud",
+    "Solicitação",
+    "Demann",
+    "请求",
+    "الطلب",
+    "ጥያቄ"
+  ],
+  "Follow-up due": [
+    "Fecha de seguimiento",
+    "Prazo de acompanhamento",
+    "Dat swivi",
+    "跟进截止日期",
+    "موعد المتابعة",
+    "የክትትል ቀን"
+  ],
+  "Last activity": [
+    "Última actividad",
+    "Última atividade",
+    "Dènye aktivite",
+    "最近活动",
+    "آخر نشاط",
+    "የመጨረሻ እንቅስቃሴ"
+  ],
+  "contact attempt(s)": [
+    "intento(s) de contacto",
+    "tentativa(s) de contato",
+    "tantativ kontak",
+    "次联系尝试",
+    "محاولات اتصال",
+    "የግንኙነት ሙከራዎች"
+  ],
+  "Request status": [
+    "Estado de la solicitud",
+    "Status da solicitação",
+    "Estati demann",
+    "请求状态",
+    "حالة الطلب",
+    "የጥያቄ ሁኔታ"
+  ],
+  "Status for {0}": [
+    "Estado de {0}",
+    "Status de {0}",
+    "Estati pou {0}",
+    "{0} 的状态",
+    "حالة {0}",
+    "የ{0} ሁኔታ"
+  ],
+  "Today": [
+    "Hoy",
+    "Hoje",
+    "Jodi a",
+    "今天",
+    "اليوم",
+    "ዛሬ"
+  ],
+  "Contact attempt logged for {0}.": [
+    "Intento de contacto registrado para {0}.",
+    "Tentativa de contato registrada para {0}.",
+    "Tantativ kontak anrejistre pou {0}.",
+    "已记录对 {0} 的联系尝试。",
+    "تم تسجيل محاولة اتصال بـ {0}.",
+    "ለ{0} የግንኙነት ሙከራ ተመዝግቧል።"
+  ],
+  "Log contact attempt": [
+    "Registrar intento de contacto",
+    "Registrar tentativa de contato",
+    "Anrejistre tantativ kontak",
+    "记录联系尝试",
+    "تسجيل محاولة اتصال",
+    "የግንኙነት ሙከራ ይመዝግቡ"
+  ],
+  "No third parties are linked to this application.": [
+    "No hay terceros vinculados a esta solicitud.",
+    "Nenhum terceiro está vinculado a esta solicitação.",
+    "Pa gen lòt òganizasyon ki lye ak aplikasyon sa a.",
+    "此申请未关联第三方。",
+    "لا توجد جهات خارجية مرتبطة بهذا الطلب.",
+    "ከዚህ ማመልከቻ ጋር የተገናኙ ሌሎች ወገኖች የሉም።"
+  ],
+  "Internal staff notes": [
+    "Notas internas del personal",
+    "Notas internas da equipe",
+    "Nòt entèn anplwaye yo",
+    "工作人员内部备注",
+    "ملاحظات الموظفين الداخلية",
+    "የሠራተኞች ውስጣዊ ማስታወሻዎች"
+  ],
+  "Visible in the staff workspace only.": [
+    "Visible solo en el área del personal.",
+    "Visível somente na área da equipe.",
+    "Vizib sèlman nan espas travay anplwaye yo.",
+    "仅在工作人员工作区可见。",
+    "مرئية في مساحة عمل الموظفين فقط.",
+    "በሠራተኞች የሥራ ቦታ ብቻ ይታያል።"
+  ],
+  "Internal staff note added.": [
+    "Nota interna añadida.",
+    "Nota interna adicionada.",
+    "Nòt entèn ajoute.",
+    "已添加内部备注。",
+    "تمت إضافة ملاحظة داخلية.",
+    "ውስጣዊ ማስታወሻ ተጨምሯል።"
+  ],
+  "Add a note": [
+    "Añadir una nota",
+    "Adicionar uma nota",
+    "Ajoute yon nòt",
+    "添加备注",
+    "إضافة ملاحظة",
+    "ማስታወሻ ያክሉ"
+  ],
+  "Save note": [
+    "Guardar nota",
+    "Salvar nota",
+    "Anrejistre nòt",
+    "保存备注",
+    "حفظ الملاحظة",
+    "ማስታወሻ ያስቀምጡ"
+  ],
+  "Application activity": [
+    "Actividad de la solicitud",
+    "Atividade da solicitação",
+    "Aktivite aplikasyon",
+    "申请活动",
+    "نشاط الطلب",
+    "የማመልከቻ እንቅስቃሴ"
+  ],
+  "Cambridge Housing Authority · Applicant and staff workspace": [
+    "Cambridge Housing Authority · Área de solicitantes y personal",
+    "Cambridge Housing Authority · Área de solicitantes e equipe",
+    "Cambridge Housing Authority · Espas aplikan ak anplwaye",
+    "Cambridge Housing Authority · 申请人与工作人员工作区",
+    "Cambridge Housing Authority · مساحة عمل مقدمي الطلبات والموظفين",
+    "Cambridge Housing Authority · የአመልካችና ሠራተኛ የሥራ ቦታ"
+  ],
+  "Close file preview": [
+    "Cerrar vista previa",
+    "Fechar prévia do arquivo",
+    "Fèmen apèsi dosye",
+    "关闭文件预览",
+    "إغلاق معاينة الملف",
+    "የፋይል ቅድመ እይታ ዝጋ"
+  ],
+  "Download file": [
+    "Descargar archivo",
+    "Baixar arquivo",
+    "Telechaje fichye a",
+    "下载文件",
+    "تنزيل الملف",
+    "ፋይል ያውርዱ"
+  ],
+  "Document record": [
+    "Registro del documento",
+    "Registro do documento",
+    "Dosye dokiman",
+    "文件记录",
+    "سجل المستند",
+    "የሰነድ መዝገብ"
+  ],
+  "Review status": [
+    "Estado de revisión",
+    "Status da análise",
+    "Estati revizyon",
+    "审核状态",
+    "حالة المراجعة",
+    "የግምገማ ሁኔታ"
+  ],
+  "No file is attached to this document record.": [
+    "No hay archivo adjunto a este registro.",
+    "Nenhum arquivo está anexado a este registro.",
+    "Pa gen fichye ki tache ak dosye dokiman sa a.",
+    "此文件记录未附带文件。",
+    "لا يوجد ملف مرفق بسجل هذا المستند.",
+    "ከዚህ የሰነድ መዝገብ ጋር ፋይል አልተያያዘም።"
+  ],
+  "Property team followed up with employer.": [
+    "El equipo de administración contactó nuevamente al empleador.",
+    "A equipe do imóvel fez acompanhamento com o empregador.",
+    "Ekip lojman an fè swivi ak anplwayè a.",
+    "物业团队已跟进雇主。",
+    "تابع فريق العقار مع صاحب العمل.",
+    "የመኖሪያ ቤት ቡድን ከቀጣሪ ጋር ክትትል አድርጓል።"
+  ],
+  "Household information received.": [
+    "Información del hogar recibida.",
+    "Informações da família recebidas.",
+    "Enfòmasyon sou moun nan kay la resevwa.",
+    "已收到家庭信息。",
+    "تم استلام معلومات الأسرة.",
+    "የቤተሰብ መረጃ ደርሷል።"
+  ],
+  "Confirm employer response before forwarding income verification to the leasing officer.": [
+    "Confirme la respuesta del empleador antes de enviar la verificación de ingresos al funcionario de arrendamiento.",
+    "Confirme a resposta do empregador antes de encaminhar a verificação de renda ao responsável pela locação.",
+    "Konfime repons anplwayè a anvan w voye verifikasyon revni bay ajan lokasyon an.",
+    "在将收入核实转交租赁专员前，请确认雇主回复。",
+    "أكد رد صاحب العمل قبل إحالة التحقق من الدخل إلى مسؤول التأجير.",
+    "የገቢ ማረጋገጫን ለኪራይ ኃላፊ ከማስተላለፍ በፊት የቀጣሪውን ምላሽ ያረጋግጡ።"
+  ],
+  "Please add your current income documents. We are following up with your employer separately.": [
+    "Añada sus documentos de ingresos actuales. Estamos contactando a su empleador por separado.",
+    "Adicione seus documentos de renda atuais. Estamos acompanhando seu empregador separadamente.",
+    "Tanpri ajoute dokiman revni aktyèl ou yo. N ap fè swivi ak anplwayè w la apa.",
+    "请添加当前收入文件。我们正另行跟进您的雇主。",
+    "يرجى إضافة مستندات دخلك الحالية. نتابع مع صاحب عملك بشكل منفصل.",
+    "እባክዎ ወቅታዊ የገቢ ሰነዶችዎን ያክሉ። ከቀጣሪዎ ጋር በተናጠል እየተከታተልን ነው።"
+  ],
+  "Application packet opened.": [
+    "Paquete de solicitud abierto.",
+    "Pacote de solicitação aberto.",
+    "Dosye aplikasyon louvri.",
+    "申请材料已建立。",
+    "تم فتح ملف الطلب.",
+    "የማመልከቻ ሰነዶች ተከፍተዋል።"
+  ],
+  "Packet forwarded for compliance review.": [
+    "Paquete enviado para revisión de cumplimiento.",
+    "Pacote encaminhado para análise de conformidade.",
+    "Dosye voye pou revizyon konfòmite.",
+    "材料已转交合规审核。",
+    "تمت إحالة الملف لمراجعة الامتثال.",
+    "ሰነዶች ለተገዢነት ግምገማ ተላልፈዋል።"
+  ],
+  "Review completed; signature appointment needed.": [
+    "Revisión completada; se necesita cita para firma.",
+    "Análise concluída; é necessário agendar assinatura.",
+    "Revizyon fini; bezwen randevou pou siyati.",
+    "审核已完成；需要预约签字。",
+    "اكتملت المراجعة؛ يلزم موعد للتوقيع.",
+    "ግምገማ ተጠናቋል፤ የፊርማ ቀጠሮ ያስፈልጋል።"
+  ],
+  "Arrange required wet signature with resident.": [
+    "Coordinar la firma manuscrita requerida con el residente.",
+    "Organizar a assinatura manuscrita necessária com o residente.",
+    "Òganize siyati alamen ki nesesè ak rezidan an.",
+    "与住户安排所需的手写签字。",
+    "ترتيب التوقيع بخط اليد المطلوب مع المقيم.",
+    "ከነዋሪው ጋር አስፈላጊውን የእጅ ፊርማ ያዘጋጁ።"
+  ],
+  "Your packet is ready for the signature step. Please contact your property team to arrange an appointment.": [
+    "Su paquete está listo para la firma. Contacte a su equipo de administración para programar una cita.",
+    "Seu pacote está pronto para assinatura. Entre em contato com a equipe do imóvel para agendar.",
+    "Dosye w la pare pou etap siyati a. Tanpri kontakte ekip lojman w lan pou pran randevou.",
+    "您的材料已可进入签字阶段。请联系物业团队安排预约。",
+    "ملفك جاهز لمرحلة التوقيع. يرجى التواصل مع فريق العقار لتحديد موعد.",
+    "ሰነዶችዎ ለፊርማ ዝግጁ ናቸው። ቀጠሮ ለመያዝ የመኖሪያ ቤት ቡድንዎን ያነጋግሩ።"
+  ],
+  "Signature received; application file completed.": [
+    "Firma recibida; archivo de solicitud completado.",
+    "Assinatura recebida; arquivo da solicitação concluído.",
+    "Siyati resevwa; dosye aplikasyon fini.",
+    "已收到签字；申请档案已完成。",
+    "تم استلام التوقيع؛ اكتمل ملف الطلب.",
+    "ፊርማ ደርሷል፤ የማመልከቻ ፋይል ተጠናቋል።"
+  ],
+  "Application status recorded: {0}.": [
+    "Estado de solicitud registrado: {0}.",
+    "Status da solicitação registrado: {0}.",
+    "Estati aplikasyon anrejistre: {0}.",
+    "申请状态已记录：{0}。",
+    "تم تسجيل حالة الطلب: {0}.",
+    "የማመልከቻ ሁኔታ ተመዝግቧል፦ {0}።"
+  ],
+  "Application packet opened and assigned to property team.": [
+    "Paquete de solicitud abierto y asignado al equipo de administración.",
+    "Pacote de solicitação aberto e atribuído à equipe do imóvel.",
+    "Dosye aplikasyon louvri epi asiyen bay ekip lojman an.",
+    "申请材料已建立并分配给物业团队。",
+    "تم فتح ملف الطلب وإسناده إلى فريق العقار.",
+    "የማመልከቻ ሰነዶች ተከፍተው ለመኖሪያ ቤት ቡድን ተመድበዋል።"
+  ],
+  "Application packet created.": [
+    "Paquete de solicitud creado.",
+    "Pacote de solicitação criado.",
+    "Dosye aplikasyon kreye.",
+    "申请材料已创建。",
+    "تم إنشاء ملف الطلب.",
+    "የማመልከቻ ሰነዶች ተፈጥረዋል።"
+  ],
+  "Signed notice received; application completed and filed.": [
+    "Aviso firmado recibido; solicitud completada y archivada.",
+    "Aviso assinado recebido; solicitação concluída e arquivada.",
+    "Avi siyen resevwa; aplikasyon fini epi klase.",
+    "已收到签署通知；申请已完成并归档。",
+    "تم استلام الإشعار الموقّع؛ اكتمل الطلب وأُرشف.",
+    "የተፈረመ ማስታወቂያ ደርሷል፤ ማመልከቻው ተጠናቆ ተቀምጧል።"
+  ],
+  "Assigned officer completed review.": [
+    "El funcionario asignado completó la revisión.",
+    "O responsável designado concluiu a análise.",
+    "Ajan ki responsab la fini revizyon an.",
+    "指定专员已完成审核。",
+    "أكمل المسؤول المعيّن المراجعة.",
+    "የተመደበው ኃላፊ ግምገማውን አጠናቋል።"
+  ],
+  "Third-party verification completed.": [
+    "Verificación de terceros completada.",
+    "Verificação de terceiros concluída.",
+    "Verifikasyon lòt òganizasyon fini.",
+    "第三方核实已完成。",
+    "اكتمل التحقق من الجهات الخارجية.",
+    "የሌሎች ወገኖች ማረጋገጫ ተጠናቋል።"
+  ],
+  "Required documents received and approved.": [
+    "Documentos requeridos recibidos y aprobados.",
+    "Documentos necessários recebidos e aprovados.",
+    "Dokiman obligatwa resevwa epi apwouve.",
+    "所需文件已收到并获批准。",
+    "تم استلام المستندات المطلوبة واعتمادها.",
+    "አስፈላጊ ሰነዶች ደርሰው ጸድቀዋል።"
+  ],
+  "Application opened and assigned to {0}.": [
+    "Solicitud abierta y asignada a {0}.",
+    "Solicitação aberta e atribuída a {0}.",
+    "Aplikasyon louvri epi asiyen bay {0}.",
+    "申请已建立并分配给 {0}。",
+    "تم فتح الطلب وإسناده إلى {0}.",
+    "ማመልከቻ ተከፍቶ ለ{0} ተመድቧል።"
+  ],
+  "Historical {0} file retained with document records, verification history and completion log.": [
+    "Archivo histórico de {0} conservado con documentos, historial de verificación y registro de finalización.",
+    "Arquivo histórico de {0} mantido com documentos, histórico de verificação e registro de conclusão.",
+    "Ansyen dosye {0} konsève ak dosye dokiman, istwa verifikasyon ak jounal finisman.",
+    "保留 {0} 年历史档案，包括文件记录、核实历史和完成日志。",
+    "ملف {0} السابق محفوظ مع سجلات المستندات وسجل التحقق والإكمال.",
+    "የ{0} የቀድሞ ፋይል ከሰነድ መዝገቦች፣ ማረጋገጫ ታሪክና ማጠናቀቂያ መዝገብ ጋር ተቀምጧል።"
+  ],
+  "Your {0} application has been completed. This file is retained in your application history.": [
+    "Su solicitud de {0} se ha completado. Este archivo se conserva en su historial de solicitudes.",
+    "Sua solicitação de {0} foi concluída. Este arquivo é mantido no histórico de solicitações.",
+    "Aplikasyon {0} ou a fini. Dosye sa a konsève nan istwa aplikasyon w yo.",
+    "您 {0} 年的申请已完成。此档案保留在您的申请历史中。",
+    "اكتمل طلبك لعام {0}. يُحفظ هذا الملف في سجل طلباتك.",
+    "የ{0} ማመልከቻዎ ተጠናቋል። ይህ ፋይል በማመልከቻ ታሪክዎ ይቀመጣል።"
+  ],
+  "{0} properties · Zoom in to see address pins": [
+    "{0} propiedades · Amplíe para ver las direcciones",
+    "{0} imóveis · Amplie para ver os endereços",
+    "{0} pwopriyete · Agrandi pou wè adrès yo",
+    "{0} 处物业 · 放大以查看地址标记",
+    "{0} عقارات · كبّر لرؤية علامات العناوين",
+    "{0} መኖሪያ ቤቶች · የአድራሻ ምልክቶችን ለማየት ያጉሉ"
+  ],
+  "{0} properties": [
+    "{0} propiedades",
+    "{0} imóveis",
+    "{0} pwopriyete",
+    "{0} 处物业",
+    "{0} عقارات",
+    "{0} መኖሪያ ቤቶች"
+  ],
+  "Click to zoom in and separate the pins.": [
+    "Haga clic para ampliar y separar los marcadores.",
+    "Clique para ampliar e separar os marcadores.",
+    "Klike pou agrandi epi separe makè yo.",
+    "点击放大以分开各标记。",
+    "انقر للتكبير وفصل العلامات.",
+    "ለማጉላትና ምልክቶቹን ለመለየት ይጫኑ።"
+  ],
+  "{0} exterior": [
+    "Exterior de {0}",
+    "Exterior de {0}",
+    "Deyò {0}",
+    "{0} 外观",
+    "الواجهة الخارجية لـ {0}",
+    "የ{0} ውጫዊ እይታ"
+  ],
+  "Photo: Cambridge Housing Authority": [
+    "Foto: Cambridge Housing Authority",
+    "Foto: Cambridge Housing Authority",
+    "Foto: Cambridge Housing Authority",
+    "照片：Cambridge Housing Authority",
+    "الصورة: Cambridge Housing Authority",
+    "ፎቶ፦ Cambridge Housing Authority"
+  ],
+  "CHA listing: {0}": [
+    "Dirección publicada por CHA: {0}",
+    "Endereço listado pela CHA: {0}",
+    "Adrès CHA bay: {0}",
+    "CHA 登记地址：{0}",
+    "عنوان CHA المدرج: {0}",
+    "በCHA የተዘረዘረ፦ {0}"
+  ],
+  "{0} matching application(s)": [
+    "{0} solicitud(es) coincidentes",
+    "{0} solicitação(ões) correspondentes",
+    "{0} aplikasyon ki koresponn",
+    "{0} 份匹配的申请",
+    "{0} طلبات مطابقة",
+    "{0} የሚዛመዱ ማመልከቻዎች"
+  ],
+  "Click to view linked applications.": [
+    "Haga clic para ver solicitudes vinculadas.",
+    "Clique para ver solicitações vinculadas.",
+    "Klike pou wè aplikasyon ki lye yo.",
+    "点击查看关联申请。",
+    "انقر لعرض الطلبات المرتبطة.",
+    "የተገናኙ ማመልከቻዎችን ለማየት ይጫኑ።"
+  ],
+  "Cambridge CHA property map": [
+    "Mapa de propiedades de CHA en Cambridge",
+    "Mapa de imóveis da CHA em Cambridge",
+    "Kat pwopriyete CHA nan Cambridge",
+    "Cambridge CHA 物业地图",
+    "خريطة عقارات CHA في Cambridge",
+    "የCambridge CHA መኖሪያ ቤት ካርታ"
+  ],
+  "Street tiles could not load. Property selection and the address list remain available.": [
+    "No se pudo cargar el mapa de calles. La selección de propiedades y la lista de direcciones siguen disponibles.",
+    "Não foi possível carregar o mapa de ruas. A seleção de imóveis e a lista de endereços continuam disponíveis.",
+    "Kat lari yo pa t chaje. Ou ka toujou chwazi pwopriyete ak gade lis adrès la.",
+    "街道地图无法加载。仍可选择物业并查看地址列表。",
+    "تعذر تحميل خريطة الشوارع. يظل اختيار العقار وقائمة العناوين متاحين.",
+    "የመንገድ ካርታው ሊጫን አልቻለም። የመኖሪያ ቤት ምርጫና የአድራሻ ዝርዝር አሁንም ይገኛሉ።"
+  ],
+  "Photo unavailable": [
+    "Foto no disponible",
+    "Foto indisponível",
+    "Foto pa disponib",
+    "照片不可用",
+    "الصورة غير متاحة",
+    "ፎቶ አይገኝም"
+  ],
+  "Open full photo of {0}": [
+    "Abrir foto completa de {0}",
+    "Abrir foto completa de {0}",
+    "Louvri foto konplè {0}",
+    "打开 {0} 的完整照片",
+    "فتح الصورة الكاملة لـ {0}",
+    "የ{0} ሙሉ ፎቶ ይክፈቱ"
+  ],
+  "Photo: Cambridge Housing Authority ↗": [
+    "Foto: Cambridge Housing Authority ↗",
+    "Foto: Cambridge Housing Authority ↗",
+    "Foto: Cambridge Housing Authority ↗",
+    "照片：Cambridge Housing Authority ↗",
+    "الصورة: Cambridge Housing Authority ↗",
+    "ፎቶ፦ Cambridge Housing Authority ↗"
+  ],
+  "City of Cambridge building address point; not an individual apartment.": [
+    "Punto de dirección del edificio de la ciudad de Cambridge; no corresponde a un apartamento individual.",
+    "Ponto de endereço do edifício da cidade de Cambridge; não de um apartamento individual.",
+    "Pwen adrès bilding Vil Cambridge; se pa yon apatman endividyèl.",
+    "Cambridge 市楼宇地址点，非单个公寓位置。",
+    "نقطة عنوان المبنى لمدينة Cambridge؛ وليست شقة فردية.",
+    "የCambridge ከተማ የሕንፃ አድራሻ ነጥብ፤ የግለሰብ አፓርታማ አይደለም።"
+  ],
+  "CHA lists a building suffix; the city maps the base building address only.": [
+    "CHA incluye un sufijo de edificio; el mapa municipal solo indica la dirección base.",
+    "A CHA lista um sufixo do edifício; o mapa municipal indica apenas o endereço base.",
+    "CHA bay yon sifiks bilding; kat vil la montre sèlman adrès baz bilding lan.",
+    "CHA 地址含楼宇后缀；城市地图仅标注楼宇基本地址。",
+    "تُدرج CHA لاحقة للمبنى؛ وتعرض خريطة المدينة عنوان المبنى الأساسي فقط.",
+    "CHA የሕንፃ ቅጥያ ይዘረዝራል፤ ከተማው የሕንፃውን መሠረታዊ አድራሻ ብቻ ያሳያል።"
+  ],
+  "Zoom in": [
+    "Acercar",
+    "Ampliar",
+    "Agrandi",
+    "放大",
+    "تكبير",
+    "ያጉሉ"
+  ],
+  "Zoom out": [
+    "Alejar",
+    "Reduzir",
+    "Diminye",
+    "缩小",
+    "تصغير",
+    "ያሳንሱ"
+  ],
+  "contributors": [
+    "colaboradores",
+    "colaboradores",
+    "kontribitè",
+    "贡献者",
+    "المساهمون",
+    "አበርካቾች"
+  ]
+}
