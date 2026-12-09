@@ -4,6 +4,7 @@ import { properties } from "./properties";
 import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
+  Bell,
   Building2,
   UserRound,
   Users,
@@ -49,7 +50,25 @@ type Partner = {
   updated: string;
   due: string;
 };
+type Reminder = {
+  id: string;
+  from: "Applicant" | "CHA";
+  sender: string;
+  recipient: string;
+  topic: string;
+  text: string;
+  sentAt: string;
+  acknowledgedAt?: string;
+};
+type ReminderDraft = {
+  applicationId: string;
+  from: "Applicant" | "CHA";
+  recipient: string;
+  topic: string;
+  text: string;
+};
 type Application = {
+  reminders?: Reminder[];
   year: number;
   applicantKey: string;
   opened: string;
@@ -420,6 +439,9 @@ function App() {
   } | null>(null);
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
+  const [reminderDraft, setReminderDraft] = useState<ReminderDraft | null>(
+    null,
+  );
   const [notice, setNotice] = useState("");
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
   const applicant = applications.find((a) => a.id === applicantId)!;
@@ -703,6 +725,259 @@ function App() {
       </section>
     );
   }
+  function reminderTopics(staff: boolean) {
+    return staff
+      ? ["Missing documents", "Upcoming deadline", "Signature appointment"]
+      : ["Status update", "Review my documents", "Appointment follow-up"];
+  }
+  function reminderText(a: Application, topic: string) {
+    const needed = a.docs
+      .filter((d) => d.status === "Needed" || d.status === "Needs correction")
+      .map((d) => d.title);
+    switch (topic) {
+      case "Missing documents":
+        return needed.length
+          ? `Hello ${a.name.split(" ")[0]}, please review the outstanding items in your checklist: ${needed.join(", ")}. Let us know if you need help.`
+          : `Hello ${a.name.split(" ")[0]}, please check your application for any updates from your property team.`;
+      case "Upcoming deadline":
+        return `Hello ${a.name.split(" ")[0]}, this is a reminder that your application deadline is ${a.due}. Please check your outstanding items and contact us if you need assistance.`;
+      case "Signature appointment":
+        return `Hello ${a.name.split(" ")[0]}, please contact your property team to confirm arrangements for any required signatures.`;
+      case "Review my documents":
+        return `Hello, could you review the documents submitted for ${a.id} and let me know if anything else is needed?`;
+      case "Appointment follow-up":
+        return `Hello, could you confirm the next appointment or signature arrangements for ${a.id}?`;
+      default:
+        return `Hello, could you provide an update on application ${a.id}? Thank you.`;
+    }
+  }
+  function startReminder(a: Application, staff: boolean) {
+    if (a.year < 2026) return;
+    const topic = reminderTopics(staff)[0];
+    setReminderDraft({
+      applicationId: a.id,
+      from: staff ? "CHA" : "Applicant",
+      recipient: staff ? a.name : a.owner,
+      topic,
+      text: reminderText(a, topic),
+    });
+  }
+  function reminders(a: Application, staff: boolean) {
+    const role = staff ? "CHA" : "Applicant";
+    const items = a.reminders ?? [];
+    const incoming = items.filter((r) => r.from !== role && !r.acknowledgedAt);
+    const draft =
+      reminderDraft?.applicationId === a.id && reminderDraft.from === role
+        ? reminderDraft
+        : null;
+    const duplicate =
+      draft &&
+      items.some(
+        (r) =>
+          !r.acknowledgedAt &&
+          r.from === role &&
+          r.recipient === draft.recipient &&
+          r.text === draft.text.trim(),
+      );
+    return (
+      <section
+        className="panel reminders-panel"
+        aria-label="Application reminders"
+      >
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">Quick follow-up</span>
+            <h3>
+              <Bell size={18} /> Reminders{" "}
+              {incoming.length > 0 && (
+                <span className="reminder-count">
+                  {incoming.length} awaiting your response
+                </span>
+              )}
+            </h3>
+          </div>
+          <button
+            className="primary-button"
+            disabled={a.year < 2026}
+            onClick={() => startReminder(a, staff)}
+          >
+            <Bell size={16} /> Send reminder
+          </button>
+        </div>
+        <p className="helper">
+          Send an in-app reminder to{" "}
+          {staff ? "the applicant" : "your property team or assigned officer"}.
+          Acknowledgements appear here.
+        </p>
+        {draft && (
+          <form
+            className="reminder-composer"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!draft.text.trim() || duplicate || a.year < 2026) return;
+              const sentAt = new Date().toISOString();
+              const reminder: Reminder = {
+                id: crypto.randomUUID(),
+                from: role,
+                sender: staff ? "CHA staff" : a.name,
+                recipient: draft.recipient,
+                topic: draft.topic,
+                text: draft.text.trim(),
+                sentAt,
+              };
+              update(
+                a.id,
+                (item) => ({
+                  ...item,
+                  reminders: [reminder, ...(item.reminders ?? [])],
+                }),
+                `In-app reminder sent to ${draft.recipient}: ${draft.topic}.`,
+              );
+              setReminderDraft(null);
+            }}
+          >
+            <div className="reminder-fields">
+              <label>
+                To
+                {staff ? (
+                  <strong>{a.name}</strong>
+                ) : (
+                  <select
+                    aria-label="Reminder recipient"
+                    value={draft.recipient}
+                    onChange={(e) =>
+                      setReminderDraft({ ...draft, recipient: e.target.value })
+                    }
+                  >
+                    {[...new Set([a.owner, a.officer])].map((person) => (
+                      <option key={person}>{person}</option>
+                    ))}
+                  </select>
+                )}
+              </label>
+              <label>
+                Reason
+                <select
+                  aria-label="Reminder reason"
+                  value={draft.topic}
+                  onChange={(e) =>
+                    setReminderDraft({
+                      ...draft,
+                      topic: e.target.value,
+                      text: reminderText(a, e.target.value),
+                    })
+                  }
+                >
+                  {reminderTopics(staff).map((topic) => (
+                    <option key={topic}>{topic}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label htmlFor="reminder-text">Reminder message</label>
+            <textarea
+              id="reminder-text"
+              autoFocus
+              maxLength={500}
+              rows={3}
+              value={draft.text}
+              onChange={(e) =>
+                setReminderDraft({ ...draft, text: e.target.value })
+              }
+              required
+            />
+            <small>
+              {draft.text.length}/500 characters · {a.id}
+            </small>
+            {duplicate && (
+              <p className="helper">
+                This reminder is already awaiting acknowledgement.
+              </p>
+            )}
+            <div className="reminder-actions">
+              <button
+                className="primary-button"
+                disabled={!draft.text.trim() || !!duplicate}
+              >
+                <Send size={15} /> Send now
+              </button>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => setReminderDraft(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+        {incoming.map((r) => (
+          <article className="incoming-reminder" key={r.id}>
+            <div>
+              <strong>{r.topic}</strong>
+              <small>
+                From {r.sender} · To {r.recipient} ·{" "}
+                {new Date(r.sentAt).toLocaleString()}
+              </small>
+              <p>{r.text}</p>
+            </div>
+            <button
+              className="secondary-button"
+              disabled={a.year < 2026}
+              onClick={() =>
+                update(
+                  a.id,
+                  (item) => ({
+                    ...item,
+                    reminders: (item.reminders ?? []).map((reminder) =>
+                      reminder.id === r.id
+                        ? {
+                            ...reminder,
+                            acknowledgedAt: new Date().toISOString(),
+                          }
+                        : reminder,
+                    ),
+                  }),
+                  `Reminder acknowledged: ${r.topic}.`,
+                )
+              }
+            >
+              <CheckCircle2 size={16} /> Acknowledge
+            </button>
+          </article>
+        ))}
+        {items.length > 0 ? (
+          <details className="reminder-history">
+            <summary>Reminder history ({items.length})</summary>
+            {items.map((r) => (
+              <article key={r.id}>
+                <div>
+                  <strong>{r.topic}</strong>
+                  <span className="status-badge">
+                    {r.acknowledgedAt
+                      ? "Acknowledged"
+                      : "Awaiting acknowledgement"}
+                  </span>
+                </div>
+                <small>
+                  {r.sender} → {r.recipient} ·{" "}
+                  {new Date(r.sentAt).toLocaleString()}
+                </small>
+                <p>{r.text}</p>
+                {r.acknowledgedAt && (
+                  <small>
+                    Acknowledged {new Date(r.acknowledgedAt).toLocaleString()}
+                  </small>
+                )}
+              </article>
+            ))}
+          </details>
+        ) : (
+          !draft && <p className="helper">No reminders yet.</p>
+        )}
+      </section>
+    );
+  }
   function messages(a: Application, staff: boolean) {
     return (
       <section className="panel">
@@ -963,6 +1238,7 @@ function App() {
                 <small>Received documents still require staff review.</small>
               </aside>
             </section>
+            {reminders(applicant, false)}
             {timeline(applicant)}
             <section className="content-grid">
               <section className="panel">
@@ -1283,6 +1559,14 @@ function App() {
                             <td>
                               <strong>{a.name}</strong>
                               <small>{a.id}</small>
+                              {(a.reminders ?? []).some(
+                                (r) =>
+                                  r.from === "Applicant" && !r.acknowledgedAt,
+                              ) && (
+                                <span className="reminder-count">
+                                  <Bell size={12} /> Reminder received
+                                </span>
+                              )}
                             </td>
                             <td>{a.year}</td>
                             <td>
@@ -1398,6 +1682,7 @@ function App() {
                     </select>
                   </label>
                 </section>
+                {reminders(selected, true)}
                 <nav
                   className="file-tabs"
                   aria-label="Application file sections"

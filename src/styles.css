@@ -2121,3 +2121,110 @@ textarea:disabled {
     height: 100px;
   }
 }
+.reminders-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reminder-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #fff1d6;
+  color: #80530c;
+  font-size: 0.72rem;
+  font-weight: 650;
+  margin: 3px 0;
+}
+.reminder-composer {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #c6dce4;
+  background: #f5fafc;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.reminder-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.reminder-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.reminder-composer > label {
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+.reminder-composer small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.reminder-actions {
+  display: flex;
+  gap: 10px;
+}
+.incoming-reminder {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 16px;
+  background: #fff8eb;
+  border: 1px solid #efdfba;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.incoming-reminder small,
+.reminder-history small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.73rem;
+  margin: 5px 0;
+}
+.incoming-reminder p,
+.reminder-history p {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.incoming-reminder button {
+  flex-shrink: 0;
+}
+.reminder-history {
+  margin-top: 16px;
+}
+.reminder-history summary {
+  cursor: pointer;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.reminder-history article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reminder-history article > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 620px) {
+  .reminder-fields {
+    grid-template-columns: 1fr;
+  }
+  .incoming-reminder {
+    align-items: start;
+    flex-direction: column;
+  }
+  .reminder-history article > div {
+    align-items: start;
+    flex-direction: column;
+  }
+}

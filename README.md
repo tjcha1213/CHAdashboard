@@ -27,6 +27,14 @@ Actual property photographs appear in the linked-property card, map property lis
 
 Roosevelt Towers Low Rise uses the exterior photograph extracted from page 15 of CHA's April 2024 Family Housing Program brochure. The directory thumbnail reused a Putnam Gardens image, so that mismatched thumbnail was not used. These are published property photos and are not represented as current site-condition inspections.
 
+## Quick reminders
+
+Both applicant and staff application views include **Send reminder**. Applicants choose their property team or assigned officer and can request a status update, document review or appointment follow-up. Staff can send document, deadline or signature reminders. Suggested messages are editable before sending.
+
+Incoming reminders appear prominently with an **Acknowledge** action. The sender sees the acknowledgement and timestamp in reminder history; each send and acknowledgement also enters the application's activity log. The staff directory flags applications with pending applicant reminders. Identical outstanding reminders to the same recipient are blocked, and historical files remain read-only.
+
+Reminders use the same in-memory application state as the rest of this MVP. They are visible across the two views in this browser session, not across independently logged-in devices. No email, SMS, push notification or background delivery is implemented; production delivery requires persistent records, authenticated routing and a notification service.
+
 ## Try the workflow
 
 1. Select Maria Santos in the applicant preview and upload a test PDF, JPG or PNG (up to 10 MB) for proof of income.
