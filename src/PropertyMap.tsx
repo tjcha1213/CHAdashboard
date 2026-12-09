@@ -143,6 +143,20 @@ export default function PropertyMap({
         const heading = document.createElement("strong");
         heading.textContent = p.name;
         label.append(heading);
+        const photo = document.createElement("img");
+        photo.src = p.photo;
+        photo.alt = `${p.name} exterior`;
+        photo.className = "property-hover-photo";
+        photo.decoding = "async";
+        photo.addEventListener("error", () => {
+          photo.remove();
+          marker.getTooltip()?.update();
+        });
+        photo.addEventListener("load", () => marker.getTooltip()?.update());
+        label.append(photo);
+        const credit = document.createElement("small");
+        credit.textContent = "Photo: Cambridge Housing Authority";
+        label.append(credit);
         const address = document.createElement("span");
         address.textContent = p.address;
         label.append(address);
@@ -165,7 +179,7 @@ export default function PropertyMap({
           : "Click to view linked applications.";
         label.append(hint);
         marker.bindTooltip(label, {
-          direction: "top",
+          direction: "auto",
           className: "property-details-tooltip",
           opacity: 1,
         });

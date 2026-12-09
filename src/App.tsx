@@ -1,3 +1,4 @@
+import PropertyPhoto from "./PropertyPhoto";
 import PropertyMap from "./PropertyMap";
 import { properties } from "./properties";
 import { useRef, useState } from "react";
@@ -771,7 +772,10 @@ function App() {
             CHA property details ↗
           </a>
         </div>
-        <PropertyMap selectedId={property.id} single onSelect={() => {}} />
+        <div className="property-visuals">
+          <PropertyPhoto key={property.id} property={property} />
+          <PropertyMap selectedId={property.id} single onSelect={() => {}} />
+        </div>
         <p className="helper">Location shown at the building address.</p>
         {portal === "staff" && (
           <button
@@ -1203,6 +1207,7 @@ function App() {
                             aria-pressed={propertyFilter === p.id}
                             onClick={() => selectProperty(p.id)}
                           >
+                            <PropertyPhoto key={p.id} property={p} compact />
                             <strong>{p.name}</strong>
                             <span>{p.address}</span>
                             <small>

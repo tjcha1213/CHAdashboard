@@ -21,6 +21,12 @@ Property names and directory addresses were retrieved on December 9, 2026 from [
 
 **All applicant-to-property associations remain fictional**, including voucher and historical records. They do not represent actual residents, placements, eligibility or CHA's complete portfolio. Street tiles load from OpenStreetMap and require internet access; the property list and filters remain usable when tiles fail. Applicant names and files are not sent to the map provider.
 
+## Property photographs
+
+Actual property photographs appear in the linked-property card, map property list and individual pin hover details. All ten images are sourced from CHA and served locally as optimized JPEGs. Original URLs and credits are retained in `public/properties/sources.json` and `src/properties.ts`; full-size detail cards link to the source.
+
+Roosevelt Towers Low Rise uses the exterior photograph extracted from page 15 of CHA's April 2024 Family Housing Program brochure. The directory thumbnail reused a Putnam Gardens image, so that mismatched thumbnail was not used. These are published property photos and are not represented as current site-condition inspections.
+
 ## Try the workflow
 
 1. Select Maria Santos in the applicant preview and upload a test PDF, JPG or PNG (up to 10 MB) for proof of income.
