@@ -385,12 +385,20 @@ const historicalApplications: Application[] = currentApplications.map(
     };
   },
 );
+// Uneven demonstration caseloads; these are not actual CHA occupancy figures.
+const propertyCaseloads = [9, 13, 8, 7, 15, 18, 21, 12, 11, 6];
+const propertyAssignments = propertyCaseloads.flatMap((count, index) =>
+  Array.from({ length: count }, () => properties[index]),
+);
 const initialApplications = [
   ...currentApplications,
   ...historicalApplications,
 ].map((a) => {
+  const applicantIndex = Number(a.applicantKey.split("-")[1]) - 1;
+  // A fixed permutation spreads names and application years across the sites.
+  // Both files for an applicant resolve to the same property.
   const property =
-    properties[(Number(a.applicantKey.split("-")[1]) - 1) % properties.length];
+    propertyAssignments[(applicantIndex * 37) % propertyAssignments.length];
   return { ...a, propertyId: property.id, property: property.name };
 });
 function App() {
