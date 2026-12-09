@@ -47,6 +47,10 @@ type Partner = {
   due: string;
 };
 type Application = {
+  year: number;
+  applicantKey: string;
+  opened: string;
+  closed?: string;
   id: string;
   name: string;
   program: string;
@@ -97,7 +101,10 @@ const makeDocs = (name: string, ready = false): Doc[] => [
     name: "household-information.pdf",
   },
 ];
-const initialApplications: Application[] = [
+const baseApplications: Omit<
+  Application,
+  "year" | "applicantKey" | "opened"
+>[] = [
   {
     id: "CHA-2026-1842",
     name: "Maria Santos",
@@ -246,12 +253,141 @@ const initialApplications: Application[] = [
     ],
   },
 ];
+// Deterministic, entirely fictional records. Each household has a separate historical file.
+const firstNames = [
+  "Avery",
+  "Riley",
+  "Jordan",
+  "Casey",
+  "Morgan",
+  "Taylor",
+  "Cameron",
+  "Quinn",
+  "Drew",
+  "Reese",
+  "Skyler",
+  "Parker",
+];
+const lastNames = [
+  "Bennett",
+  "Foster",
+  "Hayes",
+  "Kim",
+  "Patel",
+  "Reed",
+  "Ellis",
+  "Nguyen",
+  "Ortiz",
+  "Walsh",
+];
+const currentApplications: Application[] = [
+  ...baseApplications.map((a, i) => ({
+    ...a,
+    year: 2026,
+    applicantKey: `resident-${i + 1}`,
+    opened: "Dec 2, 2026",
+  })),
+  ...Array.from({ length: 116 }, (_, i): Application => {
+    const name = `${firstNames[Math.floor(i / 10)]} ${lastNames[i % 10]}`;
+    const template = baseApplications[i % 4];
+    const stage = stages[i % stages.length];
+    const ready = ["Officer review", "Signature", "Complete"].includes(stage);
+    return {
+      ...template,
+      id: `CHA-2026-${2000 + i}`,
+      applicantKey: `resident-${i + 5}`,
+      year: 2026,
+      opened: "Nov 2, 2026",
+      closed: stage === "Complete" ? "Dec 8, 2026" : undefined,
+      name,
+      household: 1 + (i % 5),
+      stage,
+      due: `Dec ${12 + (i % 17)}, 2026`,
+      property:
+        template.program === "Housing Choice Voucher"
+          ? "Voucher program"
+          : `Property ${String.fromCharCode(65 + (i % 6))} · Unit ${100 + i}`,
+      docs: makeDocs(name, ready),
+      partners: [
+        {
+          id: "income-source",
+          name: `Sample ${i % 2 ? "benefits administrator" : "employer"} ${i + 1}`,
+          role: "Income verification",
+          contact: `verification${i + 1}@example.com`,
+          member: name,
+          request: "Confirm income for this application period",
+          status: ready
+            ? "Verified"
+            : stage === "Verification"
+              ? "Awaiting response"
+              : "Not requested",
+          attempts: ready ? 2 : stage === "Verification" ? 1 : 0,
+          updated: "Dec 7, 2026",
+          due: "Dec 12, 2026",
+        },
+      ],
+      activity: [
+        ...(stage === "Complete"
+          ? ["Dec 8, 2026 · Signature received; application file completed."]
+          : []),
+        `Dec 7, 2026 · Application status recorded: ${stage}.`,
+        "Nov 2, 2026 · Application packet opened and assigned to property team.",
+      ],
+      notes: ["Fictional application created for the MVP demonstration."],
+      messages: [],
+    };
+  }),
+];
+const historicalApplications: Application[] = currentApplications.map(
+  (a, i) => {
+    const year = 2022 + (i % 4);
+    return {
+      ...a,
+      id: `CHA-${year}-${3000 + i}`,
+      year,
+      opened: `Sep 2, ${year}`,
+      closed: `Nov 20, ${year}`,
+      due: `Nov 30, ${year}`,
+      stage: "Complete",
+      docs: makeDocs(a.name, true).map((d) => ({
+        ...d,
+        name: `${year}-${d.name}`,
+      })),
+      partners: a.partners.map((p) => ({
+        ...p,
+        status: "Verified",
+        attempts: 2,
+        updated: `Oct 15, ${year}`,
+        due: `Oct 20, ${year}`,
+      })),
+      activity: [
+        `Nov 20, ${year} · Signed notice received; application completed and filed.`,
+        `Nov 10, ${year} · Assigned officer completed review.`,
+        `Oct 15, ${year} · Third-party verification completed.`,
+        `Sep 20, ${year} · Required documents received and approved.`,
+        `Sep 2, ${year} · Application opened and assigned to ${a.owner}.`,
+      ],
+      notes: [
+        `Historical ${year} file retained with document records, verification history and completion log.`,
+      ],
+      messages: [
+        {
+          from: "CHA",
+          text: `Your ${year} application has been completed. This file is retained in your application history.`,
+        },
+      ],
+    };
+  },
+);
+const initialApplications = [...currentApplications, ...historicalApplications];
 function App() {
   const [applications, setApplications] = useState(initialApplications);
   const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
   const [applicantId, setApplicantId] = useState(initialApplications[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [yearFilter, setYearFilter] = useState("All years");
+  const [page, setPage] = useState(1);
   const [stageFilter, setStageFilter] = useState("All statuses");
   const [ownerFilter, setOwnerFilter] = useState("All teams");
   const [detailTab, setDetailTab] = useState("Overview");
@@ -268,21 +404,41 @@ function App() {
   const selected = applications.find((a) => a.id === selectedId);
   const filtered = applications.filter(
     (a) =>
+      (yearFilter === "All years" || String(a.year) === yearFilter) &&
       (stageFilter === "All statuses" || a.stage === stageFilter) &&
       (ownerFilter === "All teams" || a.owner === ownerFilter) &&
       `${a.name} ${a.id} ${a.property} ${a.officer} ${a.program}`
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  const pages = Math.max(1, Math.ceil(filtered.length / 20));
+  const currentPage = Math.min(page, pages);
+  const visibleApplications = filtered.slice(
+    (currentPage - 1) * 20,
+    currentPage * 20,
+  );
+  const years = [...new Set(applications.map((a) => a.year))].sort(
+    (a, b) => b - a,
+  );
   function update(
     id: string,
     fn: (a: Application) => Application,
     event: string,
   ) {
+    if (applications.find((a) => a.id === id)!.year < 2026) {
+      setNotice("Historical files are read-only.");
+      return;
+    }
     setApplications((items) =>
       items.map((a) =>
         a.id === id
-          ? { ...fn(a), activity: [`Today · ${event}`, ...a.activity] }
+          ? {
+              ...fn(a),
+              activity: [
+                `${new Date().toLocaleString("en-US")} · ${event}`,
+                ...a.activity,
+              ],
+            }
           : a,
       ),
     );
@@ -369,6 +525,7 @@ function App() {
                     Review {d.title}
                   </label>
                   <select
+                    disabled={a.year < 2026}
                     id={`${a.id}-${d.id}`}
                     value={d.status}
                     onChange={(e) =>
@@ -392,6 +549,7 @@ function App() {
                     Correction instructions for {d.title}
                   </label>
                   <input
+                    disabled={a.year < 2026}
                     id={`feedback-${d.id}`}
                     className="feedback-input"
                     placeholder="Instructions for applicant"
@@ -422,12 +580,16 @@ function App() {
                       e.target.value = "";
                     }}
                   />
-                  <button onClick={() => inputs.current[d.id]?.click()}>
+                  <button
+                    disabled={a.year < 2026}
+                    onClick={() => inputs.current[d.id]?.click()}
+                  >
                     <UploadCloud size={15} />
                     {d.name ? "Replace" : "Upload"}
                   </button>
                   {d.name && d.status !== "Approved" && (
                     <button
+                      disabled={a.year < 2026}
                       aria-label={`Remove ${d.title}`}
                       onClick={() =>
                         updateDoc(
@@ -551,13 +713,17 @@ function App() {
             {staff ? "Message to applicant" : "Message your property team"}
           </label>
           <textarea
+            disabled={a.year < 2026}
             id="message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             rows={3}
             required
           />
-          <button className="primary-button" disabled={!message.trim()}>
+          <button
+            className="primary-button"
+            disabled={a.year < 2026 || !message.trim()}
+          >
             <Send size={16} /> Send message
           </button>
         </form>
@@ -603,6 +769,14 @@ function App() {
         <div role="status" className={`notice ${notice ? "visible" : ""}`}>
           {notice}
         </div>
+        {(portal === "applicant"
+          ? applicant.year < 2026
+          : selected && selected.year < 2026) && (
+          <p className="archive-banner">
+            Historical file · Read-only. Documents, messages and dated logs are
+            retained for reference.
+          </p>
+        )}
         {portal === "applicant" ? (
           <>
             <div className="portal-heading">
@@ -610,24 +784,58 @@ function App() {
               <label>
                 Preview applicant{" "}
                 <select
+                  value={
+                    applications.find(
+                      (a) =>
+                        a.applicantKey === applicant.applicantKey &&
+                        a.year === 2026,
+                    )!.id
+                  }
+                  onChange={(e) => {
+                    setApplicantId(e.target.value);
+                    setMessage("");
+                  }}
+                >
+                  {applications
+                    .filter((a) => a.year === 2026)
+                    .map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.name}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            </div>
+            <section className="panel history-selector">
+              <label className="field-label">
+                Application history
+                <select
+                  aria-label="Select your application year"
                   value={applicantId}
                   onChange={(e) => {
                     setApplicantId(e.target.value);
                     setMessage("");
                   }}
                 >
-                  {applications.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name}
-                    </option>
-                  ))}
+                  {applications
+                    .filter((a) => a.applicantKey === applicant.applicantKey)
+                    .sort((a, b) => b.year - a.year)
+                    .map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.year} · {a.type} · {a.stage} · {a.id}
+                      </option>
+                    ))}
                 </select>
               </label>
-            </div>
+              <p className="helper">
+                Each year opens its own application, document records and
+                messages.
+              </p>
+            </section>
             <section className="hero simple-hero">
               <div className="hero-main">
                 <span className="status-pill">
-                  {applicant.id} · {applicant.type}
+                  {applicant.id} · {applicant.type} · {applicant.year}
                 </span>
                 <h2>Welcome, {applicant.name.split(" ")[0]}</h2>
                 <p>
@@ -744,6 +952,16 @@ function App() {
               </div>
               {documentList(applicant, false)}
             </section>
+            {applicant.year < 2026 && (
+              <section className="panel">
+                <h3>Application history log · {applicant.year}</h3>
+                {applicant.activity.map((event, i) => (
+                  <p className="staff-note" key={i}>
+                    {event}
+                  </p>
+                ))}
+              </section>
+            )}
             <div id="applicant-messages">{messages(applicant, false)}</div>
           </>
         ) : (
@@ -814,6 +1032,11 @@ function App() {
                     <div>
                       <span className="eyebrow">Application directory</span>
                       <h3>Find and open a file</h3>
+                      <p className="helper">
+                        120 hypothetical applicants · 240 application files ·
+                        2022–2026. Filter by application year to retrieve
+                        current or historical records.
+                      </p>
                     </div>
                     <b>{filtered.length} results</b>
                   </div>
@@ -823,14 +1046,35 @@ function App() {
                       <input
                         aria-label="Search applications"
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        onChange={(e) => {
+                          setQuery(e.target.value);
+                          setPage(1);
+                        }}
                         placeholder="Search applicant, file ID, property or officer"
                       />
                     </label>
                     <select
+                      aria-label="Filter application year"
+                      value={yearFilter}
+                      onChange={(e) => {
+                        setYearFilter(e.target.value);
+                        setPage(1);
+                      }}
+                    >
+                      <option>All years</option>
+                      {years.map((year) => (
+                        <option key={year} value={year}>
+                          {year}
+                        </option>
+                      ))}
+                    </select>
+                    <select
                       aria-label="Filter application status"
                       value={stageFilter}
-                      onChange={(e) => setStageFilter(e.target.value)}
+                      onChange={(e) => {
+                        setStageFilter(e.target.value);
+                        setPage(1);
+                      }}
                     >
                       <option>All statuses</option>
                       {stages.map((s) => (
@@ -840,12 +1084,17 @@ function App() {
                     <select
                       aria-label="Filter assigned team"
                       value={ownerFilter}
-                      onChange={(e) => setOwnerFilter(e.target.value)}
+                      onChange={(e) => {
+                        setOwnerFilter(e.target.value);
+                        setPage(1);
+                      }}
                     >
                       <option>All teams</option>
-                      {applications.map((a) => (
-                        <option key={a.id}>{a.owner}</option>
-                      ))}
+                      {[...new Set(applications.map((a) => a.owner))].map(
+                        (owner) => (
+                          <option key={owner}>{owner}</option>
+                        ),
+                      )}
                     </select>
                   </div>
                   <div className="table-wrap">
@@ -854,6 +1103,7 @@ function App() {
                         <tr>
                           {[
                             "Applicant / file",
+                            "Year",
                             "Program",
                             "Status",
                             "Assigned team",
@@ -866,12 +1116,13 @@ function App() {
                         </tr>
                       </thead>
                       <tbody>
-                        {filtered.map((a) => (
+                        {visibleApplications.map((a) => (
                           <tr key={a.id}>
                             <td>
                               <strong>{a.name}</strong>
                               <small>{a.id}</small>
                             </td>
+                            <td>{a.year}</td>
                             <td>
                               {a.program}
                               <small>{a.type}</small>
@@ -906,6 +1157,31 @@ function App() {
                       </tbody>
                     </table>
                   </div>
+                  <div className="pagination">
+                    <span>
+                      {filtered.length
+                        ? `${(currentPage - 1) * 20 + 1}–${Math.min(currentPage * 20, filtered.length)}`
+                        : "0"}{" "}
+                      of {filtered.length} applications · Page {currentPage} of{" "}
+                      {pages}
+                    </span>
+                    <div>
+                      <button
+                        className="secondary-button"
+                        disabled={currentPage === 1}
+                        onClick={() => setPage(currentPage - 1)}
+                      >
+                        Previous
+                      </button>
+                      <button
+                        className="secondary-button"
+                        disabled={currentPage === pages}
+                        onClick={() => setPage(currentPage + 1)}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
                   {!filtered.length && (
                     <p className="empty">
                       No matching applications. Adjust your search or filters.
@@ -918,7 +1194,7 @@ function App() {
                 <section className="file-header panel">
                   <div>
                     <span className="eyebrow">
-                      {selected.id} · {selected.type}
+                      {selected.id} · {selected.type} · {selected.year}
                     </span>
                     <h2>{selected.name}</h2>
                     <p>
@@ -929,11 +1205,19 @@ function App() {
                   <label>
                     Application status
                     <select
+                      disabled={selected.year < 2026}
                       value={selected.stage}
                       onChange={(e) =>
                         update(
                           selected.id,
-                          (a) => ({ ...a, stage: e.target.value as Stage }),
+                          (a) => ({
+                            ...a,
+                            stage: e.target.value as Stage,
+                            closed:
+                              e.target.value === "Complete"
+                                ? new Date().toLocaleDateString("en-US")
+                                : undefined,
+                          }),
                           `Application stage changed to ${e.target.value}.`,
                         )
                       }
@@ -953,6 +1237,7 @@ function App() {
                     "Documents",
                     "Third parties",
                     "Notes & activity",
+                    "Application history",
                     "Messages",
                   ].map((t) => (
                     <button
@@ -972,6 +1257,44 @@ function App() {
                     </button>
                   ))}
                 </nav>
+                {detailTab === "Application history" && (
+                  <section className="panel">
+                    <div className="panel-heading">
+                      <div>
+                        <span className="eyebrow">
+                          All applications for this applicant
+                        </span>
+                        <h3>{selected.name} · File history</h3>
+                      </div>
+                    </div>
+                    {applications
+                      .filter((a) => a.applicantKey === selected.applicantKey)
+                      .sort((a, b) => b.year - a.year)
+                      .map((a) => (
+                        <article className="history-row" key={a.id}>
+                          <div>
+                            <strong>
+                              {a.year} · {a.type}
+                            </strong>
+                            <p>
+                              {a.id} · {a.program}
+                            </p>
+                            <small>
+                              Opened {a.opened}
+                              {a.closed ? ` · Completed ${a.closed}` : ""}
+                            </small>
+                          </div>
+                          <span className="status-badge">{a.stage}</span>
+                          <button
+                            className="primary-button"
+                            onClick={() => openCase(a.id)}
+                          >
+                            Open {a.year} file
+                          </button>
+                        </article>
+                      ))}
+                  </section>
+                )}
                 {detailTab === "Overview" && (
                   <>
                     {timeline(selected)}
@@ -982,6 +1305,20 @@ function App() {
                           <Users size={20} />
                         </div>
                         <dl className="facts">
+                          <div>
+                            <dt>Application year</dt>
+                            <dd>{selected.year}</dd>
+                          </div>
+                          <div>
+                            <dt>Opened</dt>
+                            <dd>{selected.opened}</dd>
+                          </div>
+                          {selected.closed && (
+                            <div>
+                              <dt>Completed</dt>
+                              <dd>{selected.closed}</dd>
+                            </div>
+                          )}
                           <div>
                             <dt>Household</dt>
                             <dd>{selected.household} members</dd>
@@ -1002,6 +1339,7 @@ function App() {
                         <label className="field-label">
                           Assign officer
                           <select
+                            disabled={selected.year < 2026}
                             value={selected.officer}
                             onChange={(e) =>
                               update(
@@ -1135,6 +1473,7 @@ function App() {
                               Request status
                               <select
                                 aria-label={`Status for ${p.name}`}
+                                disabled={selected.year < 2026}
                                 value={p.status}
                                 onChange={(e) =>
                                   update(
@@ -1168,7 +1507,9 @@ function App() {
                             </label>
                             <button
                               className="secondary-button"
-                              disabled={p.status === "Verified"}
+                              disabled={
+                                selected.year < 2026 || p.status === "Verified"
+                              }
                               onClick={() =>
                                 update(
                                   selected.id,
@@ -1226,6 +1567,7 @@ function App() {
                       >
                         <label htmlFor="staff-note">Add a note</label>
                         <textarea
+                          disabled={selected.year < 2026}
                           id="staff-note"
                           value={note}
                           onChange={(e) => setNote(e.target.value)}
@@ -1234,7 +1576,7 @@ function App() {
                         />
                         <button
                           className="primary-button"
-                          disabled={!note.trim()}
+                          disabled={selected.year < 2026 || !note.trim()}
                         >
                           Save note
                         </button>

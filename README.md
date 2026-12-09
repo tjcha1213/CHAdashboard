@@ -5,6 +5,12 @@ Two connected views in the original blue-and-white dashboard layout:
 - **Applicant portal:** application details, status timeline, assigned staff, document upload and preview, correction instructions, and messages.
 - **CHA staff & officers:** searchable application directory with status and team filters. Open each application to see household and program details, assigned officer, document files, third parties, internal notes, activity and applicant messages.
 
+## Sample applicants and historical files
+
+The deterministic fictional dataset contains **120 unique applicants and 240 applications**: 120 files from 2026, plus 30 completed files for each year from 2022 through 2025. Every applicant has a current-year file and a separate earlier file with its own documents, partner records, messages and dated activity log.
+
+Staff can combine application year, status, assigned team and text filters. Results are paginated at 20 files per page. Open **Application history** inside an individual file to navigate that applicant's records across years; open **Notes & activity** to read the selected file's log. Historical files remain read-only. Applicants can select a prior application through their own **Application history** selector and read its completion log.
+
 ## Try the workflow
 
 1. Select Maria Santos in the applicant preview and upload a test PDF, JPG or PNG (up to 10 MB) for proof of income.
