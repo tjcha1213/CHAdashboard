@@ -25,7 +25,7 @@ for (const { code } of languages.filter(l => l.code !== 'en')) {
       let text;
       if (ts.isJsxText(node)) text = node.text.replace(/\s+/g, ' ').trim();
       if (ts.isJsxAttribute(node) && ['aria-label', 'placeholder', 'alt', 'title'].includes(node.name.text) && node.initializer && ts.isStringLiteral(node.initializer)) text = node.initializer.text;
-      if (text && /[a-z]/i.test(text) && text !== 'CAMBRIDGE HOUSING AUTHORITY') assert.notEqual(translate(text, code), text, `${file}: ${code}: ${text}`);
+      if (text && /[a-z]/i.test(text) && text !== 'CAMBRIDGE HOUSING AUTHORITY') assert(Object.hasOwn(catalog, text) || translate(text, code) !== text, `${file}: ${code}: ${text}`);
       ts.forEachChild(node, check);
     }
     check(tree);

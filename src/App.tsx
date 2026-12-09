@@ -427,6 +427,9 @@ const initialApplications = [
     propertyAssignments[(applicantIndex * 37) % propertyAssignments.length];
   return { ...a, propertyId: property.id, property: property.name };
 });
+const phoneLayout = () =>
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(max-width: 760px)").matches;
 function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const t = (text: string) => translate(text, language);
@@ -446,6 +449,19 @@ function App() {
   const [query, setQuery] = useState("");
   const [yearFilter, setYearFilter] = useState("All years");
   const [page, setPage] = useState(1);
+  const [compact, setCompact] = useState(phoneLayout);
+  const [mapExpanded, setMapExpanded] = useState(() => !phoneLayout());
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("(max-width: 760px)");
+    const resize = () => {
+      setCompact(media.matches);
+      setMapExpanded(!media.matches);
+      setPage(1);
+    };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
   const [stageFilter, setStageFilter] = useState("All statuses");
   const [ownerFilter, setOwnerFilter] = useState("All teams");
   const [detailTab, setDetailTab] = useState("Overview");
@@ -486,12 +502,24 @@ function App() {
     setPropertyFilter(id);
     setPage(1);
   }
-  const pages = Math.max(1, Math.ceil(filtered.length / 20));
+  const pageSize = compact ? 8 : 20;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pages);
   const visibleApplications = filtered.slice(
-    (currentPage - 1) * 20,
-    currentPage * 20,
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize,
   );
+  function goToPage(next: number) {
+    setPage(next);
+    if (compact) document.getElementById("application-directory-results")?.scrollIntoView?.({ block: "start" });
+  }
+  const previousView = useRef(`${portal}:${selectedId}:${applicantId}`);
+  useEffect(() => {
+    const view = `${portal}:${selectedId}:${applicantId}`;
+    if (compact && previousView.current !== view)
+      document.querySelector(".portal-heading")?.scrollIntoView?.({ block: "start" });
+    previousView.current = view;
+  }, [selectedId, portal, applicantId, compact]);
   const years = [...new Set(applications.map((a) => a.year))].sort(
     (a, b) => b - a,
   );
@@ -1492,6 +1520,9 @@ function App() {
                       )}
                     </select>
                   </div>
+                  <details className="property-map-disclosure" open={mapExpanded}
+                    onToggle={(e) => setMapExpanded(e.currentTarget.open)}>
+                    <summary>Cambridge property map</summary>
                   <section
                     className="property-explorer"
                     aria-label="Explore applications by property"
@@ -1499,7 +1530,10 @@ function App() {
                     <div className="panel-heading">
                       <div>
                         <h3>Cambridge property map</h3>
-                        <p className="helper">
+                        <p className="helper mobile-map-help">
+                          Tap a pin or property card to see its details and linked applications.
+                        </p>
+                        <p className="helper desktop-map-help">
                           Zoom into a group to see individual address pins.
                           Hover over a pin for property details; click it to
                           filter the applications below. Group numbers count
@@ -1544,6 +1578,11 @@ function App() {
                       <div className="selected-property">
                         <strong>{selectedProperty.name}</strong>
                         <span>{selectedProperty.address}</span>
+                        <div className="mobile-property-details">
+                          <PropertyPhoto key={selectedProperty.id} property={selectedProperty} compact />
+                          <p>{selectedProperty.locationNote}</p>
+                          <small>{propertyCounts[selectedProperty.id]} matching application(s)</small>
+                        </div>
                         <a
                           href={selectedProperty.source}
                           target="_blank"
@@ -1573,10 +1612,11 @@ function App() {
                       . Building address details are shown on hover.
                     </p>
                   </section>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
+                  </details>
+                  <div className="table-wrap" id="application-directory-results">
+                    <table className="application-table" role="table" aria-label="Application directory">
+                      <thead role="rowgroup">
+                        <tr role="row">
                           {[
                             "Applicant / file",
                             "Year",
@@ -1588,14 +1628,14 @@ function App() {
                             "Third parties",
                             "",
                           ].map((t, i) => (
-                            <th key={i}>{t}</th>
+                            <th key={i} scope="col" role="columnheader">{t}</th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody role="rowgroup">
                         {visibleApplications.map((a) => (
-                          <tr key={a.id}>
-                            <td>
+                          <tr key={a.id} role="row">
+                            <td role="cell">
                               <strong>{a.name}</strong>
                               <small>{a.id}</small>
                               {(a.reminders ?? []).some(
@@ -1607,8 +1647,8 @@ function App() {
                                 </span>
                               )}
                             </td>
-                            <td>{a.year}</td>
-                            <td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Year</span>{a.year}</td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Property</span>
                               <button
                                 className="property-link"
                                 onClick={() => selectProperty(a.propertyId)}
@@ -1616,19 +1656,19 @@ function App() {
                                 {a.property}
                               </button>
                             </td>
-                            <td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Program</span>
                               {a.program}
                               <small>{a.type}</small>
                             </td>
-                            <td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Status</span>
                               <span className="status-badge">{a.stage}</span>
                             </td>
-                            <td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Assigned team</span>
                               {a.owner}
                               <small>{a.officer}</small>
                             </td>
-                            <td>{a.due}</td>
-                            <td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Due</span>{a.due}</td>
+                            <td role="cell"><span className="mobile-field-label" aria-hidden="true">Third parties</span>
                               {
                                 a.partners.filter(
                                   (p) => p.status !== "Verified",
@@ -1636,7 +1676,7 @@ function App() {
                               }{" "}
                               open / {a.partners.length} linked
                             </td>
-                            <td>
+                            <td role="cell">
                               <div className="application-row-actions">
                                 <button
                                   className="primary-button"
@@ -1685,7 +1725,7 @@ function App() {
                   <div className="pagination">
                     <span>
                       {filtered.length
-                        ? `${(currentPage - 1) * 20 + 1}–${Math.min(currentPage * 20, filtered.length)}`
+                        ? `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)}`
                         : "0"}{" "}
                       of {filtered.length} applications · Page {currentPage} of{" "}
                       {pages}
@@ -1694,14 +1734,14 @@ function App() {
                       <button
                         className="secondary-button"
                         disabled={currentPage === 1}
-                        onClick={() => setPage(currentPage - 1)}
+                        onClick={() => goToPage(currentPage - 1)}
                       >
                         Previous
                       </button>
                       <button
                         className="secondary-button"
                         disabled={currentPage === pages}
-                        onClick={() => setPage(currentPage + 1)}
+                        onClick={() => goToPage(currentPage + 1)}
                       >
                         Next
                       </button>

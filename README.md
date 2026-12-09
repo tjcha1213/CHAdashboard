@@ -49,6 +49,12 @@ All seeded records and contacts are fictional. The view switch and applicant sel
 
 This MVP is not a production tenant system. Production use needs authenticated applicant/staff roles, server-enforced permissions, secure document storage, persistent records and audit history, and integration with CHA's systems. No real emails or verification requests are sent by this prototype.
 
+## Mobile layout
+
+The same site automatically adapts to phone widths of 760px or less. The staff directory becomes labeled application cards with eight files per page, while desktop retains its table and twenty-file pagination. Both views use the same records, filters, file actions and reminder state. Resizing resets pagination to page one and retains the selected filters.
+
+Phone layouts use full-width form controls, 44px touch targets, a compact vertical application timeline, wrapping file navigation, and a full-screen document viewer. The staff property map starts collapsed to keep the directory easy to reach. Expand it and tap a pin or property card to filter applications and reveal the selected property's photo, address and details. Property cards can be swiped horizontally. Desktop map hover details remain available. Arabic layout and all portal languages carry into the mobile view.
+
 ## Portal languages
 
 A language selector in the shared header is available throughout both applicant and staff portals: English, Spanish, Portuguese, Haitian Creole, Simplified Chinese, Arabic and Amharic. The choice is saved locally on the device and carries between portals without resetting the open file, filters, or in-memory application changes. Arabic sets right-to-left page direction. Accessible labels, document metadata, dates, map controls/tooltips, seeded messages and historical logs, and reminder templates are localized.
