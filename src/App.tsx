@@ -6,7 +6,7 @@ import PropertyPhoto from "./PropertyPhoto";
 import PropertyMap from "./PropertyMap";
 import { properties } from "./properties";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import {
   Bell,
   Building2,
@@ -25,6 +25,7 @@ import {
   Send,
   Download,
   Trash2,
+  Plus,
 } from "lucide-react";
 
 type DocStatus = "Needed" | "Submitted" | "Approved" | "Needs correction";
@@ -81,6 +82,8 @@ type Application = {
   closed?: string;
   id: string;
   name: string;
+  email?: string;
+  phone?: string;
   program: string;
   type: string;
   property: string;
@@ -476,6 +479,9 @@ function App() {
     null,
   );
   const [notice, setNotice] = useState("");
+  const [intakeOpen, setIntakeOpen] = useState(false);
+  const [intakeError, setIntakeError] = useState("");
+  const [createdApplicationIds, setCreatedApplicationIds] = useState<string[]>([]);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
   const applicant = applications.find((a) => a.id === applicantId)!;
   const selected = applications.find((a) => a.id === selectedId);
@@ -588,6 +594,76 @@ function App() {
     setDetailTab("Overview");
     setNote("");
     setMessage("");
+  }
+  function createApplication(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (createdApplicationIds.length >= 5) {
+      setIntakeError("This demo is limited to five new profiles.");
+      return;
+    }
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const recordType = String(data.get("recordType") ?? "Application");
+    const program = String(data.get("program") ?? "Public Housing");
+    const propertyId = String(data.get("propertyId") ?? properties[0].id);
+    const household = Number(data.get("household"));
+    const dueValue = String(data.get("due") ?? "");
+    if (!name || !email || !dueValue || household < 1) {
+      setIntakeError("Complete all required fields before creating the profile.");
+      return;
+    }
+    const property = properties.find((item) => item.id === propertyId) ?? properties[0];
+    const sequence = 9001 + createdApplicationIds.length;
+    const id = `CHA-2026-${sequence}`;
+    const due = new Date(`${dueValue}T12:00:00`).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+    const application: Application = {
+      year: 2026,
+      applicantKey: `demo-${sequence}`,
+      opened: new Date().toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      id,
+      name,
+      email,
+      phone,
+      program,
+      type: recordType,
+      property: program === "Housing Choice Voucher" ? "Voucher program" : property.name,
+      propertyId: property.id,
+      household,
+      due,
+      owner: program === "Housing Choice Voucher" ? "Morgan · Voucher team" : "Alicia · Property team A",
+      officer: program === "Housing Choice Voucher" ? "Taylor · Voucher officer" : "Jordan · Leasing officer",
+      stage: "Documents",
+      docs: makeDocs(name).map((doc) => ({
+        ...doc,
+        status: "Needed",
+        name: undefined,
+      })),
+      partners: [],
+      activity: [`${new Date().toLocaleString("en-US")} · Profile created by CHA staff.`],
+      notes: ["Demo intake profile created."],
+      messages: [],
+    };
+    setApplications((items) => [application, ...items]);
+    setCreatedApplicationIds((items) => [...items, id]);
+    setApplicantId(id);
+    setSelectedId(id);
+    setDetailTab("Overview");
+    setYearFilter("2026");
+    setPage(1);
+    setIntakeOpen(false);
+    setIntakeError("");
+    setNotice(`${name} added to the application directory.`);
+    event.currentTarget.reset();
   }
   function documentList(a: Application, staff: boolean) {
     return (
@@ -1444,12 +1520,23 @@ function App() {
                       <span className="eyebrow">Application directory</span>
                       <h3>Find and open a file</h3>
                       <p className="helper">
-                        120 applicants · 240 application files · 2022–2026.
-                        Filter by application year to retrieve current or
-                        historical records.
+                        {t(`${applications.filter((a) => a.year === 2026).length} applicants · ${applications.length} application files · 2022–2026. Filter by application year to retrieve current or historical records.`)}
                       </p>
                     </div>
-                    <b>{filtered.length} results</b>
+                    <div className="directory-heading-actions">
+                      <b>{filtered.length} results</b>
+                      <button
+                        className="primary-button"
+                        disabled={createdApplicationIds.length >= 5}
+                        onClick={() => {
+                          setIntakeError("");
+                          setIntakeOpen(true);
+                        }}
+                      >
+                        <Plus size={16} /> Add person
+                      </button>
+                      <small>{t(`${createdApplicationIds.length} of 5 new profiles`)}</small>
+                    </div>
                   </div>
                   <div className="directory-toolbar">
                     <label className="search-box">
@@ -1890,6 +1977,18 @@ function App() {
                             <dt>Household</dt>
                             <dd>{selected.household} members</dd>
                           </div>
+                          {selected.email && (
+                            <div>
+                              <dt>Email</dt>
+                              <dd translate="no">{selected.email}</dd>
+                            </div>
+                          )}
+                          {selected.phone && (
+                            <div>
+                              <dt>Phone</dt>
+                              <dd translate="no">{selected.phone}</dd>
+                            </div>
+                          )}
                           <div>
                             <dt>Deadline</dt>
                             <dd>{selected.due}</dd>
@@ -2172,6 +2271,85 @@ function App() {
           Cambridge Housing Authority · Applicant and staff workspace
         </footer>
       </div>
+      {intakeOpen && (
+        <div className="file-overlay intake-overlay">
+          <form
+            className="intake-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="intake-title"
+            onSubmit={createApplication}
+          >
+            <header>
+              <div>
+                <span className="eyebrow">Staff intake demo</span>
+                <h2 id="intake-title">Add an applicant or resident</h2>
+                <p className="helper">Create up to five new profiles for this browser session.</p>
+              </div>
+              <button
+                className="icon-button"
+                type="button"
+                aria-label="Close intake form"
+                onClick={() => setIntakeOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </header>
+            <div className="intake-fields">
+              <label>
+                Record type
+                <select name="recordType" defaultValue="Application" required>
+                  <option value="Application">New applicant</option>
+                  <option value="Recertification">Current resident</option>
+                </select>
+              </label>
+              <label>
+                Full name
+                <input name="name" autoComplete="name" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autoComplete="email" required />
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" autoComplete="tel" />
+              </label>
+              <label>
+                Household size
+                <input name="household" type="number" min="1" max="12" defaultValue="1" required />
+              </label>
+              <label>
+                Program
+                <select name="program" defaultValue="Public Housing" required>
+                  <option>Public Housing</option>
+                  <option>Housing Choice Voucher</option>
+                </select>
+              </label>
+              <label>
+                Property
+                <select name="propertyId" defaultValue={properties[0].id} required>
+                  {properties.map((property) => (
+                    <option key={property.id} value={property.id}>{property.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Due date
+                <input name="due" type="date" defaultValue="2027-01-15" required />
+              </label>
+            </div>
+            {intakeError && <p className="intake-error" role="alert">{intakeError}</p>}
+            <footer>
+              <span>{t(`${createdApplicationIds.length} of 5 new profiles created`)}</span>
+              <div>
+                <button type="button" className="secondary-button" onClick={() => setIntakeOpen(false)}>Cancel</button>
+                <button className="primary-button" type="submit"><Plus size={16} /> Create profile</button>
+              </div>
+            </footer>
+          </form>
+        </div>
+      )}
       {preview && (
         <div
           className="file-overlay"

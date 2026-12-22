@@ -2430,5 +2430,27 @@
     "点击标记或物业卡片，查看详情及关联申请。",
     "اضغط على علامة أو بطاقة عقار لعرض التفاصيل والطلبات المرتبطة.",
     "ዝርዝሮችንና የተገናኙ ማመልከቻዎችን ለማየት ምልክት ወይም የመኖሪያ ቤት ካርድ ይንኩ።"
-  ]
+  ],
+  "Add person": ["Agregar persona", "Adicionar pessoa", "Ajoute moun", "添加人员", "إضافة شخص", "ሰው ያክሉ"],
+  "Email": ["Correo electrónico", "E-mail", "Imèl", "电子邮件", "البريد الإلكتروني", "ኢሜይል"],
+  "Phone": ["Teléfono", "Telefone", "Telefòn", "电话", "الهاتف", "ስልክ"],
+  "Staff intake demo": ["Demostración de admisión del personal", "Demonstração de cadastro da equipe", "Demo enskripsyon anplwaye", "工作人员录入演示", "عرض تجريبي لإدخال الموظفين", "የሠራተኞች ቅበላ ማሳያ"],
+  "Add an applicant or resident": ["Agregar solicitante o residente", "Adicionar solicitante ou residente", "Ajoute yon aplikan oswa rezidan", "添加申请人或居民", "إضافة مقدم طلب أو مقيم", "አመልካች ወይም ነዋሪ ያክሉ"],
+  "Create up to five new profiles for this browser session.": ["Cree hasta cinco perfiles nuevos para esta sesión del navegador.", "Crie até cinco novos perfis para esta sessão do navegador.", "Kreye jiska senk nouvo pwofil pou sesyon navigatè sa a.", "为本次浏览器会话创建最多五个新档案。", "أنشئ ما يصل إلى خمسة ملفات تعريف جديدة لجلسة المتصفح هذه.", "ለዚህ የአሳሽ ክፍለ ጊዜ እስከ አምስት አዲስ መገለጫዎች ይፍጠሩ።"],
+  "Close intake form": ["Cerrar formulario de admisión", "Fechar formulário de cadastro", "Fèmen fòm enskripsyon", "关闭录入表单", "إغلاق نموذج الإدخال", "የቅበላ ቅጹን ዝጋ"],
+  "Record type": ["Tipo de registro", "Tipo de registro", "Kalite dosye", "记录类型", "نوع السجل", "የመዝገብ ዓይነት"],
+  "New applicant": ["Nuevo solicitante", "Novo solicitante", "Nouvo aplikan", "新申请人", "مقدم طلب جديد", "አዲስ አመልካች"],
+  "Current resident": ["Residente actual", "Morador atual", "Rezidan aktyèl", "现有居民", "مقيم حالي", "የአሁን ነዋሪ"],
+  "Full name": ["Nombre completo", "Nome completo", "Non konplè", "姓名", "الاسم الكامل", "ሙሉ ስም"],
+  "Household size": ["Tamaño del hogar", "Tamanho da família", "Kantite moun nan kay la", "家庭人数", "حجم الأسرة", "የቤተሰብ ብዛት"],
+  "Due date": ["Fecha límite", "Data de vencimento", "Dat limit", "截止日期", "تاريخ الاستحقاق", "የመጨረሻ ቀን"],
+  "Create profile": ["Crear perfil", "Criar perfil", "Kreye pwofil", "创建档案", "إنشاء ملف تعريف", "መገለጫ ይፍጠሩ"],
+  "{0} applicants · {1} application files · 2022–2026. Filter by application year to retrieve current or historical records.": ["{0} solicitantes · {1} archivos de solicitudes · 2022–2026. Filtre por año para consultar registros actuales o históricos.", "{0} solicitantes · {1} arquivos · 2022–2026. Filtre por ano para consultar registros atuais ou históricos.", "{0} aplikan · {1} dosye aplikasyon · 2022–2026. Filtre pa ane pou jwenn dosye aktyèl oswa ansyen dosye.", "{0} 位申请人 · {1} 份申请档案 · 2022–2026 年。按申请年份筛选当前或历史记录。", "{0} مقدم طلب · {1} ملف طلب · 2022–2026. صفِّ حسب سنة الطلب لاسترجاع السجلات الحالية أو السابقة.", "{0} አመልካቾች · {1} የማመልከቻ ፋይሎች · 2022–2026። ወቅታዊ ወይም የቀድሞ መዝገቦችን ለማግኘት በዓመት ያጣሩ።"],
+  "{0} of 5 new profiles": ["{0} de 5 perfiles nuevos", "{0} de 5 novos perfis", "{0} sou 5 nouvo pwofil", "5 个新档案中的 {0} 个", "{0} من 5 ملفات تعريف جديدة", "ከ5 አዲስ መገለጫዎች {0}"],
+  "{0} of 5 new profiles created": ["{0} de 5 perfiles nuevos creados", "{0} de 5 novos perfis criados", "{0} sou 5 nouvo pwofil kreye", "已创建 5 个新档案中的 {0} 个", "تم إنشاء {0} من 5 ملفات تعريف جديدة", "ከ5 አዲስ መገለጫዎች {0} ተፈጥረዋል"],
+  "This demo is limited to five new profiles.": ["Esta demostración está limitada a cinco perfiles nuevos.", "Esta demonstração é limitada a cinco novos perfis.", "Demo sa a limite a senk nouvo pwofil.", "此演示仅限五个新档案。", "يقتصر هذا العرض التجريبي على خمسة ملفات تعريف جديدة.", "ይህ ማሳያ በአምስት አዲስ መገለጫዎች የተገደበ ነው።"],
+  "Complete all required fields before creating the profile.": ["Complete todos los campos obligatorios antes de crear el perfil.", "Preencha todos os campos obrigatórios antes de criar o perfil.", "Ranpli tout chan obligatwa yo anvan ou kreye pwofil la.", "创建档案前请填写所有必填字段。", "أكمل جميع الحقول المطلوبة قبل إنشاء ملف التعريف.", "መገለጫውን ከመፍጠርዎ በፊት ሁሉንም አስፈላጊ መስኮች ይሙሉ።"],
+  "Profile created by CHA staff.": ["Perfil creado por el personal de CHA.", "Perfil criado pela equipe da CHA.", "Anplwaye CHA kreye pwofil la.", "档案由 CHA 工作人员创建。", "أنشأ موظفو CHA ملف التعريف.", "መገለጫው በCHA ሠራተኞች ተፈጥሯል።"],
+  "Demo intake profile created.": ["Perfil de admisión de demostración creado.", "Perfil de cadastro de demonstração criado.", "Pwofil enskripsyon demo kreye.", "演示录入档案已创建。", "تم إنشاء ملف تعريف إدخال تجريبي.", "የማሳያ ቅበላ መገለጫ ተፈጥሯል።"],
+  "{0} added to the application directory.": ["{0} se agregó al directorio de solicitudes.", "{0} foi adicionado ao diretório de solicitações.", "Yo ajoute {0} nan anyè aplikasyon an.", "{0} 已添加到申请目录。", "تمت إضافة {0} إلى دليل الطلبات.", "{0} ወደ ማመልከቻ ማውጫው ታክሏል።"]
 }

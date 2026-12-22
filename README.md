@@ -33,6 +33,12 @@ Both applicant and staff application views include **Send reminder**. Applicants
 
 Incoming reminders appear prominently with an **Acknowledge** action. The sender sees the acknowledgement and timestamp in reminder history; each send and acknowledgement also enters the application's activity log. The staff directory flags applications with pending applicant reminders. Identical outstanding reminders to the same recipient are blocked, and historical files remain read-only.
 
+## Demo intake
+
+The staff application directory includes **Add person**, a lightweight intake form for creating up to five additional applicant or current-resident profiles. Each new profile receives a unique demo file ID, contact and household details, property/program assignment, a clean document checklist, and its own staff and applicant portal views. New profiles remain searchable in the directory and participate in the existing filters and metrics.
+
+Like other prototype changes, added profiles live only in the current browser session and reset on refresh.
+
 Reminders use the same in-memory application state as the rest of this MVP. They are visible across the two views in this browser session, not across independently logged-in devices. No email, SMS, push notification or background delivery is implemented; production delivery requires persistent records, authenticated routing and a notification service.
 
 ## Try the workflow
