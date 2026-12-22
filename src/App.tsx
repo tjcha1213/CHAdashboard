@@ -430,6 +430,42 @@ const initialApplications = [
     propertyAssignments[(applicantIndex * 37) % propertyAssignments.length];
   return { ...a, propertyId: property.id, property: property.name };
 });
+const demoStorageKey = "cha-demo-applications-v1";
+function loadStoredDemoApplications(): Application[] {
+  try {
+    const stored = window.localStorage.getItem(demoStorageKey);
+    if (!stored) return [];
+    const parsed = JSON.parse(stored) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is Application =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof (item as Application).id === "string" &&
+        typeof (item as Application).name === "string" &&
+        Array.isArray((item as Application).docs),
+    ).slice(0, 10);
+  } catch {
+    return [];
+  }
+}
+function saveStoredDemoApplications(applications: Application[]) {
+  try {
+    const safeApplications = applications.map((application) => ({
+      ...application,
+      docs: application.docs.map((doc) => ({ ...doc, url: undefined })),
+    }));
+    window.localStorage.setItem(demoStorageKey, JSON.stringify(safeApplications));
+  } catch {
+    // Browser storage is optional; the in-memory demo still works without it.
+  }
+}
+const storedDemoApplications =
+  typeof window === "undefined" ? [] : loadStoredDemoApplications();
+const initialPortalApplications = [
+  ...storedDemoApplications,
+  ...initialApplications,
+];
 const phoneLayout = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia("(max-width: 760px)").matches;
@@ -444,9 +480,9 @@ function App() {
       window.localStorage.setItem("cha-language", language);
     } catch { /* Optional preference storage. */ }
   }, [language]);
-  const [applications, setApplications] = useState(initialApplications);
+  const [applications, setApplications] = useState(initialPortalApplications);
   const [portal, setPortal] = useState<"applicant" | "staff">("applicant");
-  const [applicantId, setApplicantId] = useState(initialApplications[0].id);
+  const [applicantId, setApplicantId] = useState(initialPortalApplications[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [propertyFilter, setPropertyFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -481,7 +517,16 @@ function App() {
   const [notice, setNotice] = useState("");
   const [intakeOpen, setIntakeOpen] = useState(false);
   const [intakeError, setIntakeError] = useState("");
-  const [createdApplicationIds, setCreatedApplicationIds] = useState<string[]>([]);
+  const [createdApplicationIds, setCreatedApplicationIds] = useState<string[]>(
+    storedDemoApplications.map((application) => application.id),
+  );
+  useEffect(() => {
+    saveStoredDemoApplications(
+      applications.filter((application) =>
+        createdApplicationIds.includes(application.id),
+      ),
+    );
+  }, [applications, createdApplicationIds]);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
   const applicant = applications.find((a) => a.id === applicantId)!;
   const selected = applications.find((a) => a.id === selectedId);
@@ -597,8 +642,8 @@ function App() {
   }
   function createApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (createdApplicationIds.length >= 5) {
-      setIntakeError("This demo is limited to five new profiles.");
+    if (createdApplicationIds.length >= 10) {
+      setIntakeError("This demo is limited to ten stored profiles.");
       return;
     }
     const data = new FormData(event.currentTarget);
@@ -1527,7 +1572,7 @@ function App() {
                       <b>{filtered.length} results</b>
                       <button
                         className="primary-button"
-                        disabled={createdApplicationIds.length >= 5}
+                        disabled={createdApplicationIds.length >= 10}
                         onClick={() => {
                           setIntakeError("");
                           setIntakeOpen(true);
@@ -1535,7 +1580,7 @@ function App() {
                       >
                         <Plus size={16} /> Add person
                       </button>
-                      <small>{t(`${createdApplicationIds.length} of 5 new profiles`)}</small>
+                      <small>{t(`${createdApplicationIds.length} of 10 stored profiles`)}</small>
                     </div>
                   </div>
                   <div className="directory-toolbar">
@@ -2284,7 +2329,7 @@ function App() {
               <div>
                 <span className="eyebrow">Staff intake demo</span>
                 <h2 id="intake-title">Add an applicant or resident</h2>
-                <p className="helper">Create up to five new profiles for this browser session.</p>
+                <p className="helper">Create and store up to ten profiles on this device.</p>
               </div>
               <button
                 className="icon-button"
@@ -2341,7 +2386,7 @@ function App() {
             </div>
             {intakeError && <p className="intake-error" role="alert">{intakeError}</p>}
             <footer>
-              <span>{t(`${createdApplicationIds.length} of 5 new profiles created`)}</span>
+              <span>{t(`${createdApplicationIds.length} of 10 stored profiles created`)}</span>
               <div>
                 <button type="button" className="secondary-button" onClick={() => setIntakeOpen(false)}>Cancel</button>
                 <button className="primary-button" type="submit"><Plus size={16} /> Create profile</button>

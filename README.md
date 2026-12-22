@@ -35,9 +35,9 @@ Incoming reminders appear prominently with an **Acknowledge** action. The sender
 
 ## Demo intake
 
-The staff application directory includes **Add person**, a lightweight intake form for creating up to five additional applicant or current-resident profiles. Each new profile receives a unique demo file ID, contact and household details, property/program assignment, a clean document checklist, and its own staff and applicant portal views. New profiles remain searchable in the directory and participate in the existing filters and metrics.
+The staff application directory includes **Add person**, a lightweight intake form for creating up to ten additional applicant or current-resident profiles. Each new profile receives a unique demo file ID, contact and household details, property/program assignment, a clean document checklist, and its own staff and applicant portal views. New profiles remain searchable in the directory and participate in the existing filters and metrics.
 
-Like other prototype changes, added profiles live only in the current browser session and reset on refresh.
+Added demo profiles and their subsequent portal changes are stored locally in the browser and survive refreshes on the same device. They are not shared with other browsers or users, and uploaded file contents are not retained after a refresh. Production storage still requires authenticated server-side records and secure document storage.
 
 Reminders use the same in-memory application state as the rest of this MVP. They are visible across the two views in this browser session, not across independently logged-in devices. No email, SMS, push notification or background delivery is implemented; production delivery requires persistent records, authenticated routing and a notification service.
 
