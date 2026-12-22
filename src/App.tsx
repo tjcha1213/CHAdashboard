@@ -1580,7 +1580,7 @@ function App() {
                       >
                         <Plus size={16} /> Add person
                       </button>
-                      <small>{t(`${createdApplicationIds.length} of 10 stored profiles`)}</small>
+                      <small>{t(`${createdApplicationIds.length} of 10 stored demo profiles`)}</small>
                     </div>
                   </div>
                   <div className="directory-toolbar">
@@ -2386,7 +2386,7 @@ function App() {
             </div>
             {intakeError && <p className="intake-error" role="alert">{intakeError}</p>}
             <footer>
-              <span>{t(`${createdApplicationIds.length} of 10 stored profiles created`)}</span>
+              <span>{t(`${createdApplicationIds.length} of 10 stored demo profiles created`)}</span>
               <div>
                 <button type="button" className="secondary-button" onClick={() => setIntakeOpen(false)}>Cancel</button>
                 <button className="primary-button" type="submit"><Plus size={16} /> Create profile</button>
